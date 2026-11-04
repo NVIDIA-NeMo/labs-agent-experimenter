@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# The smoke contract's run config (experiments/smoke-experimenter.yaml, profile.optimizer)
+# as a file of its own, so the README's Codex quick start runs the same short search as its
+# standard one: two rounds, two new candidates per round, one survivor, no early stop.
+# Both loops read it:
+#
+#   experimenter codex prepare --profile benchmarks/smoke/optimizer.yaml --config benchmarks/smoke/short-run.yaml ...
+#   experimenter run --profile benchmarks/smoke/optimizer.yaml --config benchmarks/smoke/short-run.yaml
+max_rounds: 2
+min_rounds_before_stopping: 1
+max_survivors: 1
+max_proposals: 2
+max_train_batch_tasks: null
+objective_function:
+  - name: reward
+    direction: maximize
+    target: 1.0
+  - name: shape_ok
+    direction: maximize
+    target: 1.0
+trajectory_scorer: null
+terminator: null
+outcome_evaluator_config:
+  n_attempts: 1
+  n_concurrent_trials: 3
+  quiet: true

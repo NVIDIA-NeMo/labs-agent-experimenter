@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+LICENSE*
+NOTICE*
+DCO
+LICENSES/
+*.lock
+skills/
+.agents/skills/
+# Preserve task prompts used by smoke checks and evaluator parity fixtures.
+benchmarks/smoke/dataset/task-template/instruction.md
+tests/experimenter/fixtures/harbor_evaluator_parity/dataset/*/*/instruction.md
+
+# Preserve upstream headers in the vendored, pinned NOOA skill guides.
+framework-skills/context-blocks/SKILL.md
+framework-skills/nooa-agent-authoring/SKILL.md
+framework-skills/nooa-agentdoc/SKILL.md
+framework-skills/nooa-capturing-traces/SKILL.md
+framework-skills/nooa-channels/SKILL.md
+framework-skills/nooa-codeact-advanced/SKILL.md
+framework-skills/nooa-context-and-state/SKILL.md
+framework-skills/nooa-media/SKILL.md
+framework-skills/nooa-middleware-hooks/SKILL.md
+framework-skills/nooa-model-configuration/SKILL.md
+framework-skills/nooa-self-extending/SKILL.md
+framework-skills/nooa-tools-and-skills/SKILL.md
+framework-skills/nooa-trace-explorer/SKILL.md
+framework-skills/nooa-trace-viewer/SKILL.md
+framework-skills/refine-agent-prompt/SKILL.md
+
+# Third-party benchmark fixtures keep their upstream notices.
+# See tests/experimenter/fixtures/rationalizer_e2e/ATTRIBUTION.md.
+tests/experimenter/fixtures/rationalizer_e2e/tasks/dabstep-*/instruction.md
+tests/experimenter/fixtures/rationalizer_e2e/tasks/dabstep-*/solution/solve.sh
+tests/experimenter/fixtures/rationalizer_e2e/tasks/dabstep-*/task.toml
+tests/experimenter/fixtures/rationalizer_e2e/tasks/dabstep-*/tests/test.sh
+tests/experimenter/fixtures/rationalizer_e2e/tasks/dabstep-*/tests/scorer.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/README.md
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/instruction.md
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/task.toml
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/environment/Dockerfile
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/environment/gen_large_csv.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/environment/tests/gen_large_csv.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/environment/tests/test_outputs.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/solution/solve.sh
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/tests/_verify_inner.sh
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/tests/gen_large_csv.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/large-scale-text-editing/tests/test_outputs.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/README.md
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/instruction.md
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/task.toml
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/environment/Dockerfile
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/environment/tests/test_outputs.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/solution/solve.sh
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/tests/_verify_inner.sh
+tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/tests/test_outputs.py
+tests/experimenter/fixtures/rationalizer_e2e/tasks/tau2-banking-knowledge-*/instruction.md

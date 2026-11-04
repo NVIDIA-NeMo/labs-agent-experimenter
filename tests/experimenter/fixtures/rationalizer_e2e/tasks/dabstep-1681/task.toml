@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 Alexander David Egg, Martin Iglesias Goyanes, Andreu Mora, Friso H. Kingma, Thomas Wolf, Leandro Von Werra
+# SPDX-FileCopyrightText: AdithyaSK (dabstep-harbor)
+# SPDX-FileCopyrightText: Harbor Framework contributors
+# SPDX-License-Identifier: Apache-2.0 AND CC-BY-4.0
+# Task metadata from AdithyaSK/dabstep-harbor on Hugging Face; converted to Harbor task schema 1.4 by NVIDIA.
+
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "adyen/dabstep-1681"
+version = "1.0.0"
+description = "DABstep financial-data factoid task 1681."
+authors = []
+keywords = ["dabstep", "data-analysis", "financial"]
+
+[metadata]
+source_task_id = "1681"
+difficulty = "hard"
+difficulty_level = 4
+category = "data-analysis"
+tags = ['dabstep', 'data-analysis', 'financial', 'hard']
+
+[verifier]
+timeout_sec = 600.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+network_mode = "allowlist"
+allowed_hosts = []
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 8192
+os = "linux"
+
+[environment.env]
+AUT_MODEL_NAME = "${AUT_MODEL_NAME:-openai/nvidia/nvidia/nemotron-3-ultra}"
+INFERENCE_API_KEY = "${INFERENCE_API_KEY:-}"
+INFERENCE_BASE_URL = "${INFERENCE_BASE_URL}"
+
+[solution.env]

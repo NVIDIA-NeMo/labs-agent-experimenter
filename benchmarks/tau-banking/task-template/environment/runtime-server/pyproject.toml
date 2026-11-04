@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "tau-banking-harbor-runtime"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tau2[knowledge]",
+    "fastmcp==3.4.6",
+]
+
+[tool.uv.sources]
+tau2 = { path = "tau2-bench" }
+
+[tool.uv]
+environments = ["python_full_version >= '3.12' and python_full_version < '3.13'"]

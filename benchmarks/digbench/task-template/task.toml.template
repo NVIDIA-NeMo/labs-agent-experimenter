@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version = "1.3"
+
+[task]
+name = "discos-research/digbench__@@GAME_LOWER@@"
+description = "Play public DiG-bench game @@GAME@@ and discover its unknown rules."
+authors = [
+    { name = "Ruairidh M. Battleday" },
+    { name = "Kai Sandbrink" },
+    { name = "Jimi Cullen-Drohan" },
+]
+keywords = ["digbench", "scientific-discovery", "interactive", "tool-use"]
+
+[metadata]
+difficulty = "tier-@@TIER@@"
+category = "scientific-discovery"
+tier = @@TIER@@
+game = "@@GAME@@"
+release = "public"
+source = "https://digbench.ai/game/@@GAME_LOWER@@"
+
+[verifier]
+timeout_sec = 60.0
+env = { DIGBENCH_GAME = "@@GAME@@" }
+
+[agent]
+timeout_sec = 7200.0
+network_mode = "allowlist"
+allowed_hosts = []
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+env = { DIGBENCH_GAME = "@@GAME@@", INFERENCE_API_KEY = "${INFERENCE_API_KEY}", INFERENCE_BASE_URL = "${INFERENCE_BASE_URL}" }
+
+[[environment.mcp_servers]]
+name = "digbench-runtime"
+transport = "streamable-http"
+url = "http://localhost:8000/mcp"

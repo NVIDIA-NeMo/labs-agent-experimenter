@@ -1,0 +1,220 @@
+{
+  "agent_sha256": {
+    "AGENT-SPEC.md": "39361c8ead0b8bafde36754684266af14ae689ace6d5eccf4835dddd607317ce",
+    "agent.py": "9324d53541332b358af969f21a44aa70a192206e900fdbce6138ab659585a15a",
+    "architecture.md": "cfa36938fee824eef00b81068a309fa041224bf86dc29b7488f10486b174be73",
+    "harbor_wrapper.py": "a578b49789b189f1eaea1cc3beea0c2034bc70706703804f9e5af6689fcbcc71",
+    "main.py": "95cd694afbb73e5a7d412c9937b8d2edfd4c081047308844311ac0642e44335e",
+    "pyproject.toml": "722ba7e6daf63e7139c46027794c63dec4a3fcd6797a80f39b2f34e811bd9b10",
+    "uv.lock": "fc6f380fbec1dfa49a65e6f01e1bd12c13b52c9c55e0b7d2b0e600aea80fc7f3"
+  },
+  "candidate": "agent-76",
+  "comparison": {
+    "note": "Diagnostic retry, not an independent single-attempt evaluation. Preserve original 300-task result.",
+    "original_reward_sum": 117.408261,
+    "original_score": 0.39136086999999997,
+    "original_tasks": 300,
+    "retried_tasks": 17,
+    "retry_errors": 3,
+    "retry_reward_sum": 6.0,
+    "score_with_one_error_retry": 0.41136087
+  },
+  "experimenter_sha": "638e4e71970928b440d12e28786e9a3c5ae55231",
+  "finished_at": "2026-10-02T16:04:13.196770",
+  "images": {
+    "local/gaia2-agent-runtime:reconstructed-20260930-59b060d7": "sha256:bc63abca313b39843e229288155e23b75fdf6ad115cb67e9d1af6e533c5b9a75",
+    "local/gaia2-are-sidecar:reconstructed-20260930-59b060d7": "sha256:ea8a22d8a506c3244912e6af34c9a0a7a0d898306929cb82876ff81927988fb6"
+  },
+  "original_optimization_run_id": "0f113da1-dbb0-44af-b3d4-a641e80c936f",
+  "retry_job_id": "f04cc7d3-9903-4a48-aa44-15080d186bd2",
+  "schema_version": 1,
+  "source_sha256": {
+    "comparison.json": "49e1ec1798d7e692b263e6d2d1bfd2e0ab04e1d7fd9b396333cc5fd506448617",
+    "contract.json": "5678ebeec6d25beb9428878f344193ece7a08d58a20c0e74ff6e1abc5b8232f1",
+    "manifest.json": "b69253c9fce1ba53c5105f9ce48643aeba7a320888c27ffd2fea9f09c0bc94ed",
+    "summary.json": "f36321d9c56479b1f7b46b16692c6a2b0808832b24034710bdd1f0e707d1259e"
+  },
+  "started_at": "2026-10-02T15:19:21.746681",
+  "total_attempt_errors": 20,
+  "total_executed_attempts": 317,
+  "trials": [
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:51:06.122899Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "1341d37e47cc56d3adb385d108b132531749c02650664c3a29975cb2db6deee8",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:21.988307Z",
+      "task_id": "gaia2-adaptability-0639_b8jmhd3n7gjyw99jd3rhcmbea4baqfqg",
+      "trial_id": "gaia2-adaptability-0639_b8jmhd3n__pfgaUkN"
+    },
+    {
+      "error_type": "AgentTimeoutError",
+      "finished_at": "2026-10-02T16:04:13.189387Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "4f27a3015403dc0ec4541a02fc5b78af7d92cd83bbf74dd25508ea5e50826b00",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:22.058251Z",
+      "task_id": "gaia2-adaptability-0677_zneihwsxs6i9lcuqz2vb8naly0gvuv2a",
+      "trial_id": "gaia2-adaptability-0677_zneihwsx__Z55ihzd"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:55:34.182242Z",
+      "original_error_type": "RuntimeError",
+      "result_sha256": "b551393a451258ce6da2ca26efbea99fa58e14d5eee81bb54490640436e7a344",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:22.041081Z",
+      "task_id": "gaia2-adaptability-0702_j5wq87el1nyh1yyjwsjdcjof2tqrwi8w",
+      "trial_id": "gaia2-adaptability-0702_j5wq87el__N3sH2HD"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:53:52.040903Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "035ef7f3299926de96309ea7d895c1e08f9d8faded10d4dc1bd337d5b45802b7",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:22.023761Z",
+      "task_id": "gaia2-adaptability-0884_bsp7k7t8vx7xntlobdlg4ph26tyfrc2u",
+      "trial_id": "gaia2-adaptability-0884_bsp7k7t8__UfZfF2m"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:53:44.958420Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "d9a9ea39075a88a87349cff0fcc6cc0ab045860ee5e564e3bcace24988315257",
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:19:22.046872Z",
+      "task_id": "gaia2-ambiguity-0529_66kjhhh0l1hce67jzig4n3uexqs54dfc",
+      "trial_id": "gaia2-ambiguity-0529_66kjhhh0l1h__LShXWhH"
+    },
+    {
+      "error_type": "RuntimeError",
+      "finished_at": "2026-10-02T15:31:51.518410Z",
+      "original_error_type": "RuntimeError",
+      "result_sha256": "5a4a074f655c9018e89c64cd249fb289fcac3aea3bae1f92e0aa778e25d5d144",
+      "reward": null,
+      "started_at": "2026-10-02T15:19:21.975832Z",
+      "task_id": "gaia2-ambiguity-0593_1faw6iohw5i810br3lv3ptb9a4xebg7d",
+      "trial_id": "gaia2-ambiguity-0593_1faw6iohw5i__YaGBHEA"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:33:32.538773Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "01152523270900d32ab81377dc8d2c34a9d07c64301c3de3eb638a406d8be6a8",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:22.005819Z",
+      "task_id": "gaia2-execution-0334_w4362b7r0l35e4yc9is7qyhn96g471yb",
+      "trial_id": "gaia2-execution-0334_w4362b7r0l3__8YBaJpb"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:28:16.095540Z",
+      "original_error_type": "VerifierTimeoutError",
+      "result_sha256": "597a47fc849343774211ab2f3fbbf54e1615c2c29b3af160f75b478333db8391",
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:19:22.011468Z",
+      "task_id": "gaia2-execution-0350_rlku2kw5glhuqkxwlx4l7ky0utaqeurx",
+      "trial_id": "gaia2-execution-0350_rlku2kw5glh__E3ZNzUG"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:34:39.046855Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "f9f11831440d5f90abdab3765de29ae2e6488850df937fff03f145700db32491",
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:19:21.999897Z",
+      "task_id": "gaia2-search-0049_uhbiyv4plkz71z52e4eve282kd6vppbo",
+      "trial_id": "gaia2-search-0049_uhbiyv4plkz71z__26aaHvv"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:29:23.327535Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "adce4da38e07b913bb09ad40827db16d936a4b2e46cbf9e0a77a3182b0dc5b72",
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:19:22.063953Z",
+      "task_id": "gaia2-search-0229_349f6ov3ft34acmbxwwfbimtzelhtyfj",
+      "trial_id": "gaia2-search-0229_349f6ov3ft34ac__TCXnHMQ"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:29:12.105921Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "9ebbb94c3a32f60ebab04ca797227419d89ed98b0d0c7e4145505243f5b756ae",
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:19:21.982024Z",
+      "task_id": "gaia2-search-0249_eu24gv9qnlw7qz8kriki007wxf4gm2k4",
+      "trial_id": "gaia2-search-0249_eu24gv9qnlw7qz__g5kazWU"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:28:04.932506Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "1aee0eafd066b5da86f2225ef1f402238ed6aafbfa8f866846d3627d4b7fbcd3",
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:19:22.052532Z",
+      "task_id": "gaia2-search-0433_pbm3dmlev6dbhynum04662zr2s2yu5hw",
+      "trial_id": "gaia2-search-0433_pbm3dmlev6dbhy__CQSte7N"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:34:15.179221Z",
+      "original_error_type": "RuntimeError",
+      "result_sha256": "2216a5d48ebb177ad86fd0ff3922899b31e363eb466e05b77158408791c6058a",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:22.017319Z",
+      "task_id": "gaia2-time-0727_rzmt5gi1jnrz40uy960p5j343t1z4gtm",
+      "trial_id": "gaia2-time-0727_rzmt5gi1jnrz40uy__FuGTcbo"
+    },
+    {
+      "error_type": "RuntimeError",
+      "finished_at": "2026-10-02T15:41:06.800145Z",
+      "original_error_type": "RuntimeError",
+      "result_sha256": "85adab25bf074f1b4fd45444402b6041a0da547eff1c55e6f991109b52688d0c",
+      "reward": null,
+      "started_at": "2026-10-02T15:19:22.029578Z",
+      "task_id": "gaia2-time-0815_9d0hz208ui0mln79e27pjyjgi435vks0",
+      "trial_id": "gaia2-time-0815_9d0hz208ui0mln79__FbHk9oz"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:40:40.720249Z",
+      "original_error_type": "RuntimeError",
+      "result_sha256": "fecfb89fe771cdcee7254aa44c6eb921d9e7be9c528507f57b048a68581a51f6",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:21.994153Z",
+      "task_id": "gaia2-time-0821_ahcqroe5ufcgamj6hh9mlcgtbrjv1w9a",
+      "trial_id": "gaia2-time-0821_ahcqroe5ufcgamj6__Rf5uiSr"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T16:01:15.574665Z",
+      "original_error_type": "AgentTimeoutError",
+      "result_sha256": "ea7e9a5ae6e7f25c0aeeb860472cff2c8420084dc06ea8b08f4c6579288a6f0e",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:22.035326Z",
+      "task_id": "gaia2-time-0856_i32itsbia7kjdqpougc54c7xik50fpti",
+      "trial_id": "gaia2-time-0856_i32itsbia7kjdqpo__bEssyjj"
+    },
+    {
+      "error_type": null,
+      "finished_at": "2026-10-02T15:33:32.596680Z",
+      "original_error_type": "RuntimeError",
+      "result_sha256": "71fcb8ea18c5097a436199c045dd240aa5eeb6b492d9f77b576c586e94caa152",
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:19:21.791884Z",
+      "task_id": "gaia2-time-0988_ikuvxkmwg7wv8ujnnma7oc0hs67woqb2",
+      "trial_id": "gaia2-time-0988_ikuvxkmwg7wv8ujn__SRVc7t6"
+    }
+  ],
+  "publication_normalization": {
+    "version": 1,
+    "kind": "project-name-normalization",
+    "original_publication_commit": "b554405a922ef187fa82ca2baabcd73e591fa340",
+    "original_sha256": "0ec220b0adb2ac2fc81188b3c248205adfafa3bf211eb77cac26db8de696e795",
+    "original_git_blob": "8b3050a3abb7b59caa416f0b2c61db6ff439db0d",
+    "scope": "Project names, configuration keys, labels and paths normalized for publication. Original executions, settings, scores and source evidence hashes are unchanged."
+  }
+}

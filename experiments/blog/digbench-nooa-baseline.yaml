@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 1
+require_shared_baseline: true
+benchmark_path: ../../benchmarks/digbench
+benchmark_name: digbench
+baselines:
+- digbench-nooa
+profile_name: blog-digbench-nooa-baseline
+bridge_max_concurrent_evaluations: 3
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+- api.digbench.ai
+profile:
+  schema_version: 1
+  tasks:
+    train:
+    - digbench__p-1
+    - digbench__p-4
+    - digbench__p-7
+    - digbench__p-10
+    - digbench__p-13
+    - digbench__p-16
+    - digbench__p-17
+    - digbench__p-19
+    - digbench__p-20
+    validation:
+    - digbench__p-2
+    - digbench__p-5
+    - digbench__p-8
+    - digbench__p-11
+    - digbench__p-14
+    - digbench__p-21
+    test:
+    - digbench__p-3
+    - digbench__p-6
+    - digbench__p-9
+    - digbench__p-12
+    - digbench__p-15
+    - digbench__p-18
+  evaluation_attempts: 3
+  evaluation_concurrency: 6
+  agent_timeout_multiplier: 1.0
+iteration: 1
+baseline_only: true
+validate_only: false
+environment:
+  AUT_MODEL_NAME: openai/nvidia/deepseek-ai/deepseek-v4-flash
+  AUT_REASONING_EFFORT: high
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- INFERENCE_API_KEY
+- DIGBENCH_API_TOKEN

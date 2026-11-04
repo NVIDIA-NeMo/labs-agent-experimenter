@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="trajectory-scorer-desc" font-family="Georgia, Times New Roman, serif" fill="#7C7C7C">
+<desc id="trajectory-scorer-desc">A goal tree defines two observable subgoals. Two candidate traces provide comparison context. Each per-goal judgment preserves a score, reason, and cited span IDs before task means and hierarchical weights produce a separate process reward.</desc>
+<defs><marker id="trajectory-scorer-control" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="control-marker" d="M0 0 L12 5 L0 10 Z" fill="#7C7C7C"/></marker><marker id="trajectory-scorer-data" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="data-marker" d="M0 0 L12 5 L0 10 Z" fill="#D17A00"/></marker><linearGradient id="trajectory-scorer-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D7A0F" stop-opacity="0.025"/><stop offset="1" stop-color="#4D7A0F" stop-opacity="0.18"/></linearGradient><linearGradient id="trajectory-scorer-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3E9D" stop-opacity="0.025"/><stop offset="1" stop-color="#7A3E9D" stop-opacity="0.18"/></linearGradient><linearGradient id="trajectory-scorer-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA5" stop-opacity="0.025"/><stop offset="1" stop-color="#2F6FA5" stop-opacity="0.18"/></linearGradient><linearGradient id="trajectory-scorer-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D17A00" stop-opacity="0.025"/><stop offset="1" stop-color="#D17A00" stop-opacity="0.18"/></linearGradient><linearGradient id="trajectory-scorer-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C7C7C" stop-opacity="0.025"/><stop offset="1" stop-color="#7C7C7C" stop-opacity="0.18"/></linearGradient></defs>
+<style>
+.accent{fill:#4D7A0F}
+@media (prefers-color-scheme: dark) {
+  svg { fill: #A3A3A3; }
+  .accent { fill: #7FA64A; }
+  [stroke="#4D7A0F"] { stroke: #7FA64A; }
+  [fill="#4D7A0F"] { fill: #7FA64A; }
+  [stroke="#7A3E9D"] { stroke: #A98AAA; }
+  [fill="#7A3E9D"] { fill: #A98AAA; }
+  [stroke="#2F6FA5"] { stroke: #76A2C8; }
+  [fill="#2F6FA5"] { fill: #76A2C8; }
+  [stroke="#D17A00"] { stroke: #D8A04F; }
+  [fill="#D17A00"] { fill: #D8A04F; }
+  .control-marker { fill: #969696 !important; }
+}
+</style>
+<g id="judgments"><rect x="60" y="535" width="1480" height="235" rx="9" fill="url(#trajectory-scorer-external-fill)" stroke="#7C7C7C" stroke-width="1.4"/><text x="82" y="573" font-size="27" font-weight="500"><tspan x="82" dy="0">Per-goal evidence · Candidate A</tspan></text></g>
+<polyline points="280,152 185,250" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="280,152 465,250" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="710,145 1400,145" fill="none" stroke="#7C7C7C" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="690,185 1075,185" fill="none" stroke="#7A3E9D" stroke-width="3"/>
+<polyline points="1110,185 1420,185" fill="none" stroke="#7A3E9D" stroke-width="3"/>
+<polyline points="710,385 1285,385" fill="none" stroke="#7C7C7C" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="690,425 960,425" fill="none" stroke="#7A3E9D" stroke-width="3"/>
+<polyline points="995,425 1305,425" fill="none" stroke="#7A3E9D" stroke-width="3"/>
+<path class="control" d="M 410 882 L 520 882" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#trajectory-scorer-control)"/>
+<path class="control" d="M 1000 882 L 1120 882" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#trajectory-scorer-control)"/>
+<circle cx="280" cy="100" r="52" fill="#7A3E9D"/>
+<g id="inspect-inputs" class="node"><rect x="60" y="250" width="250" height="110" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="82" y="298" font-size="32" font-weight="500"><tspan x="82" dy="0">Inspect inputs</tspan></text><text x="82" y="338" font-size="24" font-weight="400"><tspan x="82" dy="0">weight w₁</tspan></text></g>
+<g id="check-answer" class="node"><rect x="340" y="250" width="250" height="110" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="362" y="298" font-size="32" font-weight="500"><tspan x="362" dy="0">Check answer</tspan></text><text x="362" y="338" font-size="24" font-weight="400"><tspan x="362" dy="0">weight w₂</tspan></text></g>
+<g id="candidate-a" class="node"><rect x="650" y="40" width="880" height="210" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="675" y="88" font-size="32" font-weight="500"><tspan x="675" dy="0">Candidate A</tspan></text></g>
+<circle cx="710" cy="145" r="25" fill="#4D7A0F"/>
+<circle cx="825" cy="145" r="25" fill="#4D7A0F"/>
+<circle cx="940" cy="145" r="25" fill="#4D7A0F"/>
+<circle cx="1055" cy="145" r="25" fill="#4D7A0F"/>
+<circle cx="1170" cy="145" r="25" fill="#4D7A0F"/>
+<circle cx="1285" cy="145" r="25" fill="#4D7A0F"/>
+<circle cx="1400" cy="145" r="25" fill="#4D7A0F"/>
+<g id="candidate-b" class="node"><rect x="650" y="280" width="880" height="210" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="675" y="328" font-size="32" font-weight="500"><tspan x="675" dy="0">Candidate B</tspan></text></g>
+<circle cx="710" cy="385" r="25" fill="#4D7A0F"/>
+<circle cx="825" cy="385" r="25" fill="#4D7A0F"/>
+<circle cx="940" cy="385" r="25" fill="#4D7A0F"/>
+<circle cx="1055" cy="385" r="25" fill="#4D7A0F"/>
+<circle cx="1170" cy="385" r="25" fill="#4D7A0F"/>
+<circle cx="1285" cy="385" r="25" fill="#4D7A0F"/>
+<g id="judgment-inspect-inputs"><rect x="100" y="600" width="650" height="130" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="122" y="640" font-size="27" font-weight="500"><tspan x="122" dy="0">Inspect inputs</tspan></text><g class="accent"><text x="530" y="640" font-size="24" font-weight="600"><tspan x="530" dy="0">score 0.80</tspan></text></g><text x="122" y="680" font-size="22" font-weight="400"><tspan x="122" dy="0">reason · used required records</tspan></text><text x="122" y="712" font-size="22" font-weight="400"><tspan x="122" dy="0">spans · 2–4</tspan></text></g>
+<g id="judgment-check-answer"><rect x="850" y="600" width="650" height="130" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="872" y="640" font-size="27" font-weight="500"><tspan x="872" dy="0">Check answer</tspan></text><g class="accent"><text x="1280" y="640" font-size="24" font-weight="600"><tspan x="1280" dy="0">score 0.40</tspan></text></g><text x="872" y="680" font-size="22" font-weight="400"><tspan x="872" dy="0">reason · skipped final verification</tspan></text><text x="872" y="712" font-size="22" font-weight="400"><tspan x="872" dy="0">spans · 5–6</tspan></text></g>
+<g id="means" class="node"><rect x="60" y="825" width="350" height="115" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="82" y="873" font-size="32" font-weight="500"><tspan x="82" dy="0">Task means</tspan></text><text x="82" y="913" font-size="24" font-weight="400"><tspan x="82" dy="0">mean₁ · mean₂</tspan></text></g>
+<g id="weighted" class="node"><rect x="520" y="825" width="480" height="115" rx="9" fill="url(#trajectory-scorer-component-fill)" stroke="#4D7A0F" stroke-width="1.8"/><text x="542" y="873" font-size="32" font-weight="500"><tspan x="542" dy="0">Weighted sum</tspan></text><text x="542" y="913" font-size="24" font-weight="400"><tspan x="542" dy="0">w₁·mean₁ + w₂·mean₂</tspan></text></g>
+<g id="process" class="node"><rect x="1120" y="825" width="420" height="115" rx="9" fill="url(#trajectory-scorer-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="1142" y="873" font-size="32" font-weight="500"><tspan x="1142" dy="0">Process reward</tspan></text><text x="1142" y="913" font-size="24" font-weight="400"><tspan x="1142" dy="0">Separate objective</tspan></text></g>
+<g fill="#FFFFFF"><text x="245" y="110" font-size="28" font-weight="500"><tspan x="245" dy="0">Goal</tspan></text></g>
+<text x="770" y="225" font-size="27" font-weight="400"><tspan x="770" dy="0">Inspect inputs</tspan></text>
+<text x="1140" y="225" font-size="27" font-weight="400"><tspan x="1140" dy="0">Check answer</tspan></text>
+<text x="770" y="465" font-size="27" font-weight="400"><tspan x="770" dy="0">Inspect inputs</tspan></text>
+<text x="1025" y="465" font-size="27" font-weight="400"><tspan x="1025" dy="0">Check answer</tspan></text>
+<text x="60" y="985" font-size="23" font-weight="400"><tspan x="60" dy="0">purple lines = cited trace spans · each judgment retains score + reason + span IDs</tspan></text>
+</svg>

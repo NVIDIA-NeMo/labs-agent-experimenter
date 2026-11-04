@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "references": [
+    {
+      "benchmark": "gaia2",
+      "benchmark_label": "GAIA2",
+      "version": "CLI",
+      "score": 0.57,
+      "metric": "Pass@1",
+      "scope": "Gaia2-CLI leaderboard",
+      "leader": "Claude Opus 4.6 (high) + OpenClaw 2026.4.1",
+      "snapshot": "Official leaderboard · checked September 2026",
+      "source_label": "Explore Gaia2 leaderboards",
+      "source_url": "https://huggingface.co/spaces/meta-agents-research-environments/leaderboard"
+    },
+    {
+      "benchmark": "dataspace",
+      "benchmark_label": "DataSpace",
+      "version": "1.0",
+      "score": 0.6634,
+      "metric": "Accuracy",
+      "scope": "Full benchmark · 410 tasks",
+      "leader": "DataSpace-Agent + Grok 4.5",
+      "snapshot": "Official leaderboard · checked September 2026",
+      "source_label": "DataSpace leaderboard",
+      "source_url": "https://dataspace-bench.github.io/"
+    },
+    {
+      "benchmark": "digbench",
+      "benchmark_label": "DiG-bench",
+      "version": "1.0",
+      "score": 0.685,
+      "metric": "Combined score",
+      "scope": "Official 70-game leaderboard",
+      "leader": "Claude Opus 5",
+      "snapshot": "Official leaderboard · checked September 2026",
+      "source_label": "DiG-bench leaderboard",
+      "source_url": "https://digbench.ai/"
+    },
+    {
+      "benchmark": "tau2-bench",
+      "benchmark_label": "Tau-bench",
+      "version": "1.0.1",
+      "score": 0.5515463917525774,
+      "metric": "Pass^1",
+      "scope": "τ³-Banking / banking knowledge · standard text · AllTools · four trials",
+      "leader": "Qwen 3.8 Max (xhigh)",
+      "snapshot": "Official leaderboard · checked September 2026",
+      "source_label": "Tau-bench core leaderboard",
+      "source_url": "https://taubench.com/leaderboard?benchmark=core"
+    },
+    {
+      "benchmark": "terminal-bench-ii",
+      "benchmark_label": "Terminal Bench II",
+      "version": "2.0",
+      "score": 0.847,
+      "metric": "Resolution rate",
+      "scope": "Official 89-task leaderboard · rank-one entry marked unverified",
+      "leader": "GPT-5.5 + NexAU-AHE",
+      "snapshot": "Official leaderboard · checked September 2026",
+      "source_label": "Terminal-Bench 2.0 leaderboard",
+      "source_url": "https://www.tbench.ai/?version=2.0"
+    },
+    {
+      "benchmark": "dabstep",
+      "benchmark_label": "DABStep",
+      "version": "1",
+      "score": 0.8995,
+      "metric": "Hard Level Accuracy",
+      "scope": "Validated leaderboard · Easy Level Accuracy 87.50%",
+      "leader": "NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer",
+      "snapshot": "Official leaderboard · checked September 2026",
+      "source_label": "DABStep leaderboard",
+      "source_url": "https://huggingface.co/spaces/adyen/DABstep"
+    }
+  ]
+}

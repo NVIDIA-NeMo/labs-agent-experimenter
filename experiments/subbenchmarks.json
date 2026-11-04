@@ -1,0 +1,30 @@
+{
+  "cve-analysis": {
+    "6a5c9594c8acc4fd03f6be7a0cff7eee5fc0ff80ac6810a11c7bd32b23126d2b": "Reviewed 79-case split",
+    "6f7593a32017b3a22202f16c7d4cafe5d2df7dfb6a93febbc120681f7188b112": "Original 85-case split"
+  },
+  "dabstep": {
+    "edb8ace41ccca18bc7f8026accb97f05281f1ad7882952b9eb896bf8399f99ec": "Shared 10-task train/validation split",
+    "fc59550e943fac00e9480b0845de3a2193e86ae227bd135943271aa10e4cd8b4": "Full DABStep v2.1 optimization split"
+  },
+  "dataspace": {
+    "6ac982a7578250c6086bc840652fe334f4818dbcf651d2ef8fdc261385baf8c7": "Full DataSpace v1 split"
+  },
+  "digbench": {
+    "fbc4133f5fad7d960a3179da18ed7afe9a838c2251d35b4d41ef4fbcdaaa9f23": "Full DIG-bench v1 split"
+  },
+  "gaia2": {
+    "3b8c0bbdcbc0b8d726cee4cbdece31c4388b69ffacac93d5b74f5f4697a21aad": "AutoSaddler split",
+    "91b6e6a915522a62a49d8bcdd9f8b4c74b2d9b1b8193d159bff9f2b9d937f5cb": "Execution optimization split",
+    "e6994ab30e4fcd2b673b6171be16155b07828a892793a3c6d0999cd62b019056": "Full GAIA2 v1 split"
+  },
+  "tau-banking": {
+    "17c5d8e67ef995f994573b238e695451c6e161e1a395dcc20e373264aa0e1bae": "Banking knowledge split"
+  },
+  "tau2-bench": {
+    "17c5d8e67ef995f994573b238e695451c6e161e1a395dcc20e373264aa0e1bae": "Banking knowledge split"
+  },
+  "terminal-bench-ii": {
+    "0fe1c175dd3f32d178c654a1c8fabb6bdad165b9773d3406378055e4f08b845a": "Balanced Terminal Bench II v2.1 split"
+  }
+}

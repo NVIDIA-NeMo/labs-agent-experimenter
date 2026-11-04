@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "dabstep-agent"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.0,<2",
+    "langchain-openai>=1.0,<2",
+    "nooa[tracing]",
+    "openinference-instrumentation-langchain",
+    "pandas",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["agent"]
+
+[tool.uv]
+environments = ["python_full_version >= '3.12' and python_full_version < '3.14'"]
+
+[tool.uv.sources]
+nooa = { url = "https://github.com/NVIDIA-NeMo/labs-OO-Agents/archive/54fe49c1d2360643439c287e9a25d9bf3178df2e.tar.gz" }

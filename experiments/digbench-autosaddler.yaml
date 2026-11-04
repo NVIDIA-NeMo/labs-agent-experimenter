@@ -1,0 +1,129 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 1
+benchmark_path: ../benchmarks/digbench
+benchmark_name: digbench
+baselines:
+- digbench-nooa
+profile_name: digbench-deepseek-v4-flash-autosaddler
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+- api.digbench.ai
+profile:
+  schema_version: 1
+  tasks:
+    train:
+    - digbench__p-1
+    - digbench__p-4
+    - digbench__p-7
+    - digbench__p-10
+    - digbench__p-13
+    - digbench__p-16
+    - digbench__p-17
+    - digbench__p-19
+    - digbench__p-20
+    validation:
+    - digbench__p-2
+    - digbench__p-5
+    - digbench__p-8
+    - digbench__p-11
+    - digbench__p-14
+    - digbench__p-21
+    test:
+    - digbench__p-3
+    - digbench__p-6
+    - digbench__p-9
+    - digbench__p-12
+    - digbench__p-15
+    - digbench__p-18
+  evaluation_attempts: 1
+  evaluation_concurrency: 6
+  optimizer:
+    strategy: autosaddler
+    strategy_config:
+      max_metric_calls: 271
+      max_candidate: 22
+      frontier_type: instance
+      perfect_score: 1.0
+      seed: 0
+      display_progress_bar: true
+      train_minibatch_size: 9
+      capability_phase_iterations: 0
+      capability_phase_epochs: 1
+      skip_session0: false
+      diagnosis_patch_timeout: 18000.0
+      reflection_timeout: 3600.0
+      candidate_selection_timeout: 1800.0
+      sdk_backend: codex
+      sdk_executable: codex
+      sdk_model: openai/openai/gpt-5.6-terra
+      sdk_effort: medium
+      sdk_allowed_tools: null
+      activate_command: source /app/.venv/bin/activate
+      import_check_statement: from harbor_wrapper import WrappedAgent
+    analyzer: null
+    proposer: code-change
+    terminator: null
+    trajectory_scorer: null
+    selector: pareto-diversity
+    objective_function:
+    - name: progress
+      direction: maximize
+    outcome_evaluator_config:
+      force_rerun: false
+      jobs_dir: eval-and-optimize/results
+      n_attempts: 1
+      n_concurrent_trials: 6
+      quiet: false
+      verifier_timeout_multiplier: 1.0
+      agent_timeout_multiplier: 1.0
+      agent_setup_timeout_multiplier: 1.0
+      environment_build_timeout_multiplier: 1.0
+      artifacts: []
+      retry:
+        exclude_exceptions: []
+      import_path: harbor_wrapper:WrappedAgent
+      scope_import_path: true
+      trace_dir: /workspace/traces
+      trace_format: otlp
+      allowed_hosts: []
+      agent_env:
+        AUT_REASONING_EFFORT: high
+      agent_model_name: openai/nvidia/deepseek-ai/deepseek-v4-flash
+  agent_timeout_multiplier: 1.0
+iteration: 1
+baseline_only: false
+validate_only: false
+model_connections:
+  default:
+    model: openai/openai/gpt-5.6-terra
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: INFERENCE_API_KEY
+    reasoning_effort: medium
+  convergence_terminator:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: INFERENCE_API_KEY
+    reasoning_effort: low
+  goal_tree_generator:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: INFERENCE_API_KEY
+    reasoning_effort: low
+  goal_tree_trajectory_scorer:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: INFERENCE_API_KEY
+    reasoning_effort: low
+environment:
+  AUT_MODEL_NAME: openai/nvidia/deepseek-ai/deepseek-v4-flash
+  AUT_REASONING_EFFORT: high
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- INFERENCE_API_KEY
+- DIGBENCH_API_TOKEN

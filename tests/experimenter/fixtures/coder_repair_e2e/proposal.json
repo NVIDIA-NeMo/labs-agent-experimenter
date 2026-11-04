@@ -1,0 +1,10 @@
+{
+  "description": "Add a deterministic Rule Applicability Evaluator node to the graph and route the rule and transaction attributes through it before the solve node performs analysis. The new node emits the applicable-rule set using explicit unrestricted semantics for empty list constraints and null scalar constraints; the solve node consumes that set instead of deciding those wildcard cases itself.",
+  "root_cause": "The agent underperforms because it treats absent rule constraints as failed matches rather than unrestricted conditions, so otherwise applicable rules are excluded before the requested fee or rule analysis is performed.",
+  "optimization_type": "add_concrete_method",
+  "task_ids": [
+    "dabstep-1305",
+    "dabstep-1273"
+  ],
+  "source_candidate": "agent-1"
+}

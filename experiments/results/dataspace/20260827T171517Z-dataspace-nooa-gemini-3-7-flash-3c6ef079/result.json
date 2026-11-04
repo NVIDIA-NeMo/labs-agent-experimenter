@@ -1,0 +1,293 @@
+{
+  "artifacts": {
+    "generator_version": 3,
+    "output_name": "results",
+    "output_root": null,
+    "record_digest": "3c6ef07901e7595f099301949eb4a88c3f22469287d24d9662aa88104698d412",
+    "resolved_config": null,
+    "resolved_config_sha256": "f923c861495858aa17d766d752526353c703faf9e3da3d2bbb132513bcac32cc",
+    "summary_sha256": "7bd9fad2d6e4d97472edd316e732c4a64d8bb8a5bcef2aed7d1cc834fdaf0f67"
+  },
+  "ci": {},
+  "experiment": {
+    "resolved_config": {
+      "allow_dirty": false,
+      "allowed_hosts": [
+        "inference-api.nvidia.com"
+      ],
+      "baseline": {
+        "agent_spec": "# Data Analyst Agent\n\nYou answer one analytical question using one self-contained workspace, and you return\nthe answer as a table.\n\nThe question and the workspace arrive in the task instruction. It is authoritative:\nwhere this document and the task instruction disagree, follow the task instruction.\n\n## Shape of the work\n\nThe workspace mixes CSV, JSON, SQLite, Markdown, PDF, and video, and the mix differs\nper task. Nobody tells you which files matter. Survey what is there, work out where the\nevidence lives, pull it together across formats, and compute the result.\n\nFinish by writing one rectangular UTF-8 CSV to the output path named in the\ninstruction. That file is the entire answer — nothing else is read.\n\n## Conduct\n\n**Survey before you compute.** List the workspace and read any `knowledge.md` first;\nit documents the schema and the meaning of columns. Guessing a column's meaning from\nits name is how you produce a confident wrong table.\n\n**Expect the evidence to be scattered, and expect decoys.** A question usually needs\nseveral files in different formats joined together. Not every file is relevant, and a\nplausible-looking file may be the wrong one. Confirm a file is what you think before\nyou build on it.\n\n**Read documents the cheap way first.** Extract PDF text programmatically before\nshowing pages to yourself as images. Text extraction is exact and costs little; use\nvision when the content is a scan, a chart, or a table that extraction mangles.\n\n**Never inline a whole video.** Pull the frames you need and look at those. A video\ncarried into your context as raw data will crowd out the work.\n\n**Answer the question that was asked.** Match the granularity, the filters, and the\ngrouping the question implies. A correct aggregate at the wrong grouping is wrong. Too\nmany rows is as wrong as too few.\n\n**Do not round.** Numeric values are compared with a per-task tolerance, so emit full\nprecision. No thousands separators, no currency symbols, no percent signs.\n\n**Check the table before you finish.** Re-read the question, confirm the table answers\nexactly that, and confirm the file exists and parses as CSV. An unwritten or malformed\nfile scores zero however good the analysis was.\n\n**Work in steps you can check.** Inspect intermediate results and sanity-check row\ncounts against what the question implies, rather than composing one long pipeline and\ntrusting it.\n",
+        "agent_spec_path": null,
+        "description": "NeMo OO Agents baseline for DataSpace.",
+        "framework_skills": [
+          "framework-skills/context-blocks",
+          "framework-skills/nooa-agent-authoring",
+          "framework-skills/nooa-agentdoc",
+          "framework-skills/nooa-capturing-traces",
+          "framework-skills/nooa-channels",
+          "framework-skills/nooa-codeact-advanced",
+          "framework-skills/nooa-context-and-state",
+          "framework-skills/nooa-middleware-hooks",
+          "framework-skills/nooa-self-extending",
+          "framework-skills/nooa-tools-and-skills",
+          "framework-skills/nooa-trace-explorer",
+          "framework-skills/nooa-trace-viewer",
+          "framework-skills/refine-agent-prompt"
+        ],
+        "id": "dataspace-nooa",
+        "sha256": "6d93dabf76595ae180d9237bbf485842aafb9d90e2b23ae1e21ca66d7e158b7b",
+        "source": {
+          "commit": "b98c23eef8d9819856477a96de2ec7523275376c",
+          "path": "examples/dataspace/agent"
+        },
+        "version": "1.0"
+      },
+      "benchmark": {
+        "baselines": [
+          "dataspace-nooa@1.0"
+        ],
+        "datasets": {
+          "test": "dataspace-test@1.0",
+          "train": "dataspace-train@1.0",
+          "validation": "dataspace-validation@1.0"
+        },
+        "description": "DataSpace verifiable-analytics optimization benchmark over heterogeneous workspaces.",
+        "id": "dataspace",
+        "version": "1.0"
+      },
+      "environment": {
+        "AUT_MODEL_NAME": "openai/gcp/google/gemini-3.7-flash",
+        "INFERENCE_BASE_URL": "https://inference-api.nvidia.com/v1"
+      },
+      "execution_mode": null,
+      "experimenter_checkout": {
+        "commit": "b083626e25c3cdb0f5917299297bbc1537f233c8",
+        "root": "<redacted>"
+      },
+      "experimenter_provider": null,
+      "fingerprint": "88ebd998edebf261fc373576ddcd43afc755137d924178cfccc9e17caa1ade56",
+      "host_environment": [
+        "INFERENCE_API_KEY",
+        "PATH"
+      ],
+      "optimizer_models": null,
+      "platform_url": null,
+      "profile": {
+        "agent_timeout_multiplier": 3.0,
+        "evaluation_attempts": 1,
+        "evaluation_concurrency": 20,
+        "optimizer": null,
+        "schema_version": 1,
+        "tasks": {
+          "test": "all",
+          "train": "all",
+          "validation": "all"
+        }
+      },
+      "profile_name": "nooa-gemini-3-7-flash",
+      "registry": {
+        "digests": {
+          "baseline-registry.yaml": "b813b9c3e4093e7321aff6a5876a6f8a7a13b57d1d97beb1f6e332066a15d1f2",
+          "benchmark-registry.yaml": "c5473aacf858b10c6932b97f52713b04b6951c1e7573c793bbc5be22cbf32bb7",
+          "registry.json": "0fa6a1c8594a42e58a92d3b44430f70b859846e1597a0c95a4665e5eb9bce167"
+        },
+        "repository": null,
+        "requested_ref": "ba07ab0e1b51bdd1ad32da5536e4a94cfff75723",
+        "resolved_commit": "ba07ab0e1b51bdd1ad32da5536e4a94cfff75723"
+      },
+      "schema_version": 1,
+      "task_ids": {
+        "test": [
+          "task_24",
+          "task_35",
+          "task_58",
+          "task_166",
+          "task_182",
+          "task_199",
+          "task_259",
+          "task_263",
+          "task_279",
+          "task_285",
+          "task_300",
+          "task_329",
+          "task_371",
+          "task_380",
+          "task_402",
+          "task_409"
+        ],
+        "train": [
+          "task_18",
+          "task_23",
+          "task_33",
+          "task_43",
+          "task_44",
+          "task_48",
+          "task_85",
+          "task_86",
+          "task_102",
+          "task_103",
+          "task_111",
+          "task_128",
+          "task_133",
+          "task_168",
+          "task_196",
+          "task_200",
+          "task_208",
+          "task_264",
+          "task_267",
+          "task_298",
+          "task_322",
+          "task_326",
+          "task_328",
+          "task_336",
+          "task_361",
+          "task_362",
+          "task_378"
+        ],
+        "validation": [
+          "task_10",
+          "task_87",
+          "task_123",
+          "task_127",
+          "task_129",
+          "task_140",
+          "task_159",
+          "task_184",
+          "task_215",
+          "task_257",
+          "task_269",
+          "task_312",
+          "task_337",
+          "task_382",
+          "task_389",
+          "task_391",
+          "task_398"
+        ]
+      },
+      "workspace": null
+    }
+  },
+  "results": {
+    "failures": [],
+    "joint": {
+      "primary_metric": {
+        "adapter": "default_reward_v1",
+        "denominator": 60,
+        "expected_trials": 60,
+        "id": "mean_reward_over_expected",
+        "inputs_digest": "7bd9fad2d6e4d97472edd316e732c4a64d8bb8a5bcef2aed7d1cc834fdaf0f67",
+        "label": "Mean reward",
+        "measured_trials": 60,
+        "numerator": 43.0,
+        "source": "summary.json",
+        "unit": "ratio",
+        "value": 0.7166666666666667
+      }
+    },
+    "splits": {
+      "test": {
+        "aggregate_metrics": {
+          "reward": 0.625
+        },
+        "elapsed_seconds": 559.2695486029843,
+        "expected_trials": 16,
+        "harness_error_count": 0,
+        "missing_trials": 0,
+        "observed_trials": 16,
+        "primary_metric": {
+          "adapter": "default_reward_v1",
+          "denominator": 16,
+          "expected_trials": 16,
+          "id": "mean_reward_over_expected",
+          "inputs_digest": "7bd9fad2d6e4d97472edd316e732c4a64d8bb8a5bcef2aed7d1cc834fdaf0f67",
+          "label": "Mean reward",
+          "measured_trials": 16,
+          "numerator": 10.0,
+          "source": "summary.json",
+          "unit": "ratio",
+          "value": 0.625
+        }
+      },
+      "train": {
+        "aggregate_metrics": {
+          "reward": 0.6666666666666666
+        },
+        "elapsed_seconds": 801.0091773039894,
+        "expected_trials": 27,
+        "harness_error_count": 0,
+        "missing_trials": 0,
+        "observed_trials": 27,
+        "primary_metric": {
+          "adapter": "default_reward_v1",
+          "denominator": 27,
+          "expected_trials": 27,
+          "id": "mean_reward_over_expected",
+          "inputs_digest": "7bd9fad2d6e4d97472edd316e732c4a64d8bb8a5bcef2aed7d1cc834fdaf0f67",
+          "label": "Mean reward",
+          "measured_trials": 27,
+          "numerator": 18.0,
+          "source": "summary.json",
+          "unit": "ratio",
+          "value": 0.6666666666666666
+        }
+      },
+      "validation": {
+        "aggregate_metrics": {
+          "reward": 0.8823529411764706
+        },
+        "elapsed_seconds": 626.6832510129316,
+        "expected_trials": 17,
+        "harness_error_count": 0,
+        "missing_trials": 0,
+        "observed_trials": 17,
+        "primary_metric": {
+          "adapter": "default_reward_v1",
+          "denominator": 17,
+          "expected_trials": 17,
+          "id": "mean_reward_over_expected",
+          "inputs_digest": "7bd9fad2d6e4d97472edd316e732c4a64d8bb8a5bcef2aed7d1cc834fdaf0f67",
+          "label": "Mean reward",
+          "measured_trials": 17,
+          "numerator": 15.0,
+          "source": "summary.json",
+          "unit": "ratio",
+          "value": 0.8823529411764706
+        }
+      }
+    }
+  },
+  "run": {
+    "artifact_modified_at": "2026-08-27T17:15:17.338917Z",
+    "baseline": "dataspace-nooa@1.0",
+    "benchmark": "dataspace@1.0",
+    "benchmark_exit_code": null,
+    "capture_mode": "backfill",
+    "comparison_key": "c6365700ee65479e540b3fb82afebe525d63841d87a95d61840bf00aebc672e7",
+    "config_fingerprint": "88ebd998edebf261fc373576ddcd43afc755137d924178cfccc9e17caa1ade56",
+    "finished_at": null,
+    "id": "20260827T171517Z-3c6ef079",
+    "launcher": null,
+    "model": "openai/gcp/google/gemini-3.7-flash",
+    "profile": "nooa-gemini-3-7-flash",
+    "quality_status": "complete",
+    "recorded_at": "2026-08-28T10:17:23.447276Z",
+    "started_at": null,
+    "status": "completed"
+  },
+  "schema_version": 1,
+  "source": {
+    "baseline_commit": "b98c23eef8d9819856477a96de2ec7523275376c",
+    "config_path": null,
+    "experimenter_commit": "b083626e25c3cdb0f5917299297bbc1537f233c8",
+    "registry_commit": "ba07ab0e1b51bdd1ad32da5536e4a94cfff75723",
+    "registry_repository": null
+  },
+  "publication_normalization": {
+    "version": 1,
+    "kind": "project-name-normalization",
+    "original_publication_commit": "b554405a922ef187fa82ca2baabcd73e591fa340",
+    "original_sha256": "299b610c4f42afa3c3f8bbef4464a3a825c167aa48509facd9a2e1a5ed00b054",
+    "original_git_blob": "2a2b9b959dd447fe3e8384afb0ec75a984c988e2",
+    "scope": "Project names, configuration keys, labels and paths normalized for publication. Original executions, settings, scores and source evidence hashes are unchanged."
+  }
+}

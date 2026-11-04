@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Intermediate image: the DataSpace workbench plus this agent's runtime, baked in.
+#
+# Why: the workbench ships Python 3.11 and no NOOA, so without this every task
+# container downloads a Python interpreter and ~67 packages on startup. At 60 tasks
+# that is 60 identical downloads; at 128 concurrent it is 128 simultaneous PyPI
+# clients, which is how you get throttled. A measured 60-task run showed those `uv`
+# processes as the single largest CPU consumer on the host.
+#
+# Baking makes it one download, cached as a Docker layer and shared by every task
+# image built FROM this one.
+#
+# The optimizer can still change dependencies. This image is a *starting point*, not a
+# lock: the agent wrapper runs `uv sync` against the candidate's own uploaded lockfile
+# at setup time. If the candidate changed nothing that is a near-instant no-op against
+# an already-satisfied environment; if it added a package, only the delta is fetched.
+# The warm uv cache below is what makes the unchanged case fast and offline.
+#
+# Build from the repository root:
+#   docker build -t dataspace-workbench-agent:1.0 \
+#     -f benchmarks/dataspace/Dockerfile.runtime benchmarks/dataspace/baselines/nooa
+#
+# Rebuild when agent/uv.lock changes. Task images pin this by tag, so bump the tag
+# rather than mutating :1.0 in place if a run's provenance matters.
+
+ARG BASE_IMAGE=dataspace-workbench:1.0
+FROM ${BASE_IMAGE}
+
+# Paths must match harbor_wrapper.py's REMOTE_* constants, which is how the wrapper
+# detects that a runtime is already present and skips the cold install.
+ENV UV_CACHE_DIR=/installed-agent/uv-cache \
+    UV_PROJECT_ENVIRONMENT=/installed-agent/venv \
+    UV_PYTHON_INSTALL_DIR=/installed-agent/python \
+    UV_PYTHON_PREFERENCE=only-managed \
+    UV_NO_PROGRESS=1
+
+COPY --from=ghcr.io/astral-sh/uv:0.9.5 /uv /installed-agent/bin/uv
+
+# The lockfile alone, so this layer is invalidated only by a dependency change and not
+# by every edit to agent source.
+COPY pyproject.toml uv.lock /installed-agent/project/
+
+RUN /installed-agent/bin/uv python install 3.12 \
+ && /installed-agent/bin/uv sync --project /installed-agent/project --frozen --no-dev \
+ && /installed-agent/venv/bin/python -c "import nooa; print('baked nooa runtime OK', nooa.__file__)" \
+ && mkdir -p /workspace/traces /app/artifacts \
+ && chmod -R a+rwX /installed-agent /workspace/traces /app/artifacts
+
+WORKDIR /app

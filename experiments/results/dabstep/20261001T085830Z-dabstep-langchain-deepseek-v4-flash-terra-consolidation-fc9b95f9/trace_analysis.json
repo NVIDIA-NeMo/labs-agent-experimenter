@@ -1,0 +1,123 @@
+{
+  "batch_reviews": [],
+  "configuration": {
+    "batch_model": "openai/nvidia/nvidia/nemotron-3.5-lightning",
+    "concurrency": 8,
+    "final_model": "openai/openai/openai/gpt-5.6-terra",
+    "trace_session_id": "20261002_070159_trace_analysis_8b549786"
+  },
+  "coverage": {
+    "accounted_candidate_count": 0,
+    "extracted_candidate_count": 0,
+    "fallback_candidate_count": 0,
+    "model_reviewed_candidate_count": 0,
+    "omitted_candidate_count": 0
+  },
+  "evidence_catalog": [],
+  "findings": [],
+  "generated_at": "2026-10-02T07:02:11.693540Z",
+  "reviewers": [
+    {
+      "batch_size": 25,
+      "candidate_count": 0,
+      "errors": [],
+      "failed_batch_count": 0,
+      "id": "error-mention-reviewer",
+      "kind": "nooa-predict-text",
+      "successful_batch_count": 0
+    },
+    {
+      "batch_size": null,
+      "candidate_count": 0,
+      "errors": [],
+      "failed_batch_count": null,
+      "id": "final-reviewer",
+      "kind": "nooa-codeact-structured",
+      "successful_batch_count": null
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "analyzed_agent_names": [
+      "unknown trace root"
+    ],
+    "analyzed_trace_count": 0,
+    "artifact_name": "output",
+    "discovered_trace_count": 8,
+    "failed_trace_count": 8,
+    "selected_trace_count": 8,
+    "trace_errors": [
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20260928_204412_7e2e7361.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20260928_204412_7e2e7361.nooa.jsonl"
+      },
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20260929_082948_ec678dd3.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20260929_082948_ec678dd3.nooa.jsonl"
+      },
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20260930_122840_5332317d.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20260930_122840_5332317d.nooa.jsonl"
+      },
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20260930_133309_18e5308e.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20260930_133309_18e5308e.nooa.jsonl"
+      },
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20260930_134704_2c965f6e.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20260930_134704_2c965f6e.nooa.jsonl"
+      },
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20260930_140810_60d49044.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20260930_140810_60d49044.nooa.jsonl"
+      },
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20261001_085230_6967cc51.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20261001_085230_6967cc51.nooa.jsonl"
+      },
+      {
+        "error": "ValueError: File does not appear to be a valid trace file: 20261001_091303_a1b28638.nooa.jsonl Expected JSONL with OTLP span objects (each with a 'name' and 'span_id'). This may be an eval results file or another format.",
+        "trace": "dabstep/dabstep-langchain-deepseek-v4-flash-terra-consolidation/dabstep-langchain/iterations/iteration-0001/experiment/openshell-live/experimenter-traces/20261001_091303_a1b28638.nooa.jsonl"
+      }
+    ]
+  },
+  "status": "partial",
+  "summary": {
+    "affected_trace_count": 0,
+    "candidate_group_count": 0,
+    "category_counts": {},
+    "error_mention_count": 0,
+    "finding_count": 0,
+    "headline": "No matching trace evidence was extracted.",
+    "non_issue_candidate_group_count": 0,
+    "notable_finding_ids": [],
+    "omitted_candidate_group_count": 0,
+    "overall_assessment": "The configured deterministic extractors found no evidence to review.",
+    "reviewed_candidate_group_count": 0,
+    "severity_counts": {},
+    "subject_counts": {},
+    "unresolved_candidate_group_count": 0
+  },
+  "timing": {
+    "agents": {
+      "error-mention-reviewer": {
+        "extraction_seconds": 6.089,
+        "review_seconds": 0.0
+      }
+    },
+    "extraction_seconds": 6.089,
+    "final_review_seconds": 0.001,
+    "review_seconds": 0.0,
+    "total_seconds": 11.818
+  },
+  "trace_overviews": [],
+  "unresolved_refs": [],
+  "publication_normalization": {
+    "version": 1,
+    "kind": "project-name-normalization",
+    "original_publication_commit": "b554405a922ef187fa82ca2baabcd73e591fa340",
+    "original_sha256": "d5411124e20063155dc192e49ecf36360758cbf3f2bc63411df32715f286fbd5",
+    "original_git_blob": "56cd1de05d3c3c420e05bf5b2ce0f650ec0d3d1b",
+    "scope": "Project names, configuration keys, labels and paths normalized for publication. Original executions, settings, scores and source evidence hashes are unchanged."
+  }
+}

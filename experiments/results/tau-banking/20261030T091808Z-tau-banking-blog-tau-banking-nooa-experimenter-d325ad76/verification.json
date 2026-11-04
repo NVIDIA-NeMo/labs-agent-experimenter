@@ -1,0 +1,174 @@
+{
+  "accounting_scope": "Target counts describe the published baseline and agent-24 test jobs, including helpers and summaries; previous_winner retains agent-10 for provenance. The usage ledger includes all three held-out jobs and original optimization usage. User/judge calls are excluded from target counts; global usage remains partial and is not billing.",
+  "auxiliary_scoring": {
+    "context_window_failed_groups": 30,
+    "coverage_is_partial": true,
+    "final_round_scheduled_groups": 80,
+    "same_coverage_for_all_six_candidates": true,
+    "scored_groups": 50
+  },
+  "checks": {
+    "all_84_budgets_pass": true,
+    "all_84_official_verifier_statuses": true,
+    "all_84_trial_configs_match_original_job": true,
+    "all_final_verifier_requirements_passed": true,
+    "all_invalid_endings_reviewed_and_zero": true,
+    "all_native_primary_validation_verified": true,
+    "all_top_level_agent_errors_reviewed": true,
+    "baseline_source_result_hashes_match": true,
+    "baseline_three_trials_per_each_of_28_tasks": true,
+    "cadence_within_30_minutes_launch_to_finish": true,
+    "final_audit_worker_exit_zero": true,
+    "full_trace_scope": true,
+    "no_harness_or_retry_events_during_run": true,
+    "original_168_heldout_trials_verified": true,
+    "protected_original_artifact_hashes_match": true,
+    "published_winner_three_trials_per_each_of_28_tasks": true,
+    "retrospective_selection_intact": true
+  },
+  "heldout_evaluation": {
+    "attempt_id": "0865b96abe2f47fc8587993668ae1332",
+    "expected_trials": 84,
+    "finished_at": "2026-11-02T13:09:00.364104+00:00",
+    "observed_trials": 84,
+    "rerun": false,
+    "started_at": "2026-11-02T11:07:38.443683+00:00"
+  },
+  "native_run_id": "a688be27-f2ab-4cf6-9ea4-c7ef479adb1a",
+  "original_winner": "agent-10",
+  "passed": true,
+  "publication_scope": "Only sanitized records and audit metadata are published; original source summaries and raw traces/configurations remain on the execution host.",
+  "record_id": "20261030T091808Z-d325ad76",
+  "roles": {
+    "baseline": {
+      "attempts": 84,
+      "harness_errors": 0,
+      "mean_reward": 0.25,
+      "median_agent_execution_seconds": 247.493744,
+      "passes": 21.0,
+      "repeats_per_task": 3,
+      "retries": 0,
+      "target_model_calls": 3988,
+      "target_model_tokens": {
+        "completion": 4003692,
+        "completion_details.reasoning": 3243629,
+        "prompt": 168883079,
+        "prompt_details.cache_read": 143720448
+      },
+      "tasks": 28,
+      "termination_counts": {
+        "max_steps": 21,
+        "null": 7,
+        "user_stop": 56
+      },
+      "trace_audit_sha256": "4241d0b1d692cd5c506c7f8af568f838b4fd738348854f3238b6fde430ad9a4f",
+      "trace_bytes": 1642166571
+    },
+    "previous_winner": {
+      "attempts": 84,
+      "harness_errors": 0,
+      "mean_reward": 0.3333333333333333,
+      "median_agent_execution_seconds": 563.6204125,
+      "passes": 28.0,
+      "repeats_per_task": 3,
+      "retries": 0,
+      "target_model_calls": 10692,
+      "target_model_tokens": {
+        "completion": 10316812,
+        "completion_details.reasoning": 7264275,
+        "prompt": 469111006,
+        "prompt_details.cache_read": 376063744
+      },
+      "tasks": 28,
+      "termination_counts": {
+        "max_steps": 5,
+        "null": 8,
+        "user_stop": 71
+      },
+      "trace_audit_sha256": "0c8ac504a4a0bddc3c011c636aeacec31d939833f04c5d28dfde0b72282447da",
+      "trace_bytes": 4784308721
+    },
+    "winner": {
+      "attempts": 84,
+      "candidate": "agent-24",
+      "estimated_task_repeat_sd": 0.06520506636966263,
+      "harness_errors": 0,
+      "mean_reward": 0.35714285714285715,
+      "median_agent_execution_seconds": 603.7902879999999,
+      "passes": 30,
+      "repeats_per_task": 3,
+      "retries": 0,
+      "source_files_sha256": {
+        "ETHOS.md": "68197a10f370549eb3c3feebad7da4bdeaeaac3cbe431f5bd8c81e86b646a434",
+        "agent.py": "2ecc6b5a48c6cc86ea3fca27f6c8c90c672a960c500e6c6a470fea0894c26b17",
+        "architecture.md": "3760e5930d1a266cfd94b9a7e61e44494bdc8baeac3debe3a51a28dd5320d203",
+        "harbor_wrapper.py": "53600252b63b9e98fdae935dc2604f47226070d0bc6a50b2f09aa0a46f69b941",
+        "main.py": "620479cec641769541d30c42e7317fd40277642f8f8048373d5b8fb8996c2c1c",
+        "pyproject.toml": "7b5e59acacf39c7d29041e35dfc326c2a86786b964a7f41bed837d62ba731fb6",
+        "uv.lock": "edf66bf19c435ec9ff258e395f2ff5d8d68f56a234b5b4bd502583735d95a92e"
+      },
+      "summary_sha256": "0343be4ecf5f04bf48ff1aacbab3015697550407ff21703f18222d73e55a5e9b",
+      "target_model_calls": 11770,
+      "target_model_tokens": {
+        "completion": 12585857,
+        "completion_details.reasoning": 8786742,
+        "prompt": 520889132,
+        "prompt_details.cache_read": 417910016
+      },
+      "tasks": 28,
+      "termination_counts": {
+        "agent_stop": 2,
+        "max_steps": 2,
+        "null": 2,
+        "user_stop": 78
+      },
+      "trace_audit_sha256": "56364f6f104d2bff9c4267a1943fad377c9480b2e1a13d8a707345246d0ed6a0",
+      "trace_bytes": 5388857140
+    }
+  },
+  "schema_version": 1,
+  "selection": {
+    "basis": "validation",
+    "candidate": "agent-24",
+    "original_winner": "agent-10",
+    "reason": "Retrospective replay of MR !334: validation reward ties are resolved by validation-trajectory aggregate, then train objectives, then oldest candidate. Agent-24 uniquely wins the trajectory tie-break; held-out scores were not used.",
+    "replayed_at": "2026-11-02T10:53:51.489966+00:00",
+    "retrospective": true,
+    "rule_mr": 334,
+    "rule_source_commit": "77def1a87cd9c478cea43456c72686f8b60c8831",
+    "validation_ties": [
+      {
+        "candidate": "agent-10",
+        "train_reward": 0.13333333333333333,
+        "trajectory_aggregate": 0.08922656250000001,
+        "validation_reward": 0.42857142857142855,
+        "validation_successes": 12.0,
+        "validation_tasks": 28
+      },
+      {
+        "candidate": "agent-16",
+        "train_reward": 0.3333333333333333,
+        "trajectory_aggregate": 0.21597045,
+        "validation_reward": 0.42857142857142855,
+        "validation_successes": 12.0,
+        "validation_tasks": 28
+      },
+      {
+        "candidate": "agent-24",
+        "train_reward": null,
+        "trajectory_aggregate": 0.28197890625,
+        "validation_reward": 0.42857142857142855,
+        "validation_successes": 12.0,
+        "validation_tasks": 28
+      }
+    ]
+  },
+  "submission_id": "exp_d8dfdbea1a6f421995e5e69739f21ee4",
+  "validation": {
+    "baseline_passes_of_28": 7,
+    "retained_trials": 868,
+    "winner_passes_of_28": 12
+  },
+  "verified_at": "2026-11-02T15:30:30.611480+00:00",
+  "winner": "agent-24"
+}

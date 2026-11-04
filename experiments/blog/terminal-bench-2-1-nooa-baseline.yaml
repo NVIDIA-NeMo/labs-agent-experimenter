@@ -1,0 +1,123 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 1
+require_shared_baseline: true
+benchmark_path: ../../benchmarks/terminal-bench-2-1
+benchmark_name: terminal-bench-2-1
+baselines:
+- terminal-bench-2-1-nooa
+profile_name: blog-terminal-bench-2-1-nooa-baseline
+bridge_max_concurrent_evaluations: 3
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+profile:
+  schema_version: 1
+  evaluation_attempts: 3
+  evaluation_concurrency: 15
+  agent_timeout_multiplier: 3.0
+  force_build: false
+  tasks:
+    train:
+    - adaptive-rejection-sampler
+    - bn-fit-modify
+    - cancel-async-tasks
+    - circuit-fibsqrt
+    - code-from-image
+    - compile-compcert
+    - configure-git-webserver
+    - constraints-scheduling
+    - crack-7z-hash
+    - distribution-search
+    - extract-elf
+    - filter-js-from-html
+    - fix-ocaml-gc
+    - git-leak-recovery
+    - hf-model-inference
+    - kv-store-grpc
+    - large-scale-text-editing
+    - model-extraction-relu-logits
+    - modernize-scientific-stack
+    - mteb-retrieve
+    - multi-source-data-merger
+    - overfull-hbox
+    - password-recovery
+    - pytorch-model-cli
+    - regex-chess
+    - reshard-c4-data
+    - sqlite-db-truncate
+    - sqlite-with-gcov
+    - torch-pipeline-parallelism
+    - write-compressor
+    validation:
+    - build-pmars
+    - caffe-cifar-10
+    - count-dataset-tokens
+    - custom-memory-heap-crash
+    - feal-linear-cryptanalysis
+    - fix-code-vulnerability
+    - gcode-to-text
+    - gpt2-codegolf
+    - log-summary-date-ranges
+    - mcmc-sampling-stan
+    - path-tracing
+    - polyglot-c-py
+    - protein-assembly
+    - prove-plus-comm
+    - qemu-alpine-ssh
+    - qemu-startup
+    - raman-fitting
+    - rstan-to-pystan
+    - sanitize-git-repo
+    test:
+    - break-filter-js-from-html
+    - build-cython-ext
+    - build-pov-ray
+    - chess-best-move
+    - cobol-modernization
+    - db-wal-recovery
+    - dna-assembly
+    - dna-insert
+    - extract-moves-from-video
+    - feal-differential-cryptanalysis
+    - financial-document-processor
+    - fix-git
+    - git-multibranch
+    - headless-terminal
+    - install-windows-3.11
+    - largest-eigenval
+    - llm-inference-batching-scheduler
+    - mailman
+    - make-doom-for-mips
+    - make-mips-interpreter
+    - merge-diff-arc-agi-task
+    - mteb-leaderboard
+    - nginx-request-logging
+    - openssl-selfsigned-cert
+    - path-tracing-reverse
+    - polyglot-rust-c
+    - portfolio-optimization
+    - pypi-server
+    - pytorch-model-recovery
+    - query-optimize
+    - regex-log
+    - sam-cell-seg
+    - schemelike-metacircular-eval
+    - sparql-university
+    - torch-tensor-parallelism
+    - train-fasttext
+    - tune-mjcf
+    - video-processing
+    - vulnerable-secret
+    - winning-avg-corewars
+iteration: 1
+baseline_only: true
+validate_only: false
+environment:
+  AUT_MODEL_NAME: openai/nvidia/deepseek-ai/deepseek-v4-flash
+  AUT_REASONING_EFFORT: high
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+  OPENAI_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- PATH
+- INFERENCE_API_KEY

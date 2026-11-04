@@ -1,0 +1,150 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Three harder training tasks; all five original tasks are used for validation.
+# Test: random.Random(20261016).sample(sorted(89 canonical IDs minus those five), 10).
+schema_version: 1
+benchmark_name: terminal-bench-2-1
+baselines:
+- terminal-bench-2-1-nooa
+profile_name: terminal-bench-2-1-nooa-nemotron-3-5-super-vl-generalization
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+profile:
+  schema_version: 1
+  evaluation_attempts: 5
+  evaluation_concurrency: 20
+  agent_timeout_multiplier: 3.0
+  force_build: false
+  tasks:
+    train:
+    - build-cython-ext
+    - large-scale-text-editing
+    - polyglot-rust-c
+    validation:
+    - fix-git
+    - build-pmars
+    - build-cython-ext
+    - large-scale-text-editing
+    - polyglot-rust-c
+    test:
+    - distribution-search
+    - sanitize-git-repo
+    - raman-fitting
+    - password-recovery
+    - sam-cell-seg
+    - llm-inference-batching-scheduler
+    - portfolio-optimization
+    - feal-differential-cryptanalysis
+    - constraints-scheduling
+    - regex-log
+    allow_task_overlap: true
+  optimizer:
+    strategy: evolutionary
+    analyzer: trace
+    proposer: code-change
+    terminator: convergence
+    trajectory_scorer: goal-tree
+    selector: pareto-diversity
+    selector_config:
+      max_summary_tokens: 80000
+      objectives:
+      - validation
+    terminator_config: {}
+    builder_config:
+      max_summary_tokens: 80000
+      max_fix_attempts: 2
+      max_architecture_doc_iterations: 10
+      model_catalog_path: null
+    max_rounds: 15
+    min_rounds_before_stopping: 5
+    max_survivors: 1
+    max_proposals: 2
+    max_trajectory_tasks: 3
+    max_train_batch_tasks: 5
+    train_batch_seed: 0
+    max_summary_tokens: 80000
+    model_catalog_path: null
+    objective_function:
+    - name: reward
+      direction: maximize
+    regression_metrics: []
+    source:
+      clone_depth: null
+      source_path: null
+      entrypoint: null
+    trajectory_scorer_config:
+      max_depth: 3
+      max_initial_depth: 2
+      min_initial_nodes: 3
+      max_initial_nodes: 4
+    analyzer_config:
+      max_summary_tokens: 80000
+      max_trials: 10
+      max_divergent_pairs: 5
+      rationalizer:
+        max_summary_tokens: 80000
+      trace_analyzer:
+        max_summary_tokens: 80000
+    proposer_config:
+      max_summary_tokens: 80000
+    outcome_evaluator_config:
+      force_rerun: false
+      job_name: null
+      jobs_dir: eval-and-optimize/results
+      n_attempts: 5
+      n_concurrent_trials: 20
+      quiet: false
+      verifier_timeout_multiplier: 2.0
+      agent_timeout_multiplier: 2.0
+      agent_setup_timeout_multiplier: 1.0
+      environment_build_timeout_multiplier: 1.0
+      artifacts: []
+      retry:
+        exclude_exceptions: []
+      import_path: harbor_wrapper:WrappedAgent
+      scope_import_path: true
+      agent_model_name: openai/nvidia/nvidia/nemotron-3.5-super-vl
+      trace_dir: /workspace/traces
+      trace_format: otlp
+      allowed_hosts: []
+      agent_env:
+        AUT_REASONING_EFFORT: high
+iteration: 1
+model_connections:
+  default:
+    model: openai/openai/gpt-5.6-terra
+    reasoning_effort: medium
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+  convergence_terminator:
+    model: openai/openai/gpt-5.6-luna
+    reasoning_effort: low
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+  goal_tree_generator:
+    model: openai/openai/gpt-5.6-luna
+    reasoning_effort: low
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+  goal_tree_trajectory_scorer:
+    model: openai/openai/gpt-5.6-luna
+    reasoning_effort: low
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+baseline_only: false
+validate_only: false
+bridge_max_concurrent_evaluations: 1
+environment:
+  AUT_MODEL_NAME: openai/nvidia/nvidia/nemotron-3.5-super-vl
+  AUT_REASONING_EFFORT: high
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+  OPENAI_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- PATH
+- INFERENCE_API_KEY
+benchmark_path: ../benchmarks/terminal-bench-2-1

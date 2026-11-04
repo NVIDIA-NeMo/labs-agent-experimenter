@@ -1,0 +1,746 @@
+{
+  "artifacts": {
+    "generator_version": 6,
+    "output_name": "tau-baseline-deepseek-v4-flash",
+    "output_root": "artifacts/tau-baseline-deepseek-v4-flash",
+    "record_digest": "1a437786a9df5efa436178fc3aa10b7fed214a7bd8ee628596bc18611533db6b",
+    "resolved_config": "artifacts/tau-baseline-deepseek-v4-flash/tau2-bench/banking-knowledge-nooa-local-deepseek-v4-flash/tau2-nooa/resolved-config.yaml",
+    "resolved_config_sha256": "0175250d788a51f0eab7b8b33376a24800ea0da1195bf02e90d965df318cfe23",
+    "summary_sha256": "06ffb2cafa5082726678aeae4620fe4752eda8c40ecbc17b0f325f3cbbea09a9"
+  },
+  "ci": {},
+  "experiment": {
+    "resolved_config": {
+      "allow_dirty": false,
+      "allowed_hosts": [
+        "172.17.0.1",
+        "inference-api.nvidia.com"
+      ],
+      "baseline": {
+        "agent_spec": null,
+        "agent_spec_path": "examples/tau2-bench/AGENT-SPEC.md",
+        "description": "NeMo OO Agents baseline for Tau2 Bench.",
+        "framework_skills": [
+          "framework-skills/context-blocks",
+          "framework-skills/nooa-agent-authoring",
+          "framework-skills/nooa-agentdoc",
+          "framework-skills/nooa-capturing-traces",
+          "framework-skills/nooa-channels",
+          "framework-skills/nooa-codeact-advanced",
+          "framework-skills/nooa-context-and-state",
+          "framework-skills/nooa-middleware-hooks",
+          "framework-skills/nooa-self-extending",
+          "framework-skills/nooa-tools-and-skills",
+          "framework-skills/nooa-trace-explorer",
+          "framework-skills/nooa-trace-viewer",
+          "framework-skills/refine-agent-prompt"
+        ],
+        "id": "tau2-nooa",
+        "sha256": "3d08d21419e58a103576a0e70627e1a9968ab4092cd4bd6b9c7bafc018ad26e0",
+        "source": {
+          "commit": "ae91c84e3344fa32980032a9ba128fd495795c41",
+          "path": "examples/tau2-bench/agent"
+        },
+        "version": "1.0"
+      },
+      "benchmark": {
+        "baselines": [
+          "tau2-nooa@1.0"
+        ],
+        "datasets": {
+          "test": "tau2-bench-test@2.0",
+          "train": "tau2-bench-train@2.0",
+          "validation": "tau2-bench-validation@2.0"
+        },
+        "description": "Tau2 customer-service optimization benchmark.",
+        "id": "tau2-bench",
+        "version": "2.0"
+      },
+      "environment": {
+        "AUT_MODEL_NAME": "openai/deepseek-ai/DeepSeek-V4-Flash-0731",
+        "INFERENCE_BASE_URL": "https://inference-api.nvidia.com/v1",
+        "OPENAI_BASE_URL": "http://172.17.0.1:8001/v1",
+        "TAU2_NL_ASSERTIONS_MODEL": "openai/nvidia/nvidia/nemotron-3-ultra",
+        "TAU2_USER_MODEL": "openai/nvidia/nvidia/nemotron-3-ultra",
+        "TAU3_RUNTIME_URL": "http://localhost:8000/mcp"
+      },
+      "execution_mode": null,
+      "experimenter_checkout": {
+        "commit": "e25c36dc59685cfce99c1bea96c3aed8194a3d9d",
+        "root": "<redacted>"
+      },
+      "experimenter_provider": null,
+      "fingerprint": "ebcf5bbd3aedd08f81807ce6891e5e25932eb3a45dd020e56b72e23b4a5a4a2c",
+      "host_environment": [
+        "INFERENCE_API_KEY",
+        "OPENAI_API_KEY",
+        "PATH"
+      ],
+      "optimizer_models": null,
+      "platform_url": null,
+      "profile": {
+        "agent_timeout_multiplier": 1.0,
+        "evaluation_attempts": 1,
+        "evaluation_concurrency": 8,
+        "optimizer": null,
+        "schema_version": 1,
+        "tasks": {
+          "test": [
+            "tau2-banking-knowledge-006",
+            "tau2-banking-knowledge-007",
+            "tau2-banking-knowledge-016",
+            "tau2-banking-knowledge-017",
+            "tau2-banking-knowledge-023",
+            "tau2-banking-knowledge-024",
+            "tau2-banking-knowledge-031",
+            "tau2-banking-knowledge-032",
+            "tau2-banking-knowledge-038",
+            "tau2-banking-knowledge-039",
+            "tau2-banking-knowledge-046",
+            "tau2-banking-knowledge-047",
+            "tau2-banking-knowledge-053",
+            "tau2-banking-knowledge-054",
+            "tau2-banking-knowledge-060",
+            "tau2-banking-knowledge-061",
+            "tau2-banking-knowledge-067",
+            "tau2-banking-knowledge-068",
+            "tau2-banking-knowledge-074",
+            "tau2-banking-knowledge-075",
+            "tau2-banking-knowledge-081",
+            "tau2-banking-knowledge-082",
+            "tau2-banking-knowledge-088",
+            "tau2-banking-knowledge-089",
+            "tau2-banking-knowledge-095",
+            "tau2-banking-knowledge-096",
+            "tau2-banking-knowledge-099",
+            "tau2-banking-knowledge-102"
+          ],
+          "train": [
+            "tau2-banking-knowledge-001",
+            "tau2-banking-knowledge-002",
+            "tau2-banking-knowledge-003",
+            "tau2-banking-knowledge-008",
+            "tau2-banking-knowledge-010",
+            "tau2-banking-knowledge-012",
+            "tau2-banking-knowledge-018",
+            "tau2-banking-knowledge-019",
+            "tau2-banking-knowledge-020",
+            "tau2-banking-knowledge-025",
+            "tau2-banking-knowledge-026",
+            "tau2-banking-knowledge-027",
+            "tau2-banking-knowledge-033",
+            "tau2-banking-knowledge-034",
+            "tau2-banking-knowledge-035",
+            "tau2-banking-knowledge-040",
+            "tau2-banking-knowledge-041",
+            "tau2-banking-knowledge-043",
+            "tau2-banking-knowledge-048",
+            "tau2-banking-knowledge-049",
+            "tau2-banking-knowledge-050",
+            "tau2-banking-knowledge-055",
+            "tau2-banking-knowledge-056",
+            "tau2-banking-knowledge-057",
+            "tau2-banking-knowledge-062",
+            "tau2-banking-knowledge-063",
+            "tau2-banking-knowledge-064",
+            "tau2-banking-knowledge-069",
+            "tau2-banking-knowledge-070",
+            "tau2-banking-knowledge-071",
+            "tau2-banking-knowledge-076",
+            "tau2-banking-knowledge-077",
+            "tau2-banking-knowledge-078",
+            "tau2-banking-knowledge-083",
+            "tau2-banking-knowledge-084",
+            "tau2-banking-knowledge-085",
+            "tau2-banking-knowledge-090",
+            "tau2-banking-knowledge-091",
+            "tau2-banking-knowledge-092",
+            "tau2-banking-knowledge-097",
+            "tau2-banking-knowledge-098"
+          ],
+          "validation": [
+            "tau2-banking-knowledge-004",
+            "tau2-banking-knowledge-005",
+            "tau2-banking-knowledge-014",
+            "tau2-banking-knowledge-015",
+            "tau2-banking-knowledge-021",
+            "tau2-banking-knowledge-022",
+            "tau2-banking-knowledge-028",
+            "tau2-banking-knowledge-029",
+            "tau2-banking-knowledge-036",
+            "tau2-banking-knowledge-037",
+            "tau2-banking-knowledge-044",
+            "tau2-banking-knowledge-045",
+            "tau2-banking-knowledge-051",
+            "tau2-banking-knowledge-052",
+            "tau2-banking-knowledge-058",
+            "tau2-banking-knowledge-059",
+            "tau2-banking-knowledge-065",
+            "tau2-banking-knowledge-066",
+            "tau2-banking-knowledge-072",
+            "tau2-banking-knowledge-073",
+            "tau2-banking-knowledge-079",
+            "tau2-banking-knowledge-080",
+            "tau2-banking-knowledge-086",
+            "tau2-banking-knowledge-087",
+            "tau2-banking-knowledge-093",
+            "tau2-banking-knowledge-094",
+            "tau2-banking-knowledge-100",
+            "tau2-banking-knowledge-101"
+          ]
+        }
+      },
+      "profile_name": "banking-knowledge-nooa-local-deepseek-v4-flash",
+      "registry": {
+        "digests": {
+          "baseline-registry.yaml": "e31108d0b4827d219b9bef4af16ceb80dd8d53e1a77fa78f86125f09f675237e",
+          "benchmark-registry.yaml": "c5473aacf858b10c6932b97f52713b04b6951c1e7573c793bbc5be22cbf32bb7",
+          "registry.json": "f926850e8fa924331047fccc225dcb6d1e33568f7b651d271a30c0c95e389966"
+        },
+        "repository": null,
+        "requested_ref": "9aa43840fe1f0073fb54483a8288ea1875b0c8ee",
+        "resolved_commit": "9aa43840fe1f0073fb54483a8288ea1875b0c8ee"
+      },
+      "schema_version": 1,
+      "task_ids": {
+        "test": [
+          "tau2-banking-knowledge-006",
+          "tau2-banking-knowledge-007",
+          "tau2-banking-knowledge-016",
+          "tau2-banking-knowledge-017",
+          "tau2-banking-knowledge-023",
+          "tau2-banking-knowledge-024",
+          "tau2-banking-knowledge-031",
+          "tau2-banking-knowledge-032",
+          "tau2-banking-knowledge-038",
+          "tau2-banking-knowledge-039",
+          "tau2-banking-knowledge-046",
+          "tau2-banking-knowledge-047",
+          "tau2-banking-knowledge-053",
+          "tau2-banking-knowledge-054",
+          "tau2-banking-knowledge-060",
+          "tau2-banking-knowledge-061",
+          "tau2-banking-knowledge-067",
+          "tau2-banking-knowledge-068",
+          "tau2-banking-knowledge-074",
+          "tau2-banking-knowledge-075",
+          "tau2-banking-knowledge-081",
+          "tau2-banking-knowledge-082",
+          "tau2-banking-knowledge-088",
+          "tau2-banking-knowledge-089",
+          "tau2-banking-knowledge-095",
+          "tau2-banking-knowledge-096",
+          "tau2-banking-knowledge-099",
+          "tau2-banking-knowledge-102"
+        ],
+        "train": [
+          "tau2-banking-knowledge-001",
+          "tau2-banking-knowledge-002",
+          "tau2-banking-knowledge-003",
+          "tau2-banking-knowledge-008",
+          "tau2-banking-knowledge-010",
+          "tau2-banking-knowledge-012",
+          "tau2-banking-knowledge-018",
+          "tau2-banking-knowledge-019",
+          "tau2-banking-knowledge-020",
+          "tau2-banking-knowledge-025",
+          "tau2-banking-knowledge-026",
+          "tau2-banking-knowledge-027",
+          "tau2-banking-knowledge-033",
+          "tau2-banking-knowledge-034",
+          "tau2-banking-knowledge-035",
+          "tau2-banking-knowledge-040",
+          "tau2-banking-knowledge-041",
+          "tau2-banking-knowledge-043",
+          "tau2-banking-knowledge-048",
+          "tau2-banking-knowledge-049",
+          "tau2-banking-knowledge-050",
+          "tau2-banking-knowledge-055",
+          "tau2-banking-knowledge-056",
+          "tau2-banking-knowledge-057",
+          "tau2-banking-knowledge-062",
+          "tau2-banking-knowledge-063",
+          "tau2-banking-knowledge-064",
+          "tau2-banking-knowledge-069",
+          "tau2-banking-knowledge-070",
+          "tau2-banking-knowledge-071",
+          "tau2-banking-knowledge-076",
+          "tau2-banking-knowledge-077",
+          "tau2-banking-knowledge-078",
+          "tau2-banking-knowledge-083",
+          "tau2-banking-knowledge-084",
+          "tau2-banking-knowledge-085",
+          "tau2-banking-knowledge-090",
+          "tau2-banking-knowledge-091",
+          "tau2-banking-knowledge-092",
+          "tau2-banking-knowledge-097",
+          "tau2-banking-knowledge-098"
+        ],
+        "validation": [
+          "tau2-banking-knowledge-004",
+          "tau2-banking-knowledge-005",
+          "tau2-banking-knowledge-014",
+          "tau2-banking-knowledge-015",
+          "tau2-banking-knowledge-021",
+          "tau2-banking-knowledge-022",
+          "tau2-banking-knowledge-028",
+          "tau2-banking-knowledge-029",
+          "tau2-banking-knowledge-036",
+          "tau2-banking-knowledge-037",
+          "tau2-banking-knowledge-044",
+          "tau2-banking-knowledge-045",
+          "tau2-banking-knowledge-051",
+          "tau2-banking-knowledge-052",
+          "tau2-banking-knowledge-058",
+          "tau2-banking-knowledge-059",
+          "tau2-banking-knowledge-065",
+          "tau2-banking-knowledge-066",
+          "tau2-banking-knowledge-072",
+          "tau2-banking-knowledge-073",
+          "tau2-banking-knowledge-079",
+          "tau2-banking-knowledge-080",
+          "tau2-banking-knowledge-086",
+          "tau2-banking-knowledge-087",
+          "tau2-banking-knowledge-093",
+          "tau2-banking-knowledge-094",
+          "tau2-banking-knowledge-100",
+          "tau2-banking-knowledge-101"
+        ]
+      },
+      "workspace": null
+    }
+  },
+  "results": {
+    "failures": [
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-007",
+        "trial": "tau2-banking-knowledge-007__PCPDasP",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-017",
+        "trial": "tau2-banking-knowledge-017__EnGfez6",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-023",
+        "trial": "tau2-banking-knowledge-023__cBVcnkc",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-024",
+        "trial": "tau2-banking-knowledge-024__4ao5fSt",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-067",
+        "trial": "tau2-banking-knowledge-067__Rs7vxmV",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-074",
+        "trial": "tau2-banking-knowledge-074__EbwduBH",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-089",
+        "trial": "tau2-banking-knowledge-089__MGk8sqE",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "test",
+        "task_id": "tau2-banking-knowledge-102",
+        "trial": "tau2-banking-knowledge-102__E59znKx",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 131072 tokens. However, you requested 0 output tokens and your prompt contains at least 131073 input tokens, for a total of at least 131073 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=131073)",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 131072 tokens. However, you requested 0 output tokens and your prompt contains at least 131073 input tokens, for a total of at least 131073 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=131073)",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-001",
+        "trial": "tau2-banking-knowledge-001__vpfmZxB",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "Traceback (most recent call last):\n  File \"/work/sklingler/nemo-platform-mirror/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/work/sklingler/nemo-platform-mirror/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 459, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds",
+        "message": "harbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-018",
+        "trial": "tau2-banking-knowledge-018__HNJcumg",
+        "type": "AgentTimeoutError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-019",
+        "trial": "tau2-banking-knowledge-019__Pa8WAwP",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-020",
+        "trial": "tau2-banking-knowledge-020__zDkEGYG",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-026",
+        "trial": "tau2-banking-knowledge-026__kTJZdNP",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-027",
+        "trial": "tau2-banking-knowledge-027__gabhyq4",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-041",
+        "trial": "tau2-banking-knowledge-041__QnM6dGF",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "Traceback (most recent call last):\n  File \"/work/sklingler/nemo-platform-mirror/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/work/sklingler/nemo-platform-mirror/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 459, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds",
+        "message": "harbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-048",
+        "trial": "tau2-banking-knowledge-048__moXtZVD",
+        "type": "AgentTimeoutError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-055",
+        "trial": "tau2-banking-knowledge-055__YKGR53v",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "Traceback (most recent call last):\n  File \"/work/sklingler/nemo-platform-mirror/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/work/sklingler/nemo-platform-mirror/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 459, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds",
+        "message": "harbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-056",
+        "trial": "tau2-banking-knowledge-056__dNaKGoG",
+        "type": "AgentTimeoutError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-062",
+        "trial": "tau2-banking-knowledge-062__N8Zvp5c",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-071",
+        "trial": "tau2-banking-knowledge-071__3Rd83vJ",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-083",
+        "trial": "tau2-banking-knowledge-083__9hvXe2M",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-084",
+        "trial": "tau2-banking-knowledge-084__phsqtQw",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-090",
+        "trial": "tau2-banking-knowledge-090__sWEquba",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-091",
+        "trial": "tau2-banking-knowledge-091__PhwpEJu",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-092",
+        "trial": "tau2-banking-knowledge-092__axKhrT3",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "train",
+        "task_id": "tau2-banking-knowledge-097",
+        "trial": "tau2-banking-knowledge-097__A4vKo8G",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-022",
+        "trial": "tau2-banking-knowledge-022__duZt4Bf",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-028",
+        "trial": "tau2-banking-knowledge-028__x5KZHz7",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-029",
+        "trial": "tau2-banking-knowledge-029__WuEizPE",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-058",
+        "trial": "tau2-banking-knowledge-058__ajsfvSU",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-059",
+        "trial": "tau2-banking-knowledge-059__qKhFbc9",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-065",
+        "trial": "tau2-banking-knowledge-065__dABLfXv",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 1114, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "message": "nooa.errors.GenerationError: Empty response: the model used all available output tokens on reasoning and had none left for a tool call. This typically means `max_tokens` is too low for a reasoning model (e.g. GPT-5.5, o-series). Increase `max_tokens` in the model config (16384+ recommended for reasoning models).",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-066",
+        "trial": "tau2-banking-knowledge-066__7S2UYUp",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-072",
+        "trial": "tau2-banking-knowledge-072__BEy9rRK",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-073",
+        "trial": "tau2-banking-knowledge-073__q6djBdT",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-086",
+        "trial": "tau2-banking-knowledge-086__Ccz3Ev5",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nooa/strategies/codeact.py\", line 890, in _run_generation\n    raise GenerationError(\nnooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "message": "nooa.errors.GenerationError: LLM API error after 3 retries. Original error: InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-094",
+        "trial": "tau2-banking-knowledge-094__Bf9QFr4",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "    await send_event.wait()\n  File \"/app/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1866, in wait\n    await self._event.wait()\n  File \"/usr/local/lib/python3.12/asyncio/locks.py\", line 212, in wait\n    await fut\nasyncio.exceptions.CancelledError: Cancelled via cancel scope e5cadb397cf0 by <Task pending name='Task-4248' coro=<<async_generator_athrow without __name__>()>>",
+        "message": "asyncio.exceptions.CancelledError: Cancelled via cancel scope e5cadb397cf0 by <Task pending name='Task-4248' coro=<<async_generator_athrow without __name__>()>>",
+        "split": "validation",
+        "task_id": "tau2-banking-knowledge-101",
+        "trial": "tau2-banking-knowledge-101__cMKEpX4",
+        "type": "RuntimeError"
+      }
+    ],
+    "joint": {
+      "elapsed_seconds": 17750.613596039,
+      "expected_trials": 97,
+      "harness_error_count": 38,
+      "missing_trials": 0,
+      "observed_trials": 97,
+      "primary_metric": {
+        "adapter": "default_reward_v1",
+        "denominator": 97,
+        "expected_trials": 97,
+        "id": "mean_reward_over_expected",
+        "inputs_digest": "06ffb2cafa5082726678aeae4620fe4752eda8c40ecbc17b0f325f3cbbea09a9",
+        "label": "Mean reward",
+        "measured_trials": 97,
+        "numerator": 11,
+        "source": "summary.json",
+        "unit": "ratio",
+        "value": 0.1134020618556701
+      }
+    },
+    "splits": {
+      "test": {
+        "aggregate_metrics": {
+          "reward": 0.2
+        },
+        "elapsed_seconds": 4144.032160284998,
+        "expected_trials": 28,
+        "harness_error_count": 8,
+        "missing_trials": 0,
+        "observed_trials": 28,
+        "primary_metric": {
+          "adapter": "default_reward_v1",
+          "denominator": 28,
+          "expected_trials": 28,
+          "id": "mean_reward_over_expected",
+          "inputs_digest": "06ffb2cafa5082726678aeae4620fe4752eda8c40ecbc17b0f325f3cbbea09a9",
+          "label": "Mean reward",
+          "measured_trials": 28,
+          "numerator": 4,
+          "source": "summary.json",
+          "unit": "ratio",
+          "value": 0.14285714285714285
+        }
+      },
+      "train": {
+        "aggregate_metrics": {
+          "reward": 0.17391304347826086
+        },
+        "elapsed_seconds": 8891.391479739,
+        "expected_trials": 41,
+        "harness_error_count": 18,
+        "missing_trials": 0,
+        "observed_trials": 41,
+        "primary_metric": {
+          "adapter": "default_reward_v1",
+          "denominator": 41,
+          "expected_trials": 41,
+          "id": "mean_reward_over_expected",
+          "inputs_digest": "06ffb2cafa5082726678aeae4620fe4752eda8c40ecbc17b0f325f3cbbea09a9",
+          "label": "Mean reward",
+          "measured_trials": 41,
+          "numerator": 4,
+          "source": "summary.json",
+          "unit": "ratio",
+          "value": 0.0975609756097561
+        }
+      },
+      "validation": {
+        "aggregate_metrics": {
+          "reward": 0.1875
+        },
+        "elapsed_seconds": 4715.189956015,
+        "expected_trials": 28,
+        "harness_error_count": 12,
+        "missing_trials": 0,
+        "observed_trials": 28,
+        "primary_metric": {
+          "adapter": "default_reward_v1",
+          "denominator": 28,
+          "expected_trials": 28,
+          "id": "mean_reward_over_expected",
+          "inputs_digest": "06ffb2cafa5082726678aeae4620fe4752eda8c40ecbc17b0f325f3cbbea09a9",
+          "label": "Mean reward",
+          "measured_trials": 28,
+          "numerator": 3,
+          "source": "summary.json",
+          "unit": "ratio",
+          "value": 0.10714285714285714
+        }
+      }
+    }
+  },
+  "run": {
+    "artifact_modified_at": "2026-09-01T18:45:31.211059Z",
+    "baseline": "tau2-nooa@1.0",
+    "benchmark": "tau2-bench@2.0",
+    "benchmark_exit_code": null,
+    "capture_mode": "backfill",
+    "comparison_key": "d476b4c869767b39b9133638a875a11e0ccf5888b12e8dd6c70a173732b16a5e",
+    "config_fingerprint": "ebcf5bbd3aedd08f81807ce6891e5e25932eb3a45dd020e56b72e23b4a5a4a2c",
+    "finished_at": null,
+    "id": "20260901T184531Z-1a437786",
+    "launcher": "tau_baseline_deepseek_v4_flash.sh",
+    "model": "openai/deepseek-ai/DeepSeek-V4-Flash-0731",
+    "profile": "banking-knowledge-nooa-local-deepseek-v4-flash",
+    "quality_status": "complete_with_errors",
+    "recorded_at": "2026-09-02T07:47:52.771636Z",
+    "started_at": null,
+    "status": "completed"
+  },
+  "schema_version": 1,
+  "source": {
+    "baseline_commit": "ae91c84e3344fa32980032a9ba128fd495795c41",
+    "config_path": "benchmarks/configs/tau2-banking-knowledge-nooa-local-deepseek-v4-flash-baseline.yaml",
+    "experimenter_commit": "e25c36dc59685cfce99c1bea96c3aed8194a3d9d",
+    "registry_commit": "9aa43840fe1f0073fb54483a8288ea1875b0c8ee",
+    "registry_repository": null
+  },
+  "publication_normalization": {
+    "version": 1,
+    "kind": "project-name-normalization",
+    "original_publication_commit": "b554405a922ef187fa82ca2baabcd73e591fa340",
+    "original_sha256": "a6261c07cbe5f04eb86eca5e99ebc7d1eb1cd066f31987ae0c8e1b549f8b379f",
+    "original_git_blob": "ba8b45540c31b1163afb786ce0b6150a4f19a6c3",
+    "scope": "Project names, configuration keys, labels and paths normalized for publication. Original executions, settings, scores and source evidence hashes are unchanged."
+  }
+}

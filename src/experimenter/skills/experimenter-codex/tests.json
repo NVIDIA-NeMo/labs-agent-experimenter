@@ -1,0 +1,20 @@
+{
+  "skill": "experimenter-codex",
+  "tests": [
+    {
+      "type": "explicit",
+      "prompt": "$experimenter-codex",
+      "expected_skill": "experimenter-codex"
+    },
+    {
+      "type": "explicit",
+      "prompt": "Run the Experimenter loop for this prepared run.",
+      "expected_skill": "experimenter-codex"
+    },
+    {
+      "type": "contextual",
+      "prompt": "The session was interrupted in round 3; resume the Experimenter run.",
+      "expected_skill": "experimenter-codex"
+    }
+  ]
+}

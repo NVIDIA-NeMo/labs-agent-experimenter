@@ -1,0 +1,191 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Local Dataspace contract preserving the dashboard run's Qwen 3.5 settings and
+# 27/17/16 partition of all 60 public-reference tasks. The deliberate optimizer
+# exceptions are 5 candidates, 3 survivors, 10 analyzer trials, and OpenAI Terra;
+# the recreated contract also retains medium/low Experimenter reasoning settings.
+# The repository-owned agent is a new maintained baseline rather than the registry
+# agent behind the recorded run, so the recorded score is not directly comparable.
+schema_version: 1
+benchmark_path: ../benchmarks/dataspace
+benchmark_name: dataspace
+baselines:
+- dataspace-nooa
+profile_name: dataspace-qwen3-5-397b-a17b-experimenter-v1
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+profile:
+  schema_version: 1
+  evaluation_attempts: 1
+  evaluation_concurrency: 30
+  agent_timeout_multiplier: 3.0
+  tasks:
+    train:
+    - task_18
+    - task_23
+    - task_33
+    - task_43
+    - task_44
+    - task_48
+    - task_85
+    - task_86
+    - task_102
+    - task_103
+    - task_111
+    - task_128
+    - task_133
+    - task_168
+    - task_196
+    - task_200
+    - task_208
+    - task_264
+    - task_267
+    - task_298
+    - task_322
+    - task_326
+    - task_328
+    - task_336
+    - task_361
+    - task_362
+    - task_378
+    validation:
+    - task_10
+    - task_87
+    - task_123
+    - task_127
+    - task_129
+    - task_140
+    - task_159
+    - task_184
+    - task_215
+    - task_257
+    - task_269
+    - task_312
+    - task_337
+    - task_382
+    - task_389
+    - task_391
+    - task_398
+    test:
+    - task_24
+    - task_35
+    - task_58
+    - task_166
+    - task_182
+    - task_199
+    - task_259
+    - task_263
+    - task_279
+    - task_285
+    - task_300
+    - task_329
+    - task_371
+    - task_380
+    - task_402
+    - task_409
+  optimizer:
+    strategy: evolutionary
+    analyzer: trace
+    proposer: code-change
+    terminator: convergence
+    trajectory_scorer: goal-tree
+    selector: pareto-diversity
+    selector_config:
+      max_summary_tokens: 80000
+      objectives: [validation]
+    terminator_config: {}
+    builder_config:
+      max_summary_tokens: 80000
+      max_fix_attempts: 2
+      max_architecture_doc_iterations: 100
+      model_catalog_path: null
+    max_rounds: 30
+    min_rounds_before_stopping: 7
+    max_survivors: 3
+    max_proposals: 5
+    max_trajectory_tasks: 3
+    max_train_batch_tasks: 30
+    train_batch_seed: 0
+    max_summary_tokens: 80000
+    model_catalog_path: null
+    objective_function:
+    - name: reward
+      direction: maximize
+    regression_metrics: []
+    source:
+      clone_depth: null
+      source_path: null
+      entrypoint: null
+    trajectory_scorer_config:
+      max_depth: 3
+      max_initial_depth: 2
+      min_initial_nodes: 3
+      max_initial_nodes: 4
+    analyzer_config:
+      max_summary_tokens: 80000
+      max_trials: 10
+      max_divergent_pairs: 5
+      rationalizer:
+        max_summary_tokens: 80000
+      trace_analyzer:
+        max_summary_tokens: 80000
+    proposer_config:
+      max_summary_tokens: 80000
+    outcome_evaluator_config:
+      force_rerun: false
+      job_name: null
+      jobs_dir: eval-and-optimize/results
+      n_attempts: 1
+      n_concurrent_trials: 30
+      # Current bridge watchdog; the historical direct-Harbor contract had no equivalent.
+      evaluation_timeout_sec: 57600
+      quiet: false
+      verifier_timeout_multiplier: 1.0
+      agent_timeout_multiplier: 3.0
+      agent_setup_timeout_multiplier: 1.0
+      environment_build_timeout_multiplier: 1.0
+      artifacts: []
+      retry:
+        exclude_exceptions: []
+      import_path: harbor_wrapper:WrappedAgent
+      scope_import_path: true
+      agent_model_name: openai/nvidia/qwen/qwen3-5-397b-a17b
+      trace_dir: /workspace/traces
+      trace_format: otlp
+      allowed_hosts: []
+      agent_env: {}
+iteration: 1
+model_connections:
+  default:
+    model: openai/openai/gpt-5.6-terra
+    reasoning_effort: medium
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+  convergence_terminator:
+    model: openai/openai/gpt-5.6-luna
+    reasoning_effort: low
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+  goal_tree_generator:
+    model: openai/openai/gpt-5.6-luna
+    reasoning_effort: low
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+  goal_tree_trajectory_scorer:
+    model: openai/openai/gpt-5.6-luna
+    reasoning_effort: low
+    client: responses
+    endpoint: ${INFERENCE_BASE_URL}
+    api_key_env: INFERENCE_API_KEY
+baseline_only: false
+validate_only: false
+environment:
+  AUT_MODEL_NAME: openai/nvidia/qwen/qwen3-5-397b-a17b
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- PATH
+- INFERENCE_API_KEY

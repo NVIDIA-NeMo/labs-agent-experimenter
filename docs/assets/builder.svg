@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1050" role="img" aria-labelledby="builder-desc" font-family="Georgia, Times New Roman, serif" fill="#7C7C7C">
+<desc id="builder-desc">An ancestor source is copied into independent branches. Each branch implements a proposal and runs checks, with bounded defect repairs, before committing an artifact for independent validation.</desc>
+<defs><marker id="builder-control" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="control-marker" d="M0 0 L12 5 L0 10 Z" fill="#7C7C7C"/></marker><marker id="builder-data" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="data-marker" d="M0 0 L12 5 L0 10 Z" fill="#D17A00"/></marker><linearGradient id="builder-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D7A0F" stop-opacity="0.025"/><stop offset="1" stop-color="#4D7A0F" stop-opacity="0.18"/></linearGradient><linearGradient id="builder-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3E9D" stop-opacity="0.025"/><stop offset="1" stop-color="#7A3E9D" stop-opacity="0.18"/></linearGradient><linearGradient id="builder-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA5" stop-opacity="0.025"/><stop offset="1" stop-color="#2F6FA5" stop-opacity="0.18"/></linearGradient><linearGradient id="builder-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D17A00" stop-opacity="0.025"/><stop offset="1" stop-color="#D17A00" stop-opacity="0.18"/></linearGradient><linearGradient id="builder-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C7C7C" stop-opacity="0.025"/><stop offset="1" stop-color="#7C7C7C" stop-opacity="0.18"/></linearGradient></defs>
+<style>
+.accent{fill:#4D7A0F}
+@media (prefers-color-scheme: dark) {
+  svg { fill: #A3A3A3; }
+  .accent { fill: #7FA64A; }
+  [stroke="#4D7A0F"] { stroke: #7FA64A; }
+  [fill="#4D7A0F"] { fill: #7FA64A; }
+  [stroke="#7A3E9D"] { stroke: #A98AAA; }
+  [fill="#7A3E9D"] { fill: #A98AAA; }
+  [stroke="#2F6FA5"] { stroke: #76A2C8; }
+  [fill="#2F6FA5"] { fill: #76A2C8; }
+  [stroke="#D17A00"] { stroke: #D8A04F; }
+  [fill="#D17A00"] { fill: #D8A04F; }
+  .control-marker { fill: #969696 !important; }
+}
+</style>
+<path class="control" d="M 800 175 L 800.0 203.0 Q 800 215 788.0 215.0 L 369.5 215.0 Q 357.5 215 357.5 227.0 L 357.5 270" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<polyline points="250,370 305,345" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="305,345 360,385" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="360,385 420,345" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="420,345 465,380" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<path class="data" d="M 185 345 L 290 345" fill="none" stroke="#D17A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-data)"/>
+<path class="control" d="M 357.5 430 L 357.5 520" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<path class="control" d="M 280 655 L 280 750" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<path class="control" d="M 800 175 L 800.0 203.0 Q 800 215 812.0 215.0 L 865.5 215.0 Q 877.5 215 877.5 227.0 L 877.5 270" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<polyline points="770,370 825,345" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="825,345 880,385" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="880,385 940,345" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="940,345 985,380" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<path class="data" d="M 705 345 L 713.5 345.0 Q 722 345 722.0 353.5 L 722.0 373.0 Q 722 385 734.0 385.0 L 865 385" fill="none" stroke="#D17A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-data)"/>
+<path class="control" d="M 877.5 430 L 877.5 520" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<path class="control" d="M 800 655 L 800 750" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<path class="control" d="M 800 175 L 800.0 203.0 Q 800 215 812.0 215.0 L 1385.5 215.0 Q 1397.5 215 1397.5 227.0 L 1397.5 270" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<polyline points="1290,370 1345,345" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="1345,345 1400,385" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="1400,385 1460,345" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="1460,345 1505,380" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<path class="data" d="M 1225 345 L 1233.5 345.0 Q 1242 345 1242.0 353.5 L 1242.0 403.0 Q 1242 415 1254.0 415.0 L 1448.0 415.0 Q 1460 415 1460.0 403.0 L 1460 360" fill="none" stroke="#D17A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-data)"/>
+<path class="control" d="M 1397.5 430 L 1397.5 520" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<path class="control" d="M 1320 655 L 1320 750" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#builder-control)"/>
+<g id="ancestor" class="node"><rect x="550" y="60" width="500" height="115" rx="9" fill="url(#builder-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="572" y="108" font-size="32" font-weight="500"><tspan x="572" dy="0">Ancestor source</tspan></text><text x="572" y="148" font-size="24" font-weight="400"><tspan x="572" dy="0">Saved revision</tspan></text></g>
+<g id="proposal-A" class="node"><rect x="60" y="305" width="125" height="80" rx="9" fill="url(#builder-data-fill)" stroke="#D17A00" stroke-width="1.8"/><text x="76" y="338" font-size="23" font-weight="500"><tspan x="76" dy="0">Proposal</tspan></text><text x="113" y="369" font-size="25" font-weight="600"><tspan x="113" dy="0">A</tspan></text></g>
+<g id="copy-A" class="node"><rect x="215" y="270" width="285" height="160" rx="9" fill="url(#builder-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="233" y="308" font-size="27" font-weight="500"><tspan x="233" dy="0">Candidate A</tspan></text></g>
+<circle cx="250" cy="370" r="15" fill="#7C7C7C"/>
+<circle cx="305" cy="345" r="15" fill="#4D7A0F"/>
+<circle cx="360" cy="385" r="15" fill="#7C7C7C"/>
+<circle cx="420" cy="345" r="15" fill="#7C7C7C"/>
+<circle cx="465" cy="380" r="15" fill="#7C7C7C"/>
+<g id="checks-A" class="node"><rect x="60" y="520" width="440" height="135" rx="9" fill="url(#builder-component-fill)" stroke="#4D7A0F" stroke-width="1.8"/><text x="82" y="568" font-size="32" font-weight="500"><tspan x="82" dy="0">Check + repair</tspan></text><text x="82" y="608" font-size="24" font-weight="400"><tspan x="82" dy="0">Diff + task checks</tspan></text></g>
+<g id="artifact-A" class="node"><rect x="60" y="750" width="440" height="105" rx="9" fill="url(#builder-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="82" y="798" font-size="32" font-weight="500"><tspan x="82" dy="0">Committed artifact</tspan></text><text x="82" y="838" font-size="24" font-weight="400"><tspan x="82" dy="0">Source + provenance</tspan></text></g>
+<g id="proposal-B" class="node"><rect x="580" y="305" width="125" height="80" rx="9" fill="url(#builder-data-fill)" stroke="#D17A00" stroke-width="1.8"/><text x="596" y="338" font-size="23" font-weight="500"><tspan x="596" dy="0">Proposal</tspan></text><text x="633" y="369" font-size="25" font-weight="600"><tspan x="633" dy="0">B</tspan></text></g>
+<g id="copy-B" class="node"><rect x="735" y="270" width="285" height="160" rx="9" fill="url(#builder-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="753" y="308" font-size="27" font-weight="500"><tspan x="753" dy="0">Candidate B</tspan></text></g>
+<circle cx="770" cy="370" r="15" fill="#7C7C7C"/>
+<circle cx="825" cy="345" r="15" fill="#7C7C7C"/>
+<circle cx="880" cy="385" r="15" fill="#4D7A0F"/>
+<circle cx="940" cy="345" r="15" fill="#7C7C7C"/>
+<circle cx="985" cy="380" r="15" fill="#7C7C7C"/>
+<g id="checks-B" class="node"><rect x="580" y="520" width="440" height="135" rx="9" fill="url(#builder-component-fill)" stroke="#4D7A0F" stroke-width="1.8"/><text x="602" y="568" font-size="32" font-weight="500"><tspan x="602" dy="0">Check + repair</tspan></text><text x="602" y="608" font-size="24" font-weight="400"><tspan x="602" dy="0">Diff + task checks</tspan></text></g>
+<g id="artifact-B" class="node"><rect x="580" y="750" width="440" height="105" rx="9" fill="url(#builder-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="602" y="798" font-size="32" font-weight="500"><tspan x="602" dy="0">Committed artifact</tspan></text><text x="602" y="838" font-size="24" font-weight="400"><tspan x="602" dy="0">Source + provenance</tspan></text></g>
+<g id="proposal-C" class="node"><rect x="1100" y="305" width="125" height="80" rx="9" fill="url(#builder-data-fill)" stroke="#D17A00" stroke-width="1.8"/><text x="1116" y="338" font-size="23" font-weight="500"><tspan x="1116" dy="0">Proposal</tspan></text><text x="1153" y="369" font-size="25" font-weight="600"><tspan x="1153" dy="0">C</tspan></text></g>
+<g id="copy-C" class="node"><rect x="1255" y="270" width="285" height="160" rx="9" fill="url(#builder-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="1273" y="308" font-size="27" font-weight="500"><tspan x="1273" dy="0">Candidate C</tspan></text></g>
+<circle cx="1290" cy="370" r="15" fill="#7C7C7C"/>
+<circle cx="1345" cy="345" r="15" fill="#7C7C7C"/>
+<circle cx="1400" cy="385" r="15" fill="#7C7C7C"/>
+<circle cx="1460" cy="345" r="15" fill="#4D7A0F"/>
+<circle cx="1505" cy="380" r="15" fill="#7C7C7C"/>
+<g id="checks-C" class="node"><rect x="1100" y="520" width="440" height="135" rx="9" fill="url(#builder-component-fill)" stroke="#4D7A0F" stroke-width="1.8"/><text x="1122" y="568" font-size="32" font-weight="500"><tspan x="1122" dy="0">Check + repair</tspan></text><text x="1122" y="608" font-size="24" font-weight="400"><tspan x="1122" dy="0">Diff + task checks</tspan></text></g>
+<g id="artifact-C" class="node"><rect x="1100" y="750" width="440" height="105" rx="9" fill="url(#builder-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/><text x="1122" y="798" font-size="32" font-weight="500"><tspan x="1122" dy="0">Committed artifact</tspan></text><text x="1122" y="838" font-size="24" font-weight="400"><tspan x="1122" dy="0">Source + provenance</tspan></text></g>
+<text x="830" y="195" font-size="27" font-weight="400"><tspan x="830" dy="0">copy ancestor</tspan></text>
+<text x="377.5" y="490" font-size="27" font-weight="400"><tspan x="377.5" dy="0">run checks</tspan></text>
+<text x="300" y="715" font-size="27" font-weight="400"><tspan x="300" dy="0">commit</tspan></text>
+<text x="897.5" y="490" font-size="27" font-weight="400"><tspan x="897.5" dy="0">run checks</tspan></text>
+<text x="820" y="715" font-size="27" font-weight="400"><tspan x="820" dy="0">commit</tspan></text>
+<text x="1417.5" y="490" font-size="27" font-weight="400"><tspan x="1417.5" dy="0">run checks</tspan></text>
+<text x="1340" y="715" font-size="27" font-weight="400"><tspan x="1340" dy="0">commit</tspan></text>
+<text x="60" y="915" font-size="23" font-weight="400"><tspan x="60" dy="0">orange = proposal · green = proposed agent-graph change</tspan></text>
+</svg>

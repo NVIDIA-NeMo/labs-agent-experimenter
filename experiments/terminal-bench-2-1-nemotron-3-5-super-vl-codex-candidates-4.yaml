@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Real-benchmark verification of four distinct Codex candidate attempts.
+# Canonical NOOA baseline and Nemotron; five validation and four held-out test tasks.
+# Five attempts per task, up to 20 concurrent trials per evaluation.
+# Candidate budget replaces the legacy runtime, evaluation-count, cycle and gain limits.
+schema_version: 1
+benchmark_name: terminal-bench-2-1
+baselines:
+- terminal-bench-2-1-nooa
+profile_name: terminal-bench-2-1-nooa-nemotron-3-5-super-vl-codex-candidates-4
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+profile:
+  schema_version: 1
+  evaluation_attempts: 5
+  evaluation_concurrency: 20
+  agent_timeout_multiplier: 3.0
+  force_build: false
+  tasks:
+    train:
+    - build-cython-ext
+    - large-scale-text-editing
+    - polyglot-rust-c
+    validation:
+    - fix-git
+    - build-pmars
+    - build-cython-ext
+    - large-scale-text-editing
+    - polyglot-rust-c
+    test:
+    - raman-fitting
+    - portfolio-optimization
+    - sanitize-git-repo
+    - password-recovery
+    allow_task_overlap: true
+iteration: 1
+baseline_only: false
+validate_only: false
+environment:
+  AUT_MODEL_NAME: openai/nvidia/nvidia/nemotron-3.5-super-vl
+  AUT_REASONING_EFFORT: high
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+  OPENAI_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- PATH
+- INFERENCE_API_KEY
+benchmark_path: ../benchmarks/terminal-bench-2-1
+improver: coding-agent
+coding_agent:
+  adapter: codex
+  model: openai/openai/gpt-5.6-terra
+  reasoning_effort: medium
+  inference_base_url: ${INFERENCE_BASE_URL}
+  candidate_count: 4
+  max_runtime_seconds: null
+  evaluation_timeout_sec: 7200
+  max_evaluations: 100
+  min_optimization_cycles: 3
+  target_validation_gain: 0.1
+  supports_parallel_tool_calls: false

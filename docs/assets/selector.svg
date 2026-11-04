@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="selector-desc" font-family="Georgia, Times New Roman, serif" fill="#7C7C7C">
+<desc id="selector-desc">An illustrative evolution tree colors every candidate by its score from zero to one. Purple rings mark the survivor pool. The selected subset keeps the highest-scoring candidate and a lower-scoring candidate from a different branch for topological diversity.</desc>
+<defs><marker id="selector-control" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="control-marker" d="M0 0 L12 5 L0 10 Z" fill="#7C7C7C"/></marker><marker id="selector-data" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="data-marker" d="M0 0 L12 5 L0 10 Z" fill="#D17A00"/></marker><linearGradient id="selector-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D7A0F" stop-opacity="0.025"/><stop offset="1" stop-color="#4D7A0F" stop-opacity="0.18"/></linearGradient><linearGradient id="selector-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3E9D" stop-opacity="0.025"/><stop offset="1" stop-color="#7A3E9D" stop-opacity="0.18"/></linearGradient><linearGradient id="selector-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA5" stop-opacity="0.025"/><stop offset="1" stop-color="#2F6FA5" stop-opacity="0.18"/></linearGradient><linearGradient id="selector-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D17A00" stop-opacity="0.025"/><stop offset="1" stop-color="#D17A00" stop-opacity="0.18"/></linearGradient><linearGradient id="selector-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C7C7C" stop-opacity="0.025"/><stop offset="1" stop-color="#7C7C7C" stop-opacity="0.18"/></linearGradient></defs>
+<style>
+.accent{fill:#4D7A0F}
+@media (prefers-color-scheme: dark) {
+  svg { fill: #A3A3A3; }
+  .accent { fill: #7FA64A; }
+  [stroke="#4D7A0F"] { stroke: #7FA64A; }
+  [fill="#4D7A0F"] { fill: #7FA64A; }
+  [stroke="#7A3E9D"] { stroke: #A98AAA; }
+  [fill="#7A3E9D"] { fill: #A98AAA; }
+  [stroke="#2F6FA5"] { stroke: #76A2C8; }
+  [fill="#2F6FA5"] { fill: #76A2C8; }
+  [stroke="#D17A00"] { stroke: #D8A04F; }
+  [fill="#D17A00"] { fill: #D8A04F; }
+  .control-marker { fill: #969696 !important; }
+}
+</style>
+<style>
+.score-node { fill: var(--score-light); }
+.score-low { stop-color: #B9B9B9; }
+.score-high { stop-color: #4D7A0F; }
+@media (prefers-color-scheme: dark) {
+  .score-node { fill: var(--score-dark); }
+  .score-low { stop-color: #666666; }
+  .score-high { stop-color: #7FA64A; }
+}
+</style>
+<defs><linearGradient id="selector-score-fill" x1="0" y1="0" x2="1" y2="0">
+  <stop class="score-low" offset="0"/><stop class="score-high" offset="1"/>
+</linearGradient></defs>
+<g id="survivor-output"><rect x="440" y="620" width="720" height="230" rx="9" fill="url(#selector-external-fill)" stroke="#7C7C7C" stroke-width="1.4"/><text x="462" y="658" font-size="27" font-weight="500"><tspan x="462" dy="0">Selected subset</tspan></text></g>
+<polyline points="800,75 480,235" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="800,75 1120,235" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="480,235 300,455" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="480,235 660,455" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="1120,235 940,455" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<polyline points="1120,235 1300,455" fill="none" stroke="#7C7C7C" stroke-width="3"/>
+<path class="control" d="M 300 489 L 300.0 558.0 Q 300 570 312.0 570.0 L 613.0 570.0 Q 625 570 625.0 582.0 L 625 680" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#selector-control)"/>
+<path class="control" d="M 940 489 L 940.0 558.0 Q 940 570 952.0 570.0 L 963.0 570.0 Q 975 570 975.0 582.0 L 975 680" fill="none" stroke="#7C7C7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#selector-control)"/>
+<circle class="score-node" style="--score-light:#879C6B;--score-dark:#728359" cx="800" cy="75" r="25"/>
+<circle class="score-node" style="--score-light:#75914E;--score-dark:#768E54" cx="480" cy="235" r="25"/>
+<circle class="score-node" style="--score-light:#7A9456;--score-dark:#748B56" cx="1120" cy="235" r="25"/>
+<circle cx="300" cy="455" r="34" fill="none" stroke="#7A3E9D" stroke-width="4"/>
+<circle class="score-node" style="--score-light:#6B8C3F;--score-dark:#789452" cx="300" cy="455" r="25"/>
+<circle cx="660" cy="455" r="34" fill="none" stroke="#7A3E9D" stroke-width="4"/>
+<circle class="score-node" style="--score-light:#60852E;--score-dark:#7A9A4F" cx="660" cy="455" r="25"/>
+<circle cx="940" cy="455" r="34" fill="none" stroke="#7A3E9D" stroke-width="4"/>
+<circle class="score-node" style="--score-light:#57801E;--score-dark:#7DA04D" cx="940" cy="455" r="25"/>
+<circle cx="1300" cy="455" r="34" fill="none" stroke="#7A3E9D" stroke-width="4"/>
+<circle class="score-node" style="--score-light:#698A3B;--score-dark:#789551" cx="1300" cy="455" r="25"/>
+<rect x="500" y="680" width="250" height="115" rx="9" fill="url(#selector-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/>
+<circle cx="555" cy="738" r="34" fill="none" stroke="#7A3E9D" stroke-width="4"/>
+<circle class="score-node" style="--score-light:#6B8C3F;--score-dark:#789452" cx="555" cy="738" r="25"/>
+<rect x="850" y="680" width="250" height="115" rx="9" fill="url(#selector-state-fill)" stroke="#7A3E9D" stroke-width="1.8"/>
+<circle cx="905" cy="738" r="34" fill="none" stroke="#7A3E9D" stroke-width="4"/>
+<circle class="score-node" style="--score-light:#57801E;--score-dark:#7DA04D" cx="905" cy="738" r="25"/>
+<rect x="60" y="910" width="420" height="18" rx="9" fill="url(#selector-score-fill)"/>
+<circle cx="1120" cy="930" r="20" fill="none" stroke="#7A3E9D" stroke-width="4"/>
+<text x="840" y="73" font-size="27" font-weight="400"><tspan x="840" dy="0">A₀</tspan></text>
+<text x="840" y="104" font-size="27" font-weight="400"><tspan x="840" dy="0">0.46</tspan></text>
+<text x="520" y="233" font-size="27" font-weight="400"><tspan x="520" dy="0">A₁</tspan></text>
+<text x="520" y="264" font-size="27" font-weight="400"><tspan x="520" dy="0">0.63</tspan></text>
+<text x="1160" y="233" font-size="27" font-weight="400"><tspan x="1160" dy="0">A₂</tspan></text>
+<text x="1160" y="264" font-size="27" font-weight="400"><tspan x="1160" dy="0">0.58</tspan></text>
+<text x="340" y="453" font-size="27" font-weight="400"><tspan x="340" dy="0">A₃</tspan></text>
+<text x="340" y="484" font-size="27" font-weight="400"><tspan x="340" dy="0">0.72</tspan></text>
+<text x="700" y="453" font-size="27" font-weight="400"><tspan x="700" dy="0">A₄</tspan></text>
+<text x="700" y="484" font-size="27" font-weight="400"><tspan x="700" dy="0">0.82</tspan></text>
+<text x="980" y="453" font-size="27" font-weight="400"><tspan x="980" dy="0">A₅</tspan></text>
+<text x="980" y="484" font-size="27" font-weight="400"><tspan x="980" dy="0">0.91</tspan></text>
+<text x="1340" y="453" font-size="27" font-weight="400"><tspan x="1340" dy="0">A₆</tspan></text>
+<text x="1340" y="484" font-size="27" font-weight="400"><tspan x="1340" dy="0">0.74</tspan></text>
+<text x="595" y="736" font-size="27" font-weight="400"><tspan x="595" dy="0">A₃</tspan></text>
+<text x="595" y="767" font-size="27" font-weight="400"><tspan x="595" dy="0">0.72</tspan></text>
+<text x="945" y="736" font-size="27" font-weight="400"><tspan x="945" dy="0">A₅</tspan></text>
+<text x="945" y="767" font-size="27" font-weight="400"><tspan x="945" dy="0">0.91</tspan></text>
+<text x="355" y="555" font-size="27" font-weight="400"><tspan x="355" dy="0">diverse branch</tspan></text>
+<text x="800" y="555" font-size="27" font-weight="400"><tspan x="800" dy="0">highest score</tspan></text>
+<text x="60" y="965" font-size="27" font-weight="400"><tspan x="60" dy="0">0</tspan></text>
+<text x="255" y="965" font-size="27" font-weight="400"><tspan x="255" dy="0">score</tspan></text>
+<text x="465" y="965" font-size="27" font-weight="400"><tspan x="465" dy="0">1</tspan></text>
+<text x="1160" y="939" font-size="23" font-weight="400"><tspan x="1160" dy="0">survivor pool</tspan></text>
+</svg>

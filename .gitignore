@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Local assistant settings and nested worktrees.
+**/.claude/settings.local.json
+**/worktrees/
+# Installed Python package metadata.
+*.egg-info/
+# Local model credentials and connection settings.
+*.env
+# uv dependency downloads and build cache.
+.cache/
+# Local default model connection settings.
+.env*
+# Shared credential-free examples remain versioned.
+!**/.env.example
+# IDE project settings.
+.idea/
+# Default local experiment records, candidates, traces, and checkpoints.
+.experiment*/
+.nemo-optimizer/
+# Test and lint caches.
+.pytest_cache/
+.ruff_cache/
+# Isolated Python environment.
+.venv*/
+# Personal assistant instructions.
+AGENTS.local.md
+CLAUDE.local.md
+# Python bytecode and distribution output.
+__pycache__/
+build/
+dist/
+# JavaScript dependencies.
+node_modules/
+# JUnit test reports.
+report*.xml
+# Temporary working files.
+tmp/
+# Other local Python environments.
+venv*/
+
+# Locally prepared benchmark content.
+benchmarks/*/datasets/

@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+default_install_hook_types: [pre-commit, commit-msg]
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff lint
+        entry: uv run --frozen --no-sync ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: Ruff format
+        entry: uv run --frozen --no-sync ruff format
+        language: system
+        types: [python]
+      - id: ty
+        name: Source type checks
+        entry: uv run --frozen --no-sync ty check src
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: uv-lock
+        name: Locked dependency consistency
+        entry: uv lock --check
+        language: system
+        files: '(^|/)pyproject\.toml$|^uv\.lock$'
+        pass_filenames: false
+      - id: dco
+        name: DCO sign-off
+        entry: "grep -qE '^Signed-off-by: .+ <.+>'"
+        language: system
+        stages: [commit-msg]
+        always_run: true
+      - id: copyright-fix
+        name: Fix copyright headers
+        entry: uv run --frozen --no-sync python tools/lint/copyright_fixer.py
+        language: system
+        pass_filenames: false
+        always_run: true
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+        args: [--assume-in-merge]

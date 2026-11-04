@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 1
+benchmark_path: ../benchmarks/smoke
+benchmark_name: smoke
+baselines:
+  - smoke-agent
+profile_name: smoke-g1-codex
+improver: coding-agent
+coding_agent:
+  model: openai/openai/gpt-5.6-terra
+  reasoning_effort: medium
+  inference_base_url: ${INFERENCE_BASE_URL}
+  candidate_count: 4
+  max_runtime_seconds: null
+  evaluation_timeout_sec: 240
+  evaluation_retries: 0
+  max_evaluations: 8
+  min_optimization_cycles: 1
+  target_validation_gain: 0.10
+  prompt: >-
+    This is a mechanics smoke. Build four small, valid candidate variants and evaluate each
+    once on validation, then restore your preferred exact snapshot. Use stable candidate
+    identities c1 through c4. Do not run optional train evaluations or repeat measurements;
+    the harness performs final train, validation and held-out checks after selection.
+allowed_hosts: []
+profile:
+  schema_version: 1
+  tasks:
+    train:
+      - smoke-g1-lookup-ada
+      - smoke-g1-total-hours-engineers
+      - smoke-g1-total-hours-research
+    validation:
+      - smoke-g1-lookup-grace
+      - smoke-g1-total-hours-analysts
+      - smoke-g1-total-hours-ops
+    test:
+      - smoke-g1-total-hours-operators
+      - smoke-g1-average-hours-engineers
+      - smoke-g1-lookup-karl
+  evaluation_attempts: 1
+  evaluation_concurrency: 3
+  force_build: false
+iteration: 1
+baseline_only: false
+validate_only: false
+environment: {}
+envs_from_host:
+  - INFERENCE_API_KEY

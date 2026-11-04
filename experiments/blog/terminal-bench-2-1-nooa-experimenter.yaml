@@ -1,0 +1,206 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 1
+require_shared_baseline: true
+benchmark_path: ../../benchmarks/terminal-bench-2-1
+benchmark_name: terminal-bench-2-1
+baselines:
+- terminal-bench-2-1-nooa
+profile_name: blog-terminal-bench-2-1-nooa-experimenter
+bridge_max_concurrent_evaluations: 3
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+profile:
+  schema_version: 1
+  evaluation_attempts: 3
+  evaluation_concurrency: 15
+  agent_timeout_multiplier: 3.0
+  force_build: false
+  tasks:
+    train:
+    - adaptive-rejection-sampler
+    - bn-fit-modify
+    - cancel-async-tasks
+    - circuit-fibsqrt
+    - code-from-image
+    - compile-compcert
+    - configure-git-webserver
+    - constraints-scheduling
+    - crack-7z-hash
+    - distribution-search
+    - extract-elf
+    - filter-js-from-html
+    - fix-ocaml-gc
+    - git-leak-recovery
+    - hf-model-inference
+    - kv-store-grpc
+    - large-scale-text-editing
+    - model-extraction-relu-logits
+    - modernize-scientific-stack
+    - mteb-retrieve
+    - multi-source-data-merger
+    - overfull-hbox
+    - password-recovery
+    - pytorch-model-cli
+    - regex-chess
+    - reshard-c4-data
+    - sqlite-db-truncate
+    - sqlite-with-gcov
+    - torch-pipeline-parallelism
+    - write-compressor
+    validation:
+    - build-pmars
+    - caffe-cifar-10
+    - count-dataset-tokens
+    - custom-memory-heap-crash
+    - feal-linear-cryptanalysis
+    - fix-code-vulnerability
+    - gcode-to-text
+    - gpt2-codegolf
+    - log-summary-date-ranges
+    - mcmc-sampling-stan
+    - path-tracing
+    - polyglot-c-py
+    - protein-assembly
+    - prove-plus-comm
+    - qemu-alpine-ssh
+    - qemu-startup
+    - raman-fitting
+    - rstan-to-pystan
+    - sanitize-git-repo
+    test:
+    - break-filter-js-from-html
+    - build-cython-ext
+    - build-pov-ray
+    - chess-best-move
+    - cobol-modernization
+    - db-wal-recovery
+    - dna-assembly
+    - dna-insert
+    - extract-moves-from-video
+    - feal-differential-cryptanalysis
+    - financial-document-processor
+    - fix-git
+    - git-multibranch
+    - headless-terminal
+    - install-windows-3.11
+    - largest-eigenval
+    - llm-inference-batching-scheduler
+    - mailman
+    - make-doom-for-mips
+    - make-mips-interpreter
+    - merge-diff-arc-agi-task
+    - mteb-leaderboard
+    - nginx-request-logging
+    - openssl-selfsigned-cert
+    - path-tracing-reverse
+    - polyglot-rust-c
+    - portfolio-optimization
+    - pypi-server
+    - pytorch-model-recovery
+    - query-optimize
+    - regex-log
+    - sam-cell-seg
+    - schemelike-metacircular-eval
+    - sparql-university
+    - torch-tensor-parallelism
+    - train-fasttext
+    - tune-mjcf
+    - video-processing
+    - vulnerable-secret
+    - winning-avg-corewars
+  optimizer:
+    strategy: evolutionary
+    strategy_config: {}
+    analyzer: trace
+    proposer: code-change
+    terminator: null
+    trajectory_scorer: goal-tree
+    selector: pareto-diversity
+    selector_config: {}
+    terminator_config: {}
+    builder: code-edit
+    max_rounds: null
+    max_survivors: 3
+    max_candidates: 30
+    max_trajectory_tasks: 8
+    max_train_batch_tasks: 15
+    train_batch_seed: 0
+    max_summary_tokens: 80000
+    model_catalog_path: null
+    objective_function:
+    - name: reward
+      direction: maximize
+    regression_metrics: []
+    source:
+      clone_depth: null
+      source_path: null
+      entrypoint: null
+    trajectory_scorer_config: {}
+    builder_config:
+      max_fix_attempts: 2
+    analyzer_config:
+      max_trials: 15
+      max_divergent_pairs: 5
+    proposer_config: {}
+    outcome_evaluator_config:
+      force_rerun: false
+      job_name: null
+      jobs_dir: eval-and-optimize/results
+      n_attempts: 1
+      n_concurrent_trials: 15
+      quiet: false
+      verifier_timeout_multiplier: 2.0
+      agent_timeout_multiplier: 3.0
+      agent_setup_timeout_multiplier: 1.0
+      environment_build_timeout_multiplier: 1.0
+      artifacts: []
+      retry:
+        max_retries: 2
+      import_path: harbor_wrapper:WrappedAgent
+      scope_import_path: true
+      agent_model_name: openai/nvidia/deepseek-ai/deepseek-v4-flash
+      trace_dir: /workspace/traces
+      trace_format: otlp
+      allowed_hosts: []
+      agent_env:
+        AUT_REASONING_EFFORT: high
+      evaluation_timeout_sec: 57600
+    max_proposals: 3
+iteration: 1
+model_connections:
+  default:
+    model: openai/openai/gpt-5.6-terra
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    reasoning_effort: medium
+    api_key_env: INFERENCE_API_KEY
+  convergence_terminator:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    reasoning_effort: low
+    api_key_env: INFERENCE_API_KEY
+  goal_tree_generator:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    reasoning_effort: low
+    api_key_env: INFERENCE_API_KEY
+  goal_tree_trajectory_scorer:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    reasoning_effort: low
+    api_key_env: INFERENCE_API_KEY
+baseline_only: false
+validate_only: false
+environment:
+  AUT_MODEL_NAME: openai/nvidia/deepseek-ai/deepseek-v4-flash
+  AUT_REASONING_EFFORT: high
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+  OPENAI_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- PATH
+- INFERENCE_API_KEY

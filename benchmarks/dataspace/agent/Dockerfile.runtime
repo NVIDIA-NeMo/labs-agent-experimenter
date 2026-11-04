@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+ARG BASE_IMAGE=dataspace-workbench:1.0
+FROM ${BASE_IMAGE}
+ENV UV_PROJECT_ENVIRONMENT=/installed-agent/venv \
+    UV_PYTHON_INSTALL_DIR=/installed-agent/python \
+    UV_PYTHON_PREFERENCE=only-managed \
+    UV_NO_PROGRESS=1
+COPY --from=ghcr.io/astral-sh/uv:0.9.5 /uv /installed-agent/bin/uv
+COPY agent/pyproject.toml agent/uv.lock /installed-agent/project/
+RUN /installed-agent/bin/uv python install 3.12 \
+ && /installed-agent/bin/uv sync --project /installed-agent/project --frozen --no-dev \
+ && mkdir -p /workspace/traces /app \
+ && chmod -R a+rwX /installed-agent /workspace/traces /app
+WORKDIR /app

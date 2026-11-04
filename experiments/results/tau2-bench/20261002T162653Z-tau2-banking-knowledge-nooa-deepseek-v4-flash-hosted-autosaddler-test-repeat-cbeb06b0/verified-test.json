@@ -1,0 +1,588 @@
+{
+  "baseline_test_score": 0.32142857142857145,
+  "contract_note": "Baseline-only held-out repeat of the exact MR !222 contract; no optimizer or candidate selection.",
+  "expected_trials": 28,
+  "infrastructure_errors": 0,
+  "missing_trials": 0,
+  "observed_trials": 28,
+  "provenance": {
+    "agent_timeout_multiplier": 1.0,
+    "attempts": 1,
+    "baseline_sha": "71099dbad0f8eede8ab6dfe5956829c8e5a8da56",
+    "baseline_sha256": "01c46feaced87396556a6187ac56257d27683f93c078e8b6c1040bf0a9b7c451",
+    "concurrency": 50,
+    "contract_note": "MR !222 pinned hosted baseline test repeat; no model substitution.",
+    "contract_sha256": "8688f843cede3cabdcfa253e1e51608dfa21022d662f78555fe65951703489f2",
+    "credential_variables": [
+      "INFERENCE_API_KEY"
+    ],
+    "dependencies": {
+      "harbor": "0.20.0",
+      "litellm": "1.97.0",
+      "nooa": "0.0.6"
+    },
+    "environment": {
+      "AUT_MODEL_NAME": "openai/nvidia/deepseek-ai/deepseek-v4-flash",
+      "AUT_REASONING_EFFORT": "high",
+      "INFERENCE_API_BASE": "https://inference-api.nvidia.com/v1",
+      "INFERENCE_BASE_URL": "https://inference-api.nvidia.com/v1",
+      "OPENAI_BASE_URL": "https://inference-api.nvidia.com/v1",
+      "TAU2_NL_ASSERTIONS_MODEL": "openai/nvidia/nvidia/nemotron-3-ultra",
+      "TAU2_USER_MODEL": "openai/nvidia/nvidia/nemotron-3-ultra",
+      "TAU3_RUNTIME_URL": "http://localhost:8000/mcp"
+    },
+    "expected_trials": 28,
+    "platform_sha": "e28393d11afcd5f27dc4cd838034e77f39511292",
+    "prepared_at": "2026-10-02T15:57:58.952252+00:00",
+    "registry_digests": {
+      "baseline-registry.yaml": "b301c7b0f2cd502675a87169df54445444f172f2c891f63b46e05e2663b703cc",
+      "benchmark-registry.yaml": "c7c9796c8226685fe87a94515963c370d6969dcd03b7932445941079467fdc01",
+      "registry.json": "6a40566fee127174d369947882f8702469a9074596e67c6cda07aaf9ab2b0bc4"
+    },
+    "registry_sha": "cb650af02d81d4d7a5813a7abd2f7434a3c6d135",
+    "tasks": [
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-006",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-006",
+        "sha256": "46b19cff75f59e679cca3b8161bde86914c2d116c29393299226ac480ed89a91"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-007",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-007",
+        "sha256": "5fd7d36622ef42c2138e30c1776e43ad257d0e4bd0f9fc5dfb3921a2e50c65d9"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-016",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-016",
+        "sha256": "51e4e44e543a3ea48ef0f13149cdfc0610432d4e5ed5bac211f16d853a127e26"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-017",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-017",
+        "sha256": "d111a20e6f49bf2f555632f9b4167a8157bd4d1ef2707f66445fa65b731cd192"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-023",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-023",
+        "sha256": "995ee3cf3231e47aecb5bf79897873df3849c90f1e71ce39ef13b9183b8296e3"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-024",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-024",
+        "sha256": "d4dd456e5c91d1a25708f7919bc3eb0bd61e8458b8fd4226e652d6ff2c7b7b6d"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-031",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-031",
+        "sha256": "3efb27678678f3c891ce6827874dd59730eadc549aab7c7b17c31c1e2dd83a51"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-032",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-032",
+        "sha256": "77bb30e19bd2a8c839d30127983471997549611c7d1e3d94baf6864a661a2c7c"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-038",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-038",
+        "sha256": "b1ca34cae8389ca6703f70a262534b76bfa5cb94a762062662886b0456831369"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-039",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-039",
+        "sha256": "6bd1436841b81b8d62b643ace973353e73c40edae0b68e17ba28f5a4db476c75"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-046",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-046",
+        "sha256": "7e4350e6f23b2ba71e1a146e8e8a4986d77d436f230ab06a3176251ba3046ff7"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-047",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-047",
+        "sha256": "504652ad16aa31446c5bb9ac0496894817a8575cfb8ad7f6b8414b21e7972031"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-053",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-053",
+        "sha256": "b10dd66e4fc5d0b582b121b5c9503322db807f2d09a38fd235f2dccf9a5618bc"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-054",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-054",
+        "sha256": "cf70df0ab85b01c002e3d04f94dccb7ea8c6cfd2e81e7b6ec9c85634ee668774"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-060",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-060",
+        "sha256": "b2c5c4c46635b6c9e0c2e58493bf354f6f552cf57ed309bcd8c6f5a3b9776638"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-061",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-061",
+        "sha256": "6b51c219b0ad8c2a468afd18a0d8ca8eb1ee888fea91710debb625dccc72cfb9"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-067",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-067",
+        "sha256": "3adddce2d2ca0e84742d2ee20760467e6631dc392bf8520b1a8169906cd0298f"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-068",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-068",
+        "sha256": "3ba43954fd86135d41eec8297f7177bae970f8522bdd95d43085d917887da2af"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-074",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-074",
+        "sha256": "e82a60ef1a63722d16a60ed77942fc5f6dd9bb577d9547d333087ff5314cae92"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-075",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-075",
+        "sha256": "04bcb56a35bda701c02fe26470f47ae9cc1aef3024411bd64a6ff89a1fee0195"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-081",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-081",
+        "sha256": "4a06676eaf11229879b58bb03650dd27cc2e451fee90ba8401866500da504411"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-082",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-082",
+        "sha256": "f9b57e378580ea7e1874adf245166b976542917c050b6fd2425cf4f3b985014a"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-088",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-088",
+        "sha256": "9da2fecc8d85b90c523153581fe4e558d2f811bbcc0f0f997040c139119a45d0"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-089",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-089",
+        "sha256": "babb9065c40b7e692aa7459a818f2c9f4b7d09dfdb23a0703913d08b99ea17b3"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-095",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-095",
+        "sha256": "851e3967cb69f408edd9183cf784d9d9b8b02022d023a73779747e7f009d2370"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-096",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-096",
+        "sha256": "c5fbffa9361a81fc7779862fcabdcde3b1daf8a3194be2b05295c31fdf9813b9"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-099",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-099",
+        "sha256": "f1c22988e18fa001cb163b450cedd00bcbea7888e499965e5b39739c35e7f547"
+      },
+      {
+        "commit": "e783093e697114567e39667c4dbe53565a4e1ab9",
+        "id": "tau2-banking-knowledge-102",
+        "path": "tau2-bench/tasks/tau2-banking-knowledge-102",
+        "sha256": "d51066ec53197d17712bd2dec9ae95fd3c10a367d5b90b2e33a36ef54ae7cd2b"
+      }
+    ],
+    "verifier_timeout_multiplier": 1.0
+  },
+  "runtime_caveat": "Pinned task Dockerfiles include floating OS and some Python dependencies; historical runtime image identity is unavailable.",
+  "scored_trials": 28,
+  "scoring_convention": "Sum of task rewards divided by 28 expected trials.",
+  "successful_tasks": 9,
+  "summary": {
+    "aggregate_metrics": {
+      "reward": 0.32142857142857145
+    },
+    "elapsed_seconds": 1728.8049366730265,
+    "expected_trials": 28,
+    "harness_error_count": 0,
+    "harness_errors": [],
+    "job_name": "agent-0-test",
+    "missing_trials": 0,
+    "observed_trials": 28,
+    "token_coverage": {
+      "cache_tokens": null,
+      "covered": 28,
+      "input_tokens": 90691419,
+      "observed": 28,
+      "output_tokens": 1958270,
+      "total_tokens": 92649689
+    },
+    "tokens": {
+      "cache_tokens": 72967936,
+      "input_tokens": 90691419,
+      "output_tokens": 1958270
+    }
+  },
+  "tasks": [
+    {
+      "cache_tokens": 85504,
+      "finished_at": "2026-10-02T16:02:19.691285Z",
+      "input_tokens": 198755,
+      "output_tokens": 7878,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.285383Z",
+      "task_id": "tau2-banking-knowledge-006",
+      "trace_files": 1,
+      "trial_result_sha256": "c4111eba4b387a32a2c9ce9509828dba878cbf165854dfe3ecdf899fed485a26",
+      "verifier_result_sha256": "d2ab13cfbf9c07607db156b2decea6477aa00d0ee4ab01d5ee8ae4d890898d96"
+    },
+    {
+      "cache_tokens": 605952,
+      "finished_at": "2026-10-02T16:03:18.567018Z",
+      "input_tokens": 868714,
+      "output_tokens": 11498,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.275846Z",
+      "task_id": "tau2-banking-knowledge-007",
+      "trace_files": 1,
+      "trial_result_sha256": "12ae747cd2aa2cd4c04802d2d43ba98e76a1533d5c7b28f2e35fa39b24e93170",
+      "verifier_result_sha256": "8b14e0c2610c3cc70be4c27e468cf3b31fdf2e255c4fc566e2b087ed23acee74"
+    },
+    {
+      "cache_tokens": 320000,
+      "finished_at": "2026-10-02T16:04:36.469505Z",
+      "input_tokens": 485569,
+      "output_tokens": 21202,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.271187Z",
+      "task_id": "tau2-banking-knowledge-016",
+      "trace_files": 1,
+      "trial_result_sha256": "a489a567922732282536c17bc346780666f76d88df58af51cdd58d9df7aa1cee",
+      "verifier_result_sha256": "b1333ccc1ee935124b0ef79abe9c394123500c25fb9a39097c94b6f69327a6f0"
+    },
+    {
+      "cache_tokens": 2852096,
+      "finished_at": "2026-10-02T16:14:23.000817Z",
+      "input_tokens": 3715050,
+      "output_tokens": 98343,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.299027Z",
+      "task_id": "tau2-banking-knowledge-017",
+      "trace_files": 1,
+      "trial_result_sha256": "368c81e8a6004f0f53b045d55004b7ab341cc605dfac3a0e13aec88f0dded73d",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 4677376,
+      "finished_at": "2026-10-02T16:14:23.052463Z",
+      "input_tokens": 5677284,
+      "output_tokens": 86745,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.248681Z",
+      "task_id": "tau2-banking-knowledge-023",
+      "trace_files": 1,
+      "trial_result_sha256": "efc20a58ab718df1d0e7b4bedc1b6f87399eab16125202365bffe6350687132b",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 720896,
+      "finished_at": "2026-10-02T16:06:03.294205Z",
+      "input_tokens": 1084504,
+      "output_tokens": 23592,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.289801Z",
+      "task_id": "tau2-banking-knowledge-024",
+      "trace_files": 1,
+      "trial_result_sha256": "94a17efd073e56a80caf17b29a2badef34b65d657e4ce42a45ee23c0f2627338",
+      "verifier_result_sha256": "581634b5f03d33f68e58a44e364415039d9fa1cb211b391a63d091d98a4c18d1"
+    },
+    {
+      "cache_tokens": 244736,
+      "finished_at": "2026-10-02T16:03:18.551427Z",
+      "input_tokens": 468452,
+      "output_tokens": 8510,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.243926Z",
+      "task_id": "tau2-banking-knowledge-031",
+      "trace_files": 1,
+      "trial_result_sha256": "40fe4bca6b15c035aa3b8c27917fcee0aa1adcc3ac8b9880e8bbff5403c2c96c",
+      "verifier_result_sha256": "aa01b969d27b77015b43f6b9e97637ccf00f36b758610a97f03aaeb38b4c26e6"
+    },
+    {
+      "cache_tokens": 23040,
+      "finished_at": "2026-10-02T16:03:18.590633Z",
+      "input_tokens": 87678,
+      "output_tokens": 3726,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.360998Z",
+      "task_id": "tau2-banking-knowledge-032",
+      "trace_files": 1,
+      "trial_result_sha256": "9f06dbe57f922f5ef6d32976b7d9b107cb0b28300bd81ac7842b574420aee8ad",
+      "verifier_result_sha256": "945dff5460fe2d57a9eaf123d8e9a2901b30ae703da78077c64b3c31611bc54a"
+    },
+    {
+      "cache_tokens": 790528,
+      "finished_at": "2026-10-02T16:04:13.194446Z",
+      "input_tokens": 1051981,
+      "output_tokens": 21124,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.351873Z",
+      "task_id": "tau2-banking-knowledge-038",
+      "trace_files": 1,
+      "trial_result_sha256": "59794daefe3cc6bff74c5ca415a1383ff77e721c13e1135f6d05d07fc618b4ff",
+      "verifier_result_sha256": "590733afb5d91e7ea9e4dde246ae7e93a6b2a3e0c1dd738d78f2fa1aa25b17c6"
+    },
+    {
+      "cache_tokens": 1039104,
+      "finished_at": "2026-10-02T16:06:41.735477Z",
+      "input_tokens": 1374343,
+      "output_tokens": 27604,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.324339Z",
+      "task_id": "tau2-banking-knowledge-039",
+      "trace_files": 1,
+      "trial_result_sha256": "e6f22e14fda32c20c7fde057c194cfad2ed5df2edfd0aa4d0b54df724586182b",
+      "verifier_result_sha256": "444ac7336dbd3c36dcdd4e48fa66fc254c9d11b43c4cd33e207bf5194f47ce68"
+    },
+    {
+      "cache_tokens": 1232128,
+      "finished_at": "2026-10-02T16:06:41.711010Z",
+      "input_tokens": 1529010,
+      "output_tokens": 20100,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.262218Z",
+      "task_id": "tau2-banking-knowledge-046",
+      "trace_files": 1,
+      "trial_result_sha256": "92229f94fffd47e121b4f3b264a3a45588a7282d222ef642e401d9f020859715",
+      "verifier_result_sha256": "ae3b5add149509731e174fa882124fb3ccd3cbdf54deb25423f03b5fd057d1bb"
+    },
+    {
+      "cache_tokens": 2016256,
+      "finished_at": "2026-10-02T16:07:20.180148Z",
+      "input_tokens": 2635022,
+      "output_tokens": 44028,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.347423Z",
+      "task_id": "tau2-banking-knowledge-047",
+      "trace_files": 1,
+      "trial_result_sha256": "eec72483073d9583c620ab176351ec264c35e45465eb33dccbd99640230d525a",
+      "verifier_result_sha256": "955f8f2ac1adbcf944632a60ca4d9fb0cec9fa618a0c9634066aeb9817ad1483"
+    },
+    {
+      "cache_tokens": 1196800,
+      "finished_at": "2026-10-02T16:11:38.410677Z",
+      "input_tokens": 1612509,
+      "output_tokens": 57994,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.257719Z",
+      "task_id": "tau2-banking-knowledge-053",
+      "trace_files": 1,
+      "trial_result_sha256": "36c80ada5b0528bf39e6e85dc0d85de75aee25bb9ea07aaddc1c77f7b75489bb",
+      "verifier_result_sha256": "e0c9c20988b67bcee98faccc30e6f3b1104d96edcaf8cc65f5f5e79dcdba11e4"
+    },
+    {
+      "cache_tokens": 2294784,
+      "finished_at": "2026-10-02T16:12:50.518408Z",
+      "input_tokens": 3100341,
+      "output_tokens": 62381,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.365385Z",
+      "task_id": "tau2-banking-knowledge-054",
+      "trace_files": 1,
+      "trial_result_sha256": "bb89d3f61857b79eab37cd66aece2e38962d9f0bdbe2973fb3ae34328e2a3463",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 3628032,
+      "finished_at": "2026-10-02T16:17:55.134082Z",
+      "input_tokens": 4554920,
+      "output_tokens": 105551,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.106290Z",
+      "task_id": "tau2-banking-knowledge-060",
+      "trace_files": 1,
+      "trial_result_sha256": "54f743c437aac3fc175072cbe5c535cf52e5d6ca6b1b70d95cbf4bd1e79df4b8",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 1619712,
+      "finished_at": "2026-10-02T16:10:40.088702Z",
+      "input_tokens": 2244053,
+      "output_tokens": 43979,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.253266Z",
+      "task_id": "tau2-banking-knowledge-061",
+      "trace_files": 1,
+      "trial_result_sha256": "1383bbe533bddb2a794dbdf3677790300b327a02d7b3e4f803dbe55ce1579498",
+      "verifier_result_sha256": "c62d8b21f38fbba97e59b5693ad76e0c9fe5eec98a7942a149b05cbdba6734aa"
+    },
+    {
+      "cache_tokens": 2922496,
+      "finished_at": "2026-10-02T16:13:14.056660Z",
+      "input_tokens": 3777653,
+      "output_tokens": 77808,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.280455Z",
+      "task_id": "tau2-banking-knowledge-067",
+      "trace_files": 1,
+      "trial_result_sha256": "21842cc4a2740dd4661af3733e63a795a3625b9c63972dec1819855cc53fc94a",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 4640256,
+      "finished_at": "2026-10-02T16:24:44.526198Z",
+      "input_tokens": 6035787,
+      "output_tokens": 193589,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.303702Z",
+      "task_id": "tau2-banking-knowledge-068",
+      "trace_files": 1,
+      "trial_result_sha256": "38acb2a6ae4d1ab330ec148fa2bafd365a72d3233c4547f30728020b63c11f7f",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 17776128,
+      "finished_at": "2026-10-02T16:25:04.039097Z",
+      "input_tokens": 19016173,
+      "output_tokens": 251015,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.338543Z",
+      "task_id": "tau2-banking-knowledge-074",
+      "trace_files": 1,
+      "trial_result_sha256": "e71d837d65fd3e38174ad6a26d16bb6ab3c9e13ab96cf3601e6d6cb427f275b3",
+      "verifier_result_sha256": "86b0aaa0b0e58760fbe8ef48f5cdaca33a8467a2a02ae515d3cb5c90d19221a0"
+    },
+    {
+      "cache_tokens": 1125120,
+      "finished_at": "2026-10-02T16:05:13.728447Z",
+      "input_tokens": 1428297,
+      "output_tokens": 18798,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.308639Z",
+      "task_id": "tau2-banking-knowledge-075",
+      "trace_files": 1,
+      "trial_result_sha256": "b6fb372c38afc1dcf8a90a242ffa766d33906433752555152723b069d325dd10",
+      "verifier_result_sha256": "7ef3c3c1c739581868587c5e2bd58202416dbee2481a7761de075d2cca6be259"
+    },
+    {
+      "cache_tokens": 2217984,
+      "finished_at": "2026-10-02T16:08:04.783132Z",
+      "input_tokens": 2832134,
+      "output_tokens": 40514,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.318540Z",
+      "task_id": "tau2-banking-knowledge-081",
+      "trace_files": 1,
+      "trial_result_sha256": "9fbc72e0250de930c569a25d6f934d181b20b36b36ae386cd0fbb34101968c8d",
+      "verifier_result_sha256": "701f8c6005978a0dbf67d5b7a0d36548bf4fc7add033854a906a8cdeefd8b698"
+    },
+    {
+      "cache_tokens": 2198784,
+      "finished_at": "2026-10-02T16:16:21.995092Z",
+      "input_tokens": 3179381,
+      "output_tokens": 121511,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.329598Z",
+      "task_id": "tau2-banking-knowledge-082",
+      "trace_files": 1,
+      "trial_result_sha256": "77c0ce8cd7db68baffe9d9b25bac21389645902d31556a0e447708807e79ba06",
+      "verifier_result_sha256": "8fab0e0d6100a39febe0d734a122112653cbfb04a6bbc0afa1e5d6ef9a04a3bc"
+    },
+    {
+      "cache_tokens": 8423424,
+      "finished_at": "2026-10-02T16:25:27.674862Z",
+      "input_tokens": 9357298,
+      "output_tokens": 176634,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.294230Z",
+      "task_id": "tau2-banking-knowledge-088",
+      "trace_files": 1,
+      "trial_result_sha256": "36cd816bd2ad7ebcefd657a2daa5836804c93eb9e99a709ece538913b673ec19",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 946688,
+      "finished_at": "2026-10-02T16:09:04.567613Z",
+      "input_tokens": 1237004,
+      "output_tokens": 26148,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.356436Z",
+      "task_id": "tau2-banking-knowledge-089",
+      "trace_files": 1,
+      "trial_result_sha256": "d84bd550bd18887f1ae92213d9bc398067d18b741629e84d84c89fce7ff17341",
+      "verifier_result_sha256": "c5b0c22e85f630cc2eb4c40887a607fbcf96ad52d388f8e21c9e99881b8d2940"
+    },
+    {
+      "cache_tokens": 1764096,
+      "finished_at": "2026-10-02T16:10:52.032955Z",
+      "input_tokens": 2587668,
+      "output_tokens": 70420,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.266715Z",
+      "task_id": "tau2-banking-knowledge-095",
+      "trace_files": 1,
+      "trial_result_sha256": "5bc448841b5c1e94c165511d5512871897c43ade1da0ccc4b5bb372dbaa0fca0",
+      "verifier_result_sha256": "eadf97d263ed541cc3738e7244fbf81918ec3ea5c4e1791225085c64eb2e4241"
+    },
+    {
+      "cache_tokens": 5293056,
+      "finished_at": "2026-10-02T16:26:47.519015Z",
+      "input_tokens": 7205543,
+      "output_tokens": 245977,
+      "reward": 0.0,
+      "started_at": "2026-10-02T15:57:59.313181Z",
+      "task_id": "tau2-banking-knowledge-096",
+      "trace_files": 1,
+      "trial_result_sha256": "8006762c307681825e2bca0ae54498d2d43a83a33270ab5cddb5a7dc68145fd4",
+      "verifier_result_sha256": "69a25133ac8fa1d3eb72974470ddc42dbb13b3376e84ffd3c9389df57b3f36b3"
+    },
+    {
+      "cache_tokens": 1736192,
+      "finished_at": "2026-10-02T16:07:31.481572Z",
+      "input_tokens": 2381740,
+      "output_tokens": 46635,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.334137Z",
+      "task_id": "tau2-banking-knowledge-099",
+      "trace_files": 1,
+      "trial_result_sha256": "6e283b42f4d114c7398e40aaec439ef9f6f0d65624734351093cf33c03281b64",
+      "verifier_result_sha256": "44f86c6ed463c72e9ced5b6b250c502195733fc20d26ff79256f376c8642401a"
+    },
+    {
+      "cache_tokens": 576768,
+      "finished_at": "2026-10-02T16:08:34.988767Z",
+      "input_tokens": 964556,
+      "output_tokens": 44966,
+      "reward": 1.0,
+      "started_at": "2026-10-02T15:57:59.342986Z",
+      "task_id": "tau2-banking-knowledge-102",
+      "trace_files": 1,
+      "trial_result_sha256": "8340103f37eb0f2b436dfaccd4de734ffcb364b7683bb9394c9ab6d5e20d097d",
+      "verifier_result_sha256": "119423901dc9649a56808bc8f041f4f74bd5452a20675eb0fb6a8fcd237c8a62"
+    }
+  ],
+  "token_usage": {
+    "cache_tokens": 72967936,
+    "input_tokens": 90691419,
+    "output_tokens": 1958270
+  },
+  "verified_at": "2026-10-02T16:26:53.054131+00:00"
+}

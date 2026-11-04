@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+id: experimenter-coding-agent-inference
+display_name: Experimenter coding-agent inference
+description: OpenAI-compatible inference for the fixed coding-agent control
+category: inference
+credentials:
+  - name: inference_api_key
+    description: Inference API bearer token
+    env_vars: [INFERENCE_API_KEY]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+discovery:
+  credentials: [inference_api_key]
+# The launcher sets id, host, port and tls from the configured coding-agent endpoint.
+endpoints:
+  - host: inference.example.invalid
+    port: 443
+    protocol: rest
+    tls: terminate
+    enforcement: enforce
+    rules:
+      - allow:
+          method: GET
+          path: /v1/models
+      - allow:
+          method: POST
+          path: /v1/responses
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+binaries:
+  - /app/.venv/lib/python3.13/site-packages/codex_cli_bin/bin/codex

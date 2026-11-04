@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+services:
+  main:
+    environment:
+      INFERENCE_API_KEY: ${INFERENCE_API_KEY}
+    depends_on:
+      sidecar:
+        condition: service_healthy
+  sidecar:
+    build:
+      context: ./runtime-server
+      args:
+        SIDECAR_IMAGE: alexgshaw/overfull-hbox:20251031
+    healthcheck:
+      test:
+      - CMD
+      - uv
+      - run
+      - python
+      - -c
+      - import socket; s=socket.create_connection(('localhost',8765),timeout=2); s.close()
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    restart: 'no'

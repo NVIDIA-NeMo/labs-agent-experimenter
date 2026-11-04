@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+variants:
+  smoke-agent:
+    source_path: baselines/nooa
+    agent_spec_path: baselines/nooa/ETHOS.md
+    framework_skills:
+    - framework-skills/context-blocks
+    - framework-skills/nooa-agent-authoring
+    - framework-skills/nooa-agentdoc
+    - framework-skills/nooa-capturing-traces
+    - framework-skills/nooa-channels
+    - framework-skills/nooa-codeact-advanced
+    - framework-skills/nooa-context-and-state
+    - framework-skills/nooa-media
+    - framework-skills/nooa-middleware-hooks
+    - framework-skills/nooa-model-configuration
+    - framework-skills/nooa-self-extending
+    - framework-skills/nooa-tools-and-skills
+    - framework-skills/nooa-trace-explorer
+    - framework-skills/nooa-trace-viewer
+    - framework-skills/refine-agent-prompt

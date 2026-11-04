@@ -1,0 +1,30 @@
+{
+  "skill": "experimenter",
+  "tests": [
+    {
+      "type": "explicit",
+      "prompt": "Use Experimenter to improve my agent against Harbor train and validation datasets.",
+      "expected_skill": "experimenter"
+    },
+    {
+      "type": "explicit",
+      "prompt": "Run Experimenter to validate source changes to my agent harness.",
+      "expected_skill": "experimenter"
+    },
+    {
+      "type": "implicit",
+      "prompt": "Use my train and validation splits to propose candidate code changes to my agent harness.",
+      "expected_skill": "experimenter"
+    },
+    {
+      "type": "contextual",
+      "prompt": "Our Harbor validation score regressed after a tool change; propose and verify a harness fix.",
+      "expected_skill": "experimenter"
+    },
+    {
+      "type": "contextual",
+      "prompt": "The workflow source is in Git and the benchmark has a reliable verifier. Keep only a validated improvement.",
+      "expected_skill": "experimenter"
+    }
+  ]
+}

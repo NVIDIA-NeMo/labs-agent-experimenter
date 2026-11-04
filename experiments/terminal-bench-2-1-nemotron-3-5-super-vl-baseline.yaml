@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Evaluate unchanged NOOA once over the five unique tasks: 5 attempts each.
+# Split summaries share trials where train and validation overlap.
+schema_version: 1
+benchmark_name: terminal-bench-2-1
+benchmark_path: ../benchmarks/terminal-bench-2-1
+baselines:
+- terminal-bench-2-1-nooa
+profile_name: terminal-bench-2-1-nooa-nemotron-3-5-super-vl-subset-baseline
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+profile:
+  schema_version: 1
+  evaluation_attempts: 5
+  evaluation_concurrency: 20
+  agent_timeout_multiplier: 3.0
+  force_build: false
+  tasks:
+    train:
+    - fix-git
+    - build-pmars
+    - build-cython-ext
+    validation:
+    - fix-git
+    - build-pmars
+    - build-cython-ext
+    test:
+    - large-scale-text-editing
+    - polyglot-rust-c
+    allow_task_overlap: true
+iteration: 1
+baseline_only: true
+validate_only: false
+environment:
+  AUT_MODEL_NAME: openai/nvidia/nvidia/nemotron-3.5-super-vl
+  AUT_REASONING_EFFORT: high
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+  OPENAI_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- PATH
+- INFERENCE_API_KEY

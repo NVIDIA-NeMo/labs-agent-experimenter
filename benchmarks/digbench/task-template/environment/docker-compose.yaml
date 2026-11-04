@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+services:
+  main:
+    depends_on:
+      digbench-runtime:
+        condition: service_healthy
+    environment:
+      - INFERENCE_API_KEY=${INFERENCE_API_KEY:-}
+      - INFERENCE_BASE_URL=${INFERENCE_BASE_URL:?INFERENCE_BASE_URL is required}
+  digbench-runtime:
+    build:
+      context: ./runtime-server
+    environment:
+      - DIGBENCH_API_TOKEN=${DIGBENCH_API_TOKEN:?DIGBENCH_API_TOKEN is required}
+      - DIGBENCH_API_BASE=${DIGBENCH_API_BASE:-https://api.digbench.ai/api/agent}
+      - DIGBENCH_API_HOST_HEADER=${DIGBENCH_API_HOST_HEADER:-}
+      - DIGBENCH_GAME=${DIGBENCH_GAME:?DIGBENCH_GAME is required}
+      - DIGBENCH_API_TIMEOUT_SECONDS=${DIGBENCH_API_TIMEOUT_SECONDS:-20}
+      - DIGBENCH_API_MAX_ATTEMPTS=${DIGBENCH_API_MAX_ATTEMPTS:-3}
+      - DIGBENCH_MIN_REQUEST_INTERVAL_SECONDS=${DIGBENCH_MIN_REQUEST_INTERVAL_SECONDS:-0.25}
+      - DIGBENCH_MAX_API_CALLS=${DIGBENCH_MAX_API_CALLS:-3001}
+    volumes:
+      - ${HOST_AGENT_LOGS_PATH}:${ENV_AGENT_LOGS_PATH}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import socket; s=socket.create_connection(('localhost',8000),timeout=2); s.close()
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+    restart: "no"

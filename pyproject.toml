@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "experimenter"
+version = "0.1.0"
+description = "Dataset-driven agent optimization with local artifacts and OpenShell execution."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "autosaddler @ git+https://github.com/microsoft/AutoSaddler.git@30e20ce004486c58e7ee97c66182a8d0d41ec90e",
+    "fastapi==0.138.0",
+    "gitpython",
+    "harbor==0.20.0",
+    "httpx",
+    "mcp==1.29.0",
+    "nooa @ https://github.com/NVIDIA-NeMo/labs-OO-Agents/archive/54fe49c1d2360643439c287e9a25d9bf3178df2e.tar.gz#sha256=20aa98fc75f814f7127d4df9d005bc4ae740e32fec0c8b5284e6746a003c82c1",
+    "openai-codex==0.144.4",
+    "pydantic>=2",
+    "pyyaml>=6.0.3",
+    "rich>=13.7.1",
+    "starlette",
+    "tenacity>=9.1.4",
+    "tomlkit>=0.13.3",
+    "typer==0.25.1",
+    "typing-extensions",
+    "uvicorn==0.52.1",
+]
+
+[project.scripts]
+experimenter = "experimenter.cli:main"
+experimenter-benchmark = "benchmarks.manage:main"
+experimenter-coding-agent-control = "experimenter.coding_agent.control:main"
+
+[project.entry-points."experimenter.components"]
+"strategy.autosaddler" = "experimenter.experimenter.strategies.autosaddler"
+"strategy.evolutionary" = "experimenter.experimenter.strategies.evolutionary"
+"builder.code-edit" = "experimenter.experimenter.components.coder"
+"builder.import" = "experimenter.experimenter.components.importer"
+"selector.pareto-diversity" = "experimenter.experimenter.components.selector"
+"proposer.code-change" = "experimenter.experimenter.components.proposer"
+"terminator.convergence" = "experimenter.experimenter.components.terminator"
+"root-cause-analyzer.trace" = "experimenter.experimenter.components.analyzer"
+"trajectory-scorer.goal-tree" = "experimenter.experimenter.components.trace_scorer"
+"outcome-evaluator.harbor-native" = "experimenter.experimenter.components.evaluator.harbor_native"
+"outcome-evaluator.remote-harbor" = "experimenter.experimenter.components.evaluator.remote_harbor"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.sdist]
+# Hatch may disable VCS ignores when the checkout itself is under worktrees/.
+# Keep personal settings and credentials excluded independently of Git ignores.
+exclude = [
+    "**/*.env",
+    "**/.claude/settings.local.json",
+    "**/.env*",
+    "!**/.env.example",
+    "**/.idea/**",
+    "**/.venv*/**",
+    "**/AGENTS.local.md",
+    "**/CLAUDE.local.md",
+    "**/__pycache__/**",
+    "**/node_modules/**",
+    "**/venv*/**",
+    "**/worktrees/**",
+    ".cache/**",
+    "**/.experiment*/**",
+    "**/.nemo-optimizer/**",
+    ".pytest_cache/**",
+    ".ruff_cache/**",
+    "benchmarks/*/datasets",
+    "benchmarks/*/datasets/**", "benchmarks/smoke/dataset/groups/**",
+    "build/**",
+    "dist/**",
+    "report*.xml",
+    "tmp/**",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["benchmarks", "experiments", "src/experimenter"]
+exclude = ["**/__pycache__/**", "**/.venv/**", "benchmarks/*/datasets", "benchmarks/*/datasets/**", "benchmarks/smoke/dataset/groups/**", "experiments/results/**", "**/tmp/**", "**/.experiment*/**", "**/.nemo-optimizer/**"]
+
+[tool.hatch.build.targets.wheel.force-include]
+framework-skills = "experimenter/assets/framework-skills"
+[tool.pytest.ini_options]
+# Keep the documented unfiltered package run hermetic; select external suites explicitly with ``-m``.
+addopts = "--import-mode=importlib -m 'not e2e and not integration and not rationalizer_e2e'"
+asyncio_mode = "auto"
+# These test-named files are benchmark payloads executed inside their task environments.
+norecursedirs = ["fixtures"]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+markers = [
+    "e2e: executes model-written shell and requires a sandbox, Docker, and configured direct models",
+    "openshell_e2e: invokes the host launcher with optimizer execution isolated in OpenShell",
+    "integration: exercises external runtime integrations",
+    "rationalizer_e2e: opt-in live-model Rationalizer quality tests",
+    "coder_e2e: opt-in live-model Coder smoke-review-repair tests",
+    "proposer_e2e: opt-in live-model Proposer portfolio-quality tests",
+]
+
+[tool.uv.workspace]
+members = ["examples/acme-strategies"]
+
+[tool.uv.sources.acme-strategies]
+workspace = true
+
+[tool.ty.environment]
+extra-paths = ["src", "tests", "."]
+
+[[tool.ty.overrides]]
+include = ["src/**"]
+
+[tool.ty.overrides.rules]
+empty-body = "ignore"
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio",
+    "ruff",
+    "ty==0.0.56",
+    "hatchling",
+    "pre-commit",
+    "acme-strategies",
+    "pytest-timeout>=2.3.1",
+    "pytest-xdist>=3.6.1",
+]

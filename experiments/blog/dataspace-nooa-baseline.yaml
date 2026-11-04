@@ -1,0 +1,91 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 1
+require_shared_baseline: true
+benchmark_path: ../../benchmarks/dataspace
+benchmark_name: dataspace
+baselines:
+- dataspace-nooa
+profile_name: blog-dataspace-nooa-baseline
+bridge_max_concurrent_evaluations: 3
+allowed_hosts:
+- ${INFERENCE_BASE_URL}
+profile:
+  schema_version: 1
+  evaluation_attempts: 3
+  evaluation_concurrency: 30
+  agent_timeout_multiplier: 3.0
+  tasks:
+    train:
+    - task_18
+    - task_23
+    - task_33
+    - task_43
+    - task_44
+    - task_48
+    - task_85
+    - task_86
+    - task_102
+    - task_103
+    - task_111
+    - task_128
+    - task_133
+    - task_168
+    - task_196
+    - task_200
+    - task_208
+    - task_264
+    - task_267
+    - task_298
+    - task_322
+    - task_326
+    - task_328
+    - task_336
+    - task_361
+    - task_362
+    - task_378
+    validation:
+    - task_10
+    - task_87
+    - task_123
+    - task_127
+    - task_129
+    - task_140
+    - task_159
+    - task_184
+    - task_215
+    - task_257
+    - task_269
+    - task_312
+    - task_337
+    - task_382
+    - task_389
+    - task_391
+    - task_398
+    test:
+    - task_24
+    - task_35
+    - task_58
+    - task_166
+    - task_182
+    - task_199
+    - task_259
+    - task_263
+    - task_279
+    - task_285
+    - task_300
+    - task_329
+    - task_371
+    - task_380
+    - task_402
+    - task_409
+iteration: 1
+baseline_only: true
+validate_only: false
+environment:
+  AUT_MODEL_NAME: openai/nvidia/qwen/qwen3-5-397b-a17b
+  INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+envs_from_host:
+- PATH
+- INFERENCE_API_KEY

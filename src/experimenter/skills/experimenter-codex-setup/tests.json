@@ -1,0 +1,20 @@
+{
+  "skill": "experimenter-codex-setup",
+  "tests": [
+    {
+      "type": "explicit",
+      "prompt": "Set up an Experimenter run that my own Codex session can drive.",
+      "expected_skill": "experimenter-codex-setup"
+    },
+    {
+      "type": "implicit",
+      "prompt": "I have no access to the optimizer model endpoints; can I improve my agent with Codex and my train and validation splits?",
+      "expected_skill": "experimenter-codex-setup"
+    },
+    {
+      "type": "contextual",
+      "prompt": "Our Codex policy requires manual approvals. Prepare an Experimenter run I can start and watch myself.",
+      "expected_skill": "experimenter-codex-setup"
+    }
+  ]
+}

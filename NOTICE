@@ -1,0 +1,37 @@
+NeMo Agent Experimenter
+Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Benchmark data and integration-test fixtures include third-party material
+under its own licenses:
+
+- DABstep: Data Agent Benchmark for Multi-step Reasoning
+  (https://huggingface.co/datasets/adyen/DABstep)
+  Copyright (c) 2025 Alexander David Egg, Martin Iglesias Goyanes, Andreu Mora,
+  Friso H. Kingma, Thomas Wolf, Leandro Von Werra.
+  Licensed under CC-BY-4.0 (see LICENSES/CC-BY-4.0.txt).
+  This includes the questions, answers, corpus, and official scorer.
+  The DABstep task images download the seven data/context files unchanged from
+  adyen/DABstep revision 297f1104cae47e36d2c14d5d1ad10dd123a7cc2c.
+
+- dabstep-harbor (https://huggingface.co/datasets/AdithyaSK/dabstep-harbor)
+  Copyright AdithyaSK.
+  Licensed under CC-BY-4.0 (see LICENSES/CC-BY-4.0.txt).
+
+- Harbor DABstep adapter (https://github.com/harbor-framework/harbor)
+  Copyright Harbor Framework contributors.
+  Licensed under the Apache License, Version 2.0.
+
+- Terminal-Bench 2.1 (https://github.com/harbor-framework/terminal-bench-2-1)
+  Copyright Terminal-Bench contributors.
+  Licensed under the Apache License, Version 2.0.
+
+- tau2-bench (https://github.com/sierra-research/tau2-bench)
+  Copyright (c) 2025 Sierra Research.
+  Licensed under the MIT License (see LICENSES/MIT.txt).
+
+NVIDIA modified some of these files. Sources, revisions, and the list of
+modified fixture files are in tests/experimenter/fixtures/rationalizer_e2e/ATTRIBUTION.md.
+The DABstep task-image recipes are NVIDIA-written and licensed under Apache-2.0;
+the corpus is used unchanged.

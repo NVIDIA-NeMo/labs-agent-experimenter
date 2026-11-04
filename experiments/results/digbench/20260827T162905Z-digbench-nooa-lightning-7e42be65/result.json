@@ -1,0 +1,394 @@
+{
+  "artifacts": {
+    "generator_version": 6,
+    "output_name": "digbench-baseline-lightning",
+    "output_root": "artifacts/digbench-baseline-lightning",
+    "record_digest": "7e42be65676fb0abdb356c7bc308c189f5b44e5ff5cb84e662caf09e01c49978",
+    "resolved_config": "artifacts/digbench-baseline-lightning/digbench/digbench-nooa-lightning/digbench-nooa/resolved-config.yaml",
+    "resolved_config_sha256": "07d00875106678f0c60c7b4897d1f3d3b6449e6fa460b87415cf8c346f29a8a0",
+    "summary_sha256": "bbfde6da8f2426a9eeb9dabe9c0e56c221043b5ef0f2f166c76562957908ccdf",
+    "trace_analysis_sha256": "d99154a1bd33afb731f4242aaf937e358b43d153d8076fc159dee9c4357a335d"
+  },
+  "ci": {},
+  "experiment": {
+    "resolved_config": {
+      "allowed_hosts": [
+        "api.digbench.ai",
+        "inference-api.nvidia.com"
+      ],
+      "baseline": {
+        "agent_spec": null,
+        "agent_spec_path": "examples/digbench/AGENT-SPEC.md",
+        "description": "NeMo OO Agents baseline for DiG-bench.",
+        "framework_skills": [
+          "framework-skills/context-blocks",
+          "framework-skills/nooa-agent-authoring",
+          "framework-skills/nooa-agentdoc",
+          "framework-skills/nooa-capturing-traces",
+          "framework-skills/nooa-channels",
+          "framework-skills/nooa-codeact-advanced",
+          "framework-skills/nooa-context-and-state",
+          "framework-skills/nooa-middleware-hooks",
+          "framework-skills/nooa-self-extending",
+          "framework-skills/nooa-tools-and-skills",
+          "framework-skills/nooa-trace-explorer",
+          "framework-skills/nooa-trace-viewer",
+          "framework-skills/refine-agent-prompt"
+        ],
+        "id": "digbench-nooa",
+        "sha256": "87b49b35847ac9bd981916ca4f1aac62ccca539c6820357bead240a4db920ad5",
+        "source": {
+          "commit": "1101e903d3751b504146aae6ce0fc09152cfc71a",
+          "path": "examples/digbench"
+        },
+        "version": "1.0"
+      },
+      "benchmark": {
+        "baselines": [
+          "digbench-nooa@1.0"
+        ],
+        "datasets": {
+          "test": "digbench-test@1.0",
+          "train": "digbench-train@1.0",
+          "validation": "digbench-validation@1.0"
+        },
+        "description": "DiG-bench unknown-rule game optimization benchmark.",
+        "id": "digbench",
+        "version": "1.0"
+      },
+      "environment": {
+        "AUT_MODEL_NAME": "openai/nvidia/nvidia/nemotron-3.5-lightning",
+        "INFERENCE_BASE_URL": "https://inference-api.nvidia.com/v1"
+      },
+      "execution_mode": null,
+      "experimenter_checkout": {
+        "commit": "d4928355a0ae10a5ff0baf1053619a6bb4f19a8f"
+      },
+      "experimenter_provider": null,
+      "fingerprint": "9fabd3ec506d3fe15fa894d7c5ffa31da4b18c317a16f1745192e057ba9ebb2e",
+      "host_environment": [
+        "DIGBENCH_API_TOKEN",
+        "INFERENCE_API_KEY",
+        "PATH"
+      ],
+      "host_environment_aliases": {},
+      "optimizer_models": null,
+      "platform_url": null,
+      "profile": {
+        "evaluation_attempts": 1,
+        "evaluation_concurrency": 6,
+        "optimizer": null,
+        "schema_version": 1,
+        "tasks": {
+          "test": [
+            "digbench__p-3",
+            "digbench__p-6",
+            "digbench__p-9",
+            "digbench__p-12",
+            "digbench__p-15",
+            "digbench__p-18"
+          ],
+          "train": [
+            "digbench__p-1",
+            "digbench__p-4",
+            "digbench__p-7",
+            "digbench__p-10",
+            "digbench__p-13",
+            "digbench__p-16",
+            "digbench__p-17",
+            "digbench__p-19",
+            "digbench__p-20"
+          ],
+          "validation": [
+            "digbench__p-2",
+            "digbench__p-5",
+            "digbench__p-8",
+            "digbench__p-11",
+            "digbench__p-14",
+            "digbench__p-21"
+          ]
+        }
+      },
+      "profile_name": "digbench-nooa-lightning",
+      "registry": {
+        "digests": {
+          "baseline-registry.yaml": "3f8d017c080d7f9dcbf0c0a966d8b63c53aea8a3561c521f61ffd58735f49bed",
+          "benchmark-registry.yaml": "a4d7ff74df1bc3b6c5d2319d180762039a05a4e15ceafcbd5528126ee46c2e09",
+          "registry.json": "ac59c2916e525d5c91e9cc9e556af0d4e5a7e7ad6d5f4453a8cd1e686fa6b407"
+        },
+        "repository": null,
+        "requested_ref": "2d1df8af099012313d3fbc3fc334cc08b11e60b3",
+        "resolved_commit": "2d1df8af099012313d3fbc3fc334cc08b11e60b3"
+      },
+      "schema_version": 1,
+      "task_ids": {
+        "test": [
+          "digbench__p-3",
+          "digbench__p-6",
+          "digbench__p-9",
+          "digbench__p-12",
+          "digbench__p-15",
+          "digbench__p-18"
+        ],
+        "train": [
+          "digbench__p-1",
+          "digbench__p-4",
+          "digbench__p-7",
+          "digbench__p-10",
+          "digbench__p-13",
+          "digbench__p-16",
+          "digbench__p-17",
+          "digbench__p-19",
+          "digbench__p-20"
+        ],
+        "validation": [
+          "digbench__p-2",
+          "digbench__p-5",
+          "digbench__p-8",
+          "digbench__p-11",
+          "digbench__p-14",
+          "digbench__p-21"
+        ]
+      },
+      "workspace": null
+    }
+  },
+  "results": {
+    "failures": [
+      {
+        "details": "  File \"/app/.venv/lib/python3.13/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.13/site-packages/nooa/strategies/codeact.py\", line 1140, in _run_generation\n    raise session.build_failure_error()\nnooa.errors.GenerationError: Generation failed after 300 iterations (max_iterations=300). Unable to complete `solve`.",
+        "message": "nooa.errors.GenerationError: Generation failed after 300 iterations (max_iterations=300). Unable to complete `solve`.",
+        "split": "train",
+        "task_id": "digbench__p-7",
+        "trial": "digbench__p-7__DaRukNQ",
+        "type": "RuntimeError"
+      },
+      {
+        "details": "  File \"/app/.venv/lib/python3.13/site-packages/nooa/strategies/codeact.py\", line 742, in execute\n    return await self._run_generation(runtime, call, session_holder)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.13/site-packages/nooa/strategies/codeact.py\", line 1140, in _run_generation\n    raise session.build_failure_error()\nnooa.errors.GenerationError: Generation failed after 300 iterations (max_iterations=300). Unable to complete `solve`.",
+        "message": "nooa.errors.GenerationError: Generation failed after 300 iterations (max_iterations=300). Unable to complete `solve`.",
+        "split": "test",
+        "task_id": "digbench__p-15",
+        "trial": "digbench__p-15__zGgJdbj",
+        "type": "RuntimeError"
+      }
+    ],
+    "joint": {
+      "cost_usd": null,
+      "expected_trials": 21,
+      "harness_error_count": 2,
+      "mean_reward_over_expected": 0.0,
+      "missing_trials": 0,
+      "observed_trials": 21,
+      "passes": 0,
+      "primary_metric": {
+        "adapter": "digbench_levels_v1",
+        "denominator": 193,
+        "expected_trials": 21,
+        "id": "levels_solved_ratio",
+        "inputs_digest": "afac9beb0d08b32a57e47b31fcf1071e5c76b671e6206da0a9150b78a347f626",
+        "label": "Levels solved",
+        "measured_trials": 21,
+        "numerator": 9,
+        "source": "agent/digbench_state.json + verifier/result.json",
+        "unit": "ratio",
+        "value": 0.046632124352331605
+      },
+      "reward_sum": 0.0,
+      "tokens": {
+        "cache_tokens": 0,
+        "input_tokens": 99625134,
+        "output_tokens": 1600279
+      }
+    },
+    "splits": {
+      "test": {
+        "cost_usd": null,
+        "elapsed_seconds": 2443.102927356027,
+        "expected_trials": 6,
+        "harness_error_count": 1,
+        "mean_reward_over_expected": 0.0,
+        "missing_trials": 0,
+        "observed_trials": 6,
+        "passes": 0,
+        "primary_metric": {
+          "adapter": "digbench_levels_v1",
+          "denominator": 57,
+          "expected_trials": 6,
+          "id": "levels_solved_ratio",
+          "inputs_digest": "37aa531d70f4f15a9eaeaadc0b3fb67e9ee8ea7e7cbb85f2496e9dc73d9bf546",
+          "label": "Levels solved",
+          "measured_trials": 6,
+          "numerator": 4,
+          "source": "agent/digbench_state.json + verifier/result.json",
+          "unit": "ratio",
+          "value": 0.07017543859649122
+        },
+        "reward_sum": 0.0,
+        "tokens": {
+          "cache_tokens": 0,
+          "input_tokens": 35408955,
+          "output_tokens": 475679
+        }
+      },
+      "train": {
+        "cost_usd": null,
+        "elapsed_seconds": 1491.09873570106,
+        "expected_trials": 9,
+        "harness_error_count": 1,
+        "mean_reward_over_expected": 0.0,
+        "missing_trials": 0,
+        "observed_trials": 9,
+        "passes": 0,
+        "primary_metric": {
+          "adapter": "digbench_levels_v1",
+          "denominator": 89,
+          "expected_trials": 9,
+          "id": "levels_solved_ratio",
+          "inputs_digest": "0e958a1e1a98098997cbd9cd67e50e0a8dd88336429b6f1d4707ae6aaa8cef56",
+          "label": "Levels solved",
+          "measured_trials": 9,
+          "numerator": 4,
+          "source": "agent/digbench_state.json + verifier/result.json",
+          "unit": "ratio",
+          "value": 0.0449438202247191
+        },
+        "reward_sum": 0.0,
+        "tokens": {
+          "cache_tokens": 0,
+          "input_tokens": 37649206,
+          "output_tokens": 646306
+        }
+      },
+      "validation": {
+        "cost_usd": null,
+        "elapsed_seconds": 2171.35141927097,
+        "expected_trials": 6,
+        "harness_error_count": 0,
+        "mean_reward_over_expected": 0.0,
+        "missing_trials": 0,
+        "observed_trials": 6,
+        "passes": 0,
+        "primary_metric": {
+          "adapter": "digbench_levels_v1",
+          "denominator": 47,
+          "expected_trials": 6,
+          "id": "levels_solved_ratio",
+          "inputs_digest": "a67f041ab0329847994b7985154f21c5b6bbdd3286989689d41cd5f1ba8bab01",
+          "label": "Levels solved",
+          "measured_trials": 6,
+          "numerator": 1,
+          "source": "verifier/result.json",
+          "unit": "ratio",
+          "value": 0.02127659574468085
+        },
+        "reward_sum": 0.0,
+        "tokens": {
+          "cache_tokens": 0,
+          "input_tokens": 26566973,
+          "output_tokens": 478294
+        }
+      }
+    },
+    "trace_analysis": {
+      "affected_trace_count": 20,
+      "analyzed_trace_count": 21,
+      "category_counts": {
+        "api_budget_exhaustion": 1,
+        "context_window_exhaustion": 1,
+        "response_configuration_parsing": 1,
+        "syntax_errors": 1,
+        "terminal_session_actions": 1
+      },
+      "discovered_trace_count": 21,
+      "error_mention_count": 216171,
+      "extracted_candidate_count": 2061,
+      "failed_trace_count": 0,
+      "fallback_candidate_count": 0,
+      "finding_count": 5,
+      "headline": "Repeated terminal-session actions and execution/configuration failures disrupted Digbench runs",
+      "model_reviewed_candidate_count": 2061,
+      "omitted_candidate_count": 0,
+      "severity_counts": {
+        "low": 1,
+        "medium": 4
+      },
+      "status": "completed",
+      "top_findings": [
+        {
+          "category": "context_window_exhaustion",
+          "confidence": 0.94,
+          "id": "finding-5",
+          "occurrences": 180,
+          "severity": "medium",
+          "summary": "Model context limit exceeded"
+        },
+        {
+          "category": "api_budget_exhaustion",
+          "confidence": 0.93,
+          "id": "finding-4",
+          "occurrences": 190,
+          "severity": "medium",
+          "summary": "API call budget exhausted"
+        },
+        {
+          "category": "syntax_errors",
+          "confidence": 0.91,
+          "id": "finding-2",
+          "occurrences": 146,
+          "severity": "medium",
+          "summary": "Syntax errors in executed code"
+        },
+        {
+          "category": "response_configuration_parsing",
+          "confidence": 0.87,
+          "id": "finding-3",
+          "occurrences": 573,
+          "severity": "medium",
+          "summary": "Malformed response and configuration parsing failures"
+        },
+        {
+          "category": "terminal_session_actions",
+          "confidence": 0.96,
+          "id": "finding-1",
+          "occurrences": 793,
+          "severity": "low",
+          "summary": "Actions attempted after terminal game state"
+        }
+      ]
+    }
+  },
+  "run": {
+    "artifact_modified_at": "2026-08-27T16:29:05.502186Z",
+    "baseline": "digbench-nooa@1.0",
+    "benchmark": "digbench@1.0",
+    "benchmark_exit_code": null,
+    "capture_mode": "live",
+    "comparison_key": "9d40ffb7136468b50fd6ff48ee02d53c01189ac44f61ec74b9548f093c7c43c7",
+    "config_fingerprint": "9fabd3ec506d3fe15fa894d7c5ffa31da4b18c317a16f1745192e057ba9ebb2e",
+    "finished_at": null,
+    "id": "20260827T162905Z-7e42be65",
+    "launcher": "digbench_baseline_lightning.sh",
+    "model": "openai/nvidia/nvidia/nemotron-3.5-lightning",
+    "profile": "digbench-nooa-lightning",
+    "quality_status": "complete_with_errors",
+    "recorded_at": "2026-09-02T13:05:39.830466Z",
+    "started_at": null,
+    "status": "completed"
+  },
+  "schema_version": 1,
+  "source": {
+    "baseline_commit": "1101e903d3751b504146aae6ce0fc09152cfc71a",
+    "config_path": "benchmarks/configs/digbench-nooa-lightning-baseline.yaml",
+    "experimenter_commit": "d4928355a0ae10a5ff0baf1053619a6bb4f19a8f",
+    "registry_commit": "2d1df8af099012313d3fbc3fc334cc08b11e60b3",
+    "registry_repository": null
+  },
+  "publication_normalization": {
+    "version": 1,
+    "kind": "project-name-normalization",
+    "original_publication_commit": "b554405a922ef187fa82ca2baabcd73e591fa340",
+    "original_sha256": "d1550ed62747df5d42a4210dd7dc3f50486d820bfd877a3beb30103ee6e1d11f",
+    "original_git_blob": "0ecb5d6b8be07264d7c75376e1dbf903561ac42e",
+    "scope": "Project names, configuration keys, labels and paths normalized for publication. Original executions, settings, scores and source evidence hashes are unchanged."
+  }
+}

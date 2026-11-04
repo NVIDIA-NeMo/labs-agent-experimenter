@@ -1,0 +1,80 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 1
+benchmark_path: ../benchmarks/smoke
+benchmark_name: smoke
+baselines:
+- smoke-agent
+profile_name: smoke-g1-scoring
+allowed_hosts: []
+profile:
+  schema_version: 1
+  tasks:
+    train:
+    - smoke-g1-lookup-ada
+    - smoke-g1-total-hours-engineers
+    - smoke-g1-total-hours-research
+    validation:
+    - smoke-g1-lookup-grace
+    - smoke-g1-total-hours-analysts
+    - smoke-g1-total-hours-ops
+    test:
+    - smoke-g1-total-hours-operators
+    - smoke-g1-average-hours-engineers
+    - smoke-g1-lookup-karl
+  evaluation_attempts: 1
+  evaluation_concurrency: 3
+  force_build: false
+  optimizer:
+    max_rounds: 2
+    min_rounds_before_stopping: 1
+    max_survivors: 1
+    max_proposals: 2
+    max_train_batch_tasks: null
+    objective_function:
+    - name: reward
+      direction: maximize
+      target: 1.0
+    - name: shape_ok
+      direction: maximize
+      target: 1.0
+    trajectory_scorer: goal-tree
+    terminator: null
+    outcome_evaluator_config:
+      n_attempts: 1
+      n_concurrent_trials: 3
+      quiet: true
+    max_trajectory_tasks: 1
+    trajectory_scorer_config:
+      max_depth: 1
+      max_initial_depth: 1
+      min_initial_nodes: 1
+      max_initial_nodes: 1
+iteration: 1
+baseline_only: false
+validate_only: false
+model_connections:
+  default:
+    model: openai/openai/gpt-5.6-terra
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: NVIDIA_INFERENCE_API_KEY
+  convergence_terminator:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: NVIDIA_INFERENCE_API_KEY
+  goal_tree_generator:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: NVIDIA_INFERENCE_API_KEY
+  goal_tree_trajectory_scorer:
+    model: openai/openai/gpt-5.6-luna
+    endpoint: ${INFERENCE_BASE_URL}
+    client: responses
+    api_key_env: NVIDIA_INFERENCE_API_KEY
+environment: {}
+envs_from_host:
+- NVIDIA_INFERENCE_API_KEY
