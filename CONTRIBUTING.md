@@ -30,8 +30,20 @@ licensed under [Apache License 2.0](LICENSE).
 1. Create a topic branch for your change.
 2. Make the change and add or update tests where appropriate.
 3. Run the relevant checks below and sign off each commit.
-4. Open a merge request describing the problem, the change, and its validation.
+4. Open a pull request describing the problem, the change, and its validation.
 5. Address review feedback and check failures before merging.
+
+## Maintainers and triage
+
+Experimenter is maintained by Christian Schüller ([@schuellc-nvidia](https://github.com/schuellc-nvidia))
+and Gaia Di Lorenzo ([@gaiadilorenzo](https://github.com/gaiadilorenzo)). They triage
+issues and review pull requests on a best-effort basis. Use the issue forms for bugs,
+feature requests, and documentation problems. Report security vulnerabilities
+privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
+
+External pull requests are welcome. Follow this guide and sign off every commit.
+
+This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Development setup
 

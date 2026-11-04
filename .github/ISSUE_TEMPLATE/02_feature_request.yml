@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+name: Request a feature
+description: Propose a software capability or project improvement.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem before proposing a solution. Review `CONTRIBUTING.md` for scope and any required prior discussion.
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request type
+      description: Select the option that best describes the requested change.
+      options:
+        - New feature
+        - Improvement to existing functionality
+        - Change to existing functionality
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: Who is affected, what are they trying to do, why does it matter, and what concrete example or workflow illustrates the need?
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the capability or result you would like without assuming a specific implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe current workarounds or other approaches you considered.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add related issues, references, screenshots, technical constraints, or relevant compatibility, performance, security, hardware, or dependency considerations.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues and any published roadmap material for a similar request.
+          required: true
+        - label: I reviewed the contribution scope in `CONTRIBUTING.md`.
+          required: true

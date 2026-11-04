@@ -56,3 +56,4 @@ tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/solution/solve.
 tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/tests/_verify_inner.sh
 tests/experimenter/fixtures/rationalizer_e2e/tasks/overfull-hbox/tests/test_outputs.py
 tests/experimenter/fixtures/rationalizer_e2e/tasks/tau2-banking-knowledge-*/instruction.md
+CODE_OF_CONDUCT.md
