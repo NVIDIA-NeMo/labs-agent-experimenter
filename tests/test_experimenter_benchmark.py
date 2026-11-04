@@ -4,6 +4,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -645,7 +646,8 @@ def test_pinned_environment_rejects_unrelated_packages(tmp_path: Path, package_n
 
 def test_benchmark_help_uses_installed_command_name(capsys: pytest.CaptureFixture[str]) -> None:
     assert manage.main(["--help"]) == 0
-    assert "Usage: experimenter-benchmark" in capsys.readouterr().out
+    # Typer forces Rich styling on GitHub Actions at import time, so compare the plain text.
+    assert "Usage: experimenter-benchmark" in re.sub(r"\x1b\[[0-9;]*m", "", capsys.readouterr().out)
 
 
 def test_checkout_verification_requires_a_clean_plugin_tree(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
