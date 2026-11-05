@@ -14,7 +14,7 @@ allowed_hosts:
 profile:
   agent_timeout_multiplier: 1.0
   evaluation_attempts: 3
-  evaluation_concurrency: 16
+  evaluation_concurrency: 50
   schema_version: 1
   tasks:
     allow_task_overlap: false
@@ -480,6 +480,7 @@ coding_agent:
   max_runtime_seconds: null
   evaluation_timeout_sec: 57600
   evaluation_attempts: 1
+  evaluation_concurrency: 16
   evaluation_retries: 2
   supports_parallel_tool_calls: false
   candidate_count: 45

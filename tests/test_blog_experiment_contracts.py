@@ -44,6 +44,15 @@ def _candidate_budget(config: dict[str, Any]) -> int:
     return _CANDIDATE_BUDGETS.get(config["benchmark_name"], 30)
 
 
+# GAIA2 runs its baseline and held-out test evaluations at 50 parallel trials and
+# every method's search evaluations at 16. Other benchmarks use one value for both.
+_SEARCH_CONCURRENCY = {"gaia2": 16}
+
+
+def _search_concurrency(config: dict[str, Any]) -> int:
+    return _SEARCH_CONCURRENCY.get(config["benchmark_name"], config["profile"]["evaluation_concurrency"])
+
+
 _EXPERIMENTS = [
     {"id": path.stem, "benchmark": _read(path.name)["baselines"][0], "configs": [path.name]}
     for path in sorted(_ROOT.glob("*.yaml"))
@@ -189,7 +198,7 @@ def test_methods_share_workload_and_evaluation_contract(entry: dict[str, Any]) -
         evaluator = HarborEvaluatorConfig.model_validate(resolved.outcome_evaluator_config)
         assert config["bridge_max_concurrent_evaluations"] == resolved.max_proposals
         assert evaluator.n_attempts == 1
-        assert evaluator.n_concurrent_trials == profile["evaluation_concurrency"]
+        assert evaluator.n_concurrent_trials == _search_concurrency(config)
         assert evaluator.agent_timeout_multiplier == profile["agent_timeout_multiplier"]
         assert evaluator.verifier_timeout_multiplier == (2.0 if benchmark == "terminal-bench-2-1-nooa" else 1.0)
         assert evaluator.agent_setup_timeout_multiplier == evaluator.environment_build_timeout_multiplier == 1.0
