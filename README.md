@@ -19,6 +19,8 @@ control flow, and LLM configurations.
 NeMo Experimenter is a research preview. Interfaces and workflows may change;
 review generated code and evaluation results before relying on them.
 
+See [known issues](KNOWN_ISSUES.md) for current limitations and practical guidance.
+
 ## Results
 
 We report Experimenter results on five benchmarks, alongside available Codex
@@ -147,7 +149,7 @@ Create an untracked `.env` file in the repository root:
 
 ```dotenv
 INFERENCE_BASE_URL='https://your-model-server/v1'
-NVIDIA_INFERENCE_API_KEY='<your-api-key>'
+INFERENCE_API_KEY='<your-api-key>'
 ```
 
 Experimenter loads this file automatically. The

@@ -16,7 +16,7 @@ group of Harbor tasks that surfaces it, so a run can be asserted to have
 Follow [Install](../../README.md#install) and
 [OpenShell setup](../../docs/sandboxing.md#openshell-setup). Run the commands below
 from the repository root with the virtual environment active. Put
-`INFERENCE_BASE_URL` and `NVIDIA_INFERENCE_API_KEY` in the root's untracked `.env`;
+`INFERENCE_BASE_URL` and `INFERENCE_API_KEY` in the root's untracked `.env`;
 it loads automatically. The [smoke configuration](../../experiments/smoke-experimenter.yaml)
 selects the optimizer models and reads their endpoint from `INFERENCE_BASE_URL`. The
 task agent needs no credentials.
