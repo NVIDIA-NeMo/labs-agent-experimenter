@@ -3,6 +3,11 @@
 
 # Contributing
 
+Contributions are currently limited to the NVIDIA Experimenter team
+(`@NVIDIA-NeMo/labs_agent_experimenter_team`). This contribution policy does not
+configure repository access permissions. Fork contributions are not supported
+during this restricted phase.
+
 Keep contributions focused and reviewable. For a substantial change, discuss the
 design in an issue before implementing it.
 
@@ -27,11 +32,12 @@ licensed under [Apache License 2.0](LICENSE).
 
 ## Contribution workflow
 
-1. Create a topic branch for your change.
+1. Create a branch in this repository. Do not commit or push directly to `main`.
 2. Make the change and add or update tests where appropriate.
 3. Run the relevant checks below and sign off each commit.
-4. Open a merge request describing the problem, the change, and its validation.
-5. Address review feedback and check failures before merging.
+4. Open a pull request against `main` describing the problem, the change, and its validation.
+5. Address review feedback and check failures, and obtain approval from another
+   team member before merging. `.github/CODEOWNERS` assigns the team to every file.
 
 ## Development setup
 
