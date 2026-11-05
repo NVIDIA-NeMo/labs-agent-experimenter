@@ -8,7 +8,7 @@ name = "acme-strategies"
 version = "0.1.0"
 description = "An out-of-tree Experimenter strategy, used to prove the plugin mechanism."
 requires-python = ">=3.12,<3.14"
-dependencies = ["experimenter"]
+dependencies = ["agent-experimenter"]
 
 # The entry point's only job is to import the module, so the class registers itself.
 [project.entry-points."experimenter.components"]
@@ -22,4 +22,4 @@ build-backend = "hatchling.build"
 packages = ["acme_strategies"]
 
 [tool.uv.sources]
-experimenter = { workspace = true }
+agent-experimenter = { workspace = true }

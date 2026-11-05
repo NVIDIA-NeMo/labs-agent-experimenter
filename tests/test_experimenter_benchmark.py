@@ -578,10 +578,16 @@ async def test_cli_analyzes_outer_checkout_results_and_preserves_benchmark_failu
     assert ("Trace analysis failed with exit code 9" in capsys.readouterr().err) is bool(analysis_status)
 
 
-def test_pinned_environment_syncs_an_isolated_frozen_venv(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "distribution_name",
+    [source.EXPERIMENTER_DISTRIBUTION_NAME, source.LEGACY_EXPERIMENTER_DISTRIBUTION_NAME],
+)
+def test_pinned_environment_syncs_an_isolated_frozen_venv(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, distribution_name: str
+) -> None:
     checkout = tmp_path / "checkout"
     checkout.mkdir()
-    (checkout / "pyproject.toml").write_text('[project]\nname = "experimenter"\n', encoding="utf-8")
+    (checkout / "pyproject.toml").write_text(f'[project]\nname = "{distribution_name}"\n', encoding="utf-8")
     monkeypatch.setattr(
         source.os,
         "environ",
