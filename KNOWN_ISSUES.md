@@ -37,17 +37,6 @@ baseline and inspect its changes before claiming an improvement. For method
 comparisons, reuse a shared baseline. See
 [Results and dashboards](docs/results-and-dashboards.md#inspect-a-run).
 
-## The standard loop requires Docker and OpenShell
-
-Optimizer runs need Docker Engine, OpenSSH, `rsync`, and a connected OpenShell
-gateway, plus your own OpenAI-compatible model endpoints. The launcher builds
-the optimizer image from your Git checkout, so uncommitted changes are not
-included.
-
-**What to do:** Complete [OpenShell setup](docs/sandboxing.md#openshell-setup),
-configure [model connections](docs/configuration.md#model-connections), commit
-local changes, and run `experimenter benchmark check` before submitting.
-
 ## The Codex loop does not guarantee step order
 
 In `experimenter codex`, the model decides each next step. Long runs can skip,
