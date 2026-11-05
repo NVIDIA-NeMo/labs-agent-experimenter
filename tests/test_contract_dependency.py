@@ -37,7 +37,7 @@ def test_runtime_and_test_imports_are_owned() -> None:
 
 def test_locked_dependency_closure_has_no_platform_distributions() -> None:
     project = tomllib.loads((PLUGIN_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert project["project"]["name"] == "experimenter"
+    assert project["project"]["name"] == "agent-experimenter"
     assert project["project"]["scripts"]["experimenter"].endswith(".cli:main")
     dependencies = project["project"]["dependencies"]
     assert not any(dependency.startswith(FORBIDDEN_DISTRIBUTIONS) for dependency in dependencies)

@@ -93,6 +93,8 @@ HARBOR_REGISTRY_PATH = Path("registry.json")
 _LFS_POINTER = re.compile(rb"\Aversion https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize [0-9]+\n\Z")
 _LFS_POINTER_MAX_BYTES = 256
 _UV_BOOTSTRAP_ENVIRONMENT_NAMES = frozenset({"UV_CACHE_DIR", "UV_MANAGED_PYTHON", "UV_PYTHON_INSTALL_DIR"})
+# Pinned revisions before the PyPI rename still declare the original distribution name.
+_EXPERIMENTER_DISTRIBUTION_NAMES = frozenset({"agent-experimenter", "experimenter"})
 # Bump when the set of paths exported into a registry snapshot changes.
 _REGISTRY_SNAPSHOT_CACHE_VERSION = 2
 
@@ -473,7 +475,7 @@ def experimenter_project(checkout: Path, project_path: str) -> Path:
 def pinned_environment(checkout: Path) -> tuple[Path, dict[str, str]]:
     """Synchronize and return an environment isolated to the pinned checkout."""
     metadata = tomllib.loads((checkout / "pyproject.toml").read_text(encoding="utf-8"))
-    if metadata.get("project", {}).get("name") != "experimenter":
+    if metadata.get("project", {}).get("name") not in _EXPERIMENTER_DISTRIBUTION_NAMES:
         raise RuntimeError(
             "Pinned source is not a standalone Experimenter project; "
             "choose an extracted source revision and its explicit experimenter_project_path"

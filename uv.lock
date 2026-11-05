@@ -5,7 +5,7 @@ requires-python = ">=3.12, <3.14"
 [manifest]
 members = [
     "acme-strategies",
-    "experimenter",
+    "agent-experimenter",
 ]
 
 [[package]]
@@ -13,11 +13,82 @@ name = "acme-strategies"
 version = "0.1.0"
 source = { editable = "examples/acme-strategies" }
 dependencies = [
-    { name = "experimenter" },
+    { name = "agent-experimenter" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "experimenter", editable = "." }]
+requires-dist = [{ name = "agent-experimenter", editable = "." }]
+
+[[package]]
+name = "agent-experimenter"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "autosaddler" },
+    { name = "fastapi" },
+    { name = "gitpython" },
+    { name = "harbor" },
+    { name = "httpx" },
+    { name = "mcp" },
+    { name = "nooa" },
+    { name = "openai-codex" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "starlette" },
+    { name = "tenacity" },
+    { name = "tomlkit" },
+    { name = "typer" },
+    { name = "typing-extensions" },
+    { name = "uvicorn" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "acme-strategies" },
+    { name = "hatchling" },
+    { name = "pre-commit" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-timeout" },
+    { name = "pytest-xdist" },
+    { name = "ruff" },
+    { name = "ty" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "autosaddler", git = "https://github.com/microsoft/AutoSaddler.git?rev=30e20ce004486c58e7ee97c66182a8d0d41ec90e" },
+    { name = "fastapi", specifier = "==0.138.0" },
+    { name = "gitpython" },
+    { name = "harbor", specifier = "==0.20.0" },
+    { name = "httpx" },
+    { name = "mcp", specifier = "==1.29.0" },
+    { name = "nooa", url = "https://github.com/NVIDIA-NeMo/labs-OO-Agents/archive/54fe49c1d2360643439c287e9a25d9bf3178df2e.tar.gz" },
+    { name = "openai-codex", specifier = "==0.144.4" },
+    { name = "pydantic", specifier = ">=2" },
+    { name = "pyyaml", specifier = ">=6.0.3" },
+    { name = "rich", specifier = ">=13.7.1" },
+    { name = "starlette" },
+    { name = "tenacity", specifier = ">=9.1.4" },
+    { name = "tomlkit", specifier = ">=0.13.3" },
+    { name = "typer", specifier = "==0.25.1" },
+    { name = "typing-extensions" },
+    { name = "uvicorn", specifier = "==0.52.1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "acme-strategies", editable = "examples/acme-strategies" },
+    { name = "hatchling" },
+    { name = "pre-commit" },
+    { name = "pytest", specifier = "==9.1.1" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-timeout", specifier = ">=2.3.1" },
+    { name = "pytest-xdist", specifier = ">=3.6.1" },
+    { name = "ruff" },
+    { name = "ty", specifier = "==0.0.56" },
+]
 
 [[package]]
 name = "aiohappyeyeballs"
@@ -379,77 +450,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/bf/89/780e11f9588d9e7128a3f87788354c7946a9cbb1401ad38a48c4db9a4f07/execnet-2.1.2.tar.gz", hash = "sha256:63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd", size = 166622, upload-time = "2025-11-12T09:56:37.75Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ab/84/02fc1827e8cdded4aa65baef11296a9bbe595c474f0d6d758af082d849fd/execnet-2.1.2-py3-none-any.whl", hash = "sha256:67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec", size = 40708, upload-time = "2025-11-12T09:56:36.333Z" },
-]
-
-[[package]]
-name = "experimenter"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "autosaddler" },
-    { name = "fastapi" },
-    { name = "gitpython" },
-    { name = "harbor" },
-    { name = "httpx" },
-    { name = "mcp" },
-    { name = "nooa" },
-    { name = "openai-codex" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "rich" },
-    { name = "starlette" },
-    { name = "tenacity" },
-    { name = "tomlkit" },
-    { name = "typer" },
-    { name = "typing-extensions" },
-    { name = "uvicorn" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "acme-strategies" },
-    { name = "hatchling" },
-    { name = "pre-commit" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-timeout" },
-    { name = "pytest-xdist" },
-    { name = "ruff" },
-    { name = "ty" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "autosaddler", git = "https://github.com/microsoft/AutoSaddler.git?rev=30e20ce004486c58e7ee97c66182a8d0d41ec90e" },
-    { name = "fastapi", specifier = "==0.138.0" },
-    { name = "gitpython" },
-    { name = "harbor", specifier = "==0.20.0" },
-    { name = "httpx" },
-    { name = "mcp", specifier = "==1.29.0" },
-    { name = "nooa", url = "https://github.com/NVIDIA-NeMo/labs-OO-Agents/archive/54fe49c1d2360643439c287e9a25d9bf3178df2e.tar.gz" },
-    { name = "openai-codex", specifier = "==0.144.4" },
-    { name = "pydantic", specifier = ">=2" },
-    { name = "pyyaml", specifier = ">=6.0.3" },
-    { name = "rich", specifier = ">=13.7.1" },
-    { name = "starlette" },
-    { name = "tenacity", specifier = ">=9.1.4" },
-    { name = "tomlkit", specifier = ">=0.13.3" },
-    { name = "typer", specifier = "==0.25.1" },
-    { name = "typing-extensions" },
-    { name = "uvicorn", specifier = "==0.52.1" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "acme-strategies", editable = "examples/acme-strategies" },
-    { name = "hatchling" },
-    { name = "pre-commit" },
-    { name = "pytest", specifier = "==9.1.1" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-timeout", specifier = ">=2.3.1" },
-    { name = "pytest-xdist", specifier = ">=3.6.1" },
-    { name = "ruff" },
-    { name = "ty", specifier = "==0.0.56" },
 ]
 
 [[package]]
