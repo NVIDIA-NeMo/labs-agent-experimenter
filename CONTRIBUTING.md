@@ -3,7 +3,7 @@
 
 # Contributing
 
-Contributions are currently limited to the NVIDIA Experimenter team
+Contributions are currently limited to the NeMo Agent Experimenter team
 (`@NVIDIA-NeMo/labs_agent_experimenter_team`). This contribution policy does not
 configure repository access permissions. Fork contributions are not supported
 during this restricted phase.
