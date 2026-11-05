@@ -28,7 +28,7 @@ profile:
     builder: code-edit
     max_rounds: null
     max_survivors: 3
-    max_candidates: 30
+    max_candidates: 45
     max_trajectory_tasks: 8
     max_train_batch_tasks: 15
     train_batch_seed: 0

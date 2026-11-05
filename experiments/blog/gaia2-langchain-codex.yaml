@@ -482,4 +482,4 @@ coding_agent:
   evaluation_attempts: 1
   evaluation_retries: 2
   supports_parallel_tool_calls: false
-  candidate_count: 30
+  candidate_count: 45
