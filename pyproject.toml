@@ -11,7 +11,7 @@ license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
 dependencies = [
     "autosaddler @ git+https://github.com/microsoft/AutoSaddler.git@30e20ce004486c58e7ee97c66182a8d0d41ec90e",
     "fastapi==0.138.0",
-    "gitpython",
+    "gitpython>=3.2.1",
     "harbor==0.20.0",
     "httpx",
     "mcp==1.29.0",
