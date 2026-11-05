@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# NeMo Experimenter
+# NeMo Agent Experimenter
 
 **Automatically improve agents through evolutionary code search and controlled experiments.**
 
@@ -11,12 +11,12 @@
 
 **[Quick start](#quick-start)** · **[How it works](docs/how-it-works.md)** · **[Run a benchmark](docs/run-a-benchmark.md)** · **[Bring your own agent and benchmark](docs/bring-your-own-agent-and-benchmark.md)** · **[Contributing](CONTRIBUTING.md)**
 
-NeMo Experimenter automatically improves a Python agent given a dataset of tasks
-through measured code changes. It uses sub-agents in an
-evolutionary optimization loop to optimize the entire agent: prompts, tools,
-control flow, and LLM configurations.
+NeMo Agent Experimenter automatically improves a Python agent given a dataset of
+tasks through measured code changes. It uses sub-agents in an evolutionary
+optimization loop to optimize the entire agent: prompts, tools, control flow, and
+LLM configurations.
 
-NeMo Experimenter is a research preview. Interfaces and workflows may change;
+Experimenter is a research preview. Interfaces and workflows may change;
 review generated code and evaluation results before relying on them.
 
 See [known issues](KNOWN_ISSUES.md) for current limitations and practical guidance.
@@ -296,4 +296,4 @@ agent harnesses, including [AutoSaddler](https://github.com/microsoft/AutoSaddle
 - [Run the loop in your own Codex session](docs/experimenter-codex.md): without OpenShell or optimizer endpoints.
 - [Contributing](CONTRIBUTING.md).
 
-NeMo Experimenter is licensed under [Apache 2.0](LICENSE).
+Experimenter is licensed under [Apache 2.0](LICENSE).
