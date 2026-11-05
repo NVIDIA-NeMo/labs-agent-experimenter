@@ -76,9 +76,9 @@ Snapshots are saved under `coding-agent-candidates/candidate-NNNN/agent-1`, with
 identity metadata in the adjacent `candidate.json`. Earlier attempts remain intact.
 `candidate_count: 0` permits baseline-only selection. Candidate and runtime budgets
 are mutually exclusive; set the unused runtime budget to null. This follows the
-built-candidate accounting in Gaia's MR 297. Unlike optional evolutionary convergence
+loop's built-candidate accounting. Unlike optional evolutionary convergence
 termination, Codex must use its full configured candidate count. The different
-name distinguishes this requirement from Gaia's `max_candidates` upper limit.
+name distinguishes this requirement from the `max_candidates` upper limit.
 
 After using the budget, Codex restores its preferred tried source (or the original
 baseline) into `agent-1`. Final automatic train and validation verification uses

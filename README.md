@@ -149,7 +149,7 @@ Create an untracked `.env` file in the repository root:
 
 ```dotenv
 INFERENCE_BASE_URL='https://your-model-server/v1'
-NVIDIA_INFERENCE_API_KEY='<your-api-key>'
+INFERENCE_API_KEY='<your-api-key>'
 ```
 
 Experimenter loads this file automatically. The
