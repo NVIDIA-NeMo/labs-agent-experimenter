@@ -80,7 +80,7 @@ class ExperimenterCLI:
     """Build the standalone Experimenter command group."""
 
     name: ClassVar[str] = "experimenter"
-    description: ClassVar[str] = "Optimize agents against training and validation datasets."
+    description: ClassVar[str] = "NeMo Agent Experimenter: optimize agents against training and validation datasets."
 
     def get_cli(self) -> typer.Typer:
         app = typer.Typer(
