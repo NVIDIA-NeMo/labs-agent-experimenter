@@ -93,8 +93,10 @@ HARBOR_REGISTRY_PATH = Path("registry.json")
 _LFS_POINTER = re.compile(rb"\Aversion https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize [0-9]+\n\Z")
 _LFS_POINTER_MAX_BYTES = 256
 _UV_BOOTSTRAP_ENVIRONMENT_NAMES = frozenset({"UV_CACHE_DIR", "UV_MANAGED_PYTHON", "UV_PYTHON_INSTALL_DIR"})
+EXPERIMENTER_DISTRIBUTION_NAME = "agent-experimenter"
 # Pinned revisions before the PyPI rename still declare the original distribution name.
-_EXPERIMENTER_DISTRIBUTION_NAMES = frozenset({"agent-experimenter", "experimenter"})
+LEGACY_EXPERIMENTER_DISTRIBUTION_NAME = "experimenter"
+_EXPERIMENTER_DISTRIBUTION_NAMES = frozenset({EXPERIMENTER_DISTRIBUTION_NAME, LEGACY_EXPERIMENTER_DISTRIBUTION_NAME})
 # Bump when the set of paths exported into a registry snapshot changes.
 _REGISTRY_SNAPSHOT_CACHE_VERSION = 2
 
