@@ -7,6 +7,15 @@ members = [
     "acme-strategies",
     "agent-experimenter",
 ]
+constraints = [
+    { name = "aiohttp", specifier = ">=3.14.5" },
+    { name = "claude-agent-sdk", specifier = ">=0.2.121" },
+    { name = "fsspec", specifier = ">=2026.6.0" },
+    { name = "litellm", specifier = ">=1.100.5" },
+    { name = "msgpack", specifier = ">=1.2.4" },
+    { name = "pyjwt", specifier = ">=2.15.1" },
+    { name = "urllib3", specifier = ">=2.8.0" },
+]
 
 [[package]]
 name = "acme-strategies"

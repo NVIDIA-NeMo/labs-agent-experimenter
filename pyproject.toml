@@ -105,6 +105,19 @@ markers = [
     "proposer_e2e: opt-in live-model Proposer portfolio-quality tests",
 ]
 
+[tool.uv]
+# Floors for transitive dependencies with known vulnerabilities, so a re-lock
+# cannot resolve below the fixed versions. uv-only: not published in package metadata.
+constraint-dependencies = [
+    "aiohttp>=3.14.5",  # CVE-2026-111066, CVE-2026-111064
+    "claude-agent-sdk>=0.2.121",  # CVE-2026-96620
+    "fsspec>=2026.6.0",  # CVE-2026-104851
+    "litellm>=1.100.5",  # CVE-2026-114612
+    "msgpack>=1.2.4",  # CVE-2026-114613
+    "pyjwt>=2.15.1",  # CVE-2026-102268 and later 2.14.x advisories
+    "urllib3>=2.8.0",  # CVE-2026-97689, CVE-2026-97687
+]
+
 [tool.uv.workspace]
 members = ["examples/acme-strategies"]
 
