@@ -29,6 +29,7 @@ DATASET_REVISION = "78ea3bdbdeec2bdcd6afa5420915d8a22f23ed99"
 FILESYSTEM_REPOSITORY = "meta-agents-research-environments/gaia2_filesystem"
 FILESYSTEM_REVISION = "132e26376f5e963bb59f64bcccdd02188cb08dee"
 HARBOR_REVISION = "562060466ac8b5e5b77fd0d591eeb16945909f68"
+FASTMCP_VERSION = "4.1.4"
 CONFIGURATIONS = ("execution", "search", "adaptability", "time", "ambiguity")
 SOURCE_SPLIT = "validation"
 EXPECTED_PER_CONFIGURATION = 160
@@ -242,24 +243,18 @@ def adapt_harbor_file(relative: str, content: str) -> str:
             index += 1
         content = "".join(filtered)
     elif relative == "environment/are-sidecar/Dockerfile":
-        content = content.replace("RUN pip install --no-cache-dir fastmcp\n", "")
+        # Keep the template's standalone FastMCP server, pinned. The SDK's bundled
+        # mcp.server.fastmcp emits string-typed tool parameters without
+        # additionalProperties, which roughly halved the LangChain baseline.
+        fastmcp = "RUN pip install --no-cache-dir fastmcp\n"
+        if fastmcp not in content:
+            raise PreparationError("Harbor sidecar Dockerfile has no expected FastMCP install")
+        content = content.replace(fastmcp, f"RUN pip install --no-cache-dir fastmcp=={FASTMCP_VERSION}\n", 1)
         needle = '    repo_type="dataset",\n'
         if needle not in content:
             raise PreparationError("Harbor sidecar Dockerfile has no expected snapshot_download call")
         content = content.replace(needle, f'{needle}    revision="{FILESYSTEM_REVISION}",\n', 1)
     elif relative == "environment/are-sidecar/are_mcp_server.py":
-        content = content.replace("from __future__ import annotations\n", "", 1)
-        content = content.replace("from fastmcp import FastMCP", "from mcp.server.fastmcp import FastMCP", 1)
-        content = content.replace(
-            'mcp = FastMCP("are-gaia2")',
-            'mcp = FastMCP("are-gaia2", host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))',
-            1,
-        )
-        content = content.replace(
-            'mcp.run(transport="streamable-http", host="0.0.0.0", port=port)',
-            'mcp.run(transport="streamable-http")',
-            1,
-        )
         content = content.replace(
             "from dataclasses import asdict, is_dataclass\n",
             "from dataclasses import asdict, is_dataclass\nimport gzip\n",
