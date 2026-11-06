@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import inspect
 
-from experimenter.experimenter.components.proposer import CodeChangeProposer
+from experimenter.experimenter.components.proposer import CodeChangeProposer, Improvement
 from experimenter.experimenter.strategies.evolutionary import EvolutionaryStrategy
 
 
@@ -43,6 +43,30 @@ def test_contract_allows_a_singleton_root_cause_to_remain_isolated() -> None:
 
     assert "pick 1-3 tasks" in contract
     assert "do not pad with unrelated passing tasks" in contract
+
+
+def test_contract_allows_read_only_candidate_source_inspection() -> None:
+    """The proposer can inspect implementation details before choosing an intervention."""
+    contract = _proposal_contract()
+
+    assert "evolution_tree.list_candidate_files(handle)" in contract
+    assert "evolution_tree.read_candidate_file(handle, relative_path)" in contract
+    assert "source inspection is read-only" in contract
+    assert "do not read source files" not in contract
+    assert "do not open source files" not in contract
+
+
+def test_contract_allows_source_grounded_implementation_handoff() -> None:
+    """Source evidence can reach the builder through the proposal schema and prompt."""
+    contract = _proposal_contract()
+    description = Improvement.model_fields["optimization"].description
+    assert description is not None
+
+    assert "source-grounded implementation details" in contract
+    assert "source file paths" in description.lower()
+    assert "callable names" in description.lower()
+    assert "must not reference" not in description.lower()
+    assert "reject any draft that names a source file" not in contract
 
 
 def test_contract_forbids_deliberate_runtime_failure_as_agent_behavior() -> None:
