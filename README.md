@@ -296,4 +296,31 @@ agent harnesses, including [AutoSaddler](https://github.com/microsoft/AutoSaddle
 - [Run the loop in your own Codex session](docs/experimenter-codex.md): without OpenShell or optimizer endpoints.
 - [Contributing](CONTRIBUTING.md).
 
-Experimenter is licensed under [Apache 2.0](LICENSE).
+## License
+
+The NVIDIA-authored software in this repository is licensed under
+[Apache 2.0](LICENSE).
+
+Some benchmark data and integration-test fixtures are third-party material that
+keeps its own license: DABstep content under
+[CC-BY-4.0](LICENSES/CC-BY-4.0.txt), tau2-bench tasks under
+[MIT](LICENSES/MIT.txt), and Terminal-Bench 2.1 tasks and the Harbor DABstep
+adapter under Apache 2.0. [NOTICE](NOTICE) lists the sources and licenses, and
+[ATTRIBUTION.md](tests/experimenter/fixtures/rationalizer_e2e/ATTRIBUTION.md)
+lists each file NVIDIA modified.
+
+Benchmark preparation downloads datasets and other materials from external
+sources (see [Run a benchmark](docs/run-a-benchmark.md)). They are not
+distributed with this repository:
+
+**NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or
+interacts with external materials. Those retrieved materials are not distributed
+with this software and are governed solely by separate terms, conditions and
+licenses. You are solely responsible for finding, reviewing and complying with
+all applicable terms, conditions, and licenses, and for verifying the security,
+integrity and suitability of any retrieved materials for your specific use case.
+This software is provided "AS IS", without warranty of any kind. The author makes
+no representations or warranties regarding any retrieved materials, and assumes
+no liability for any losses, damages, liabilities or legal consequences from
+your use or inability to use this software or any retrieved materials. Use this
+software and the retrieved materials at your own risk.**
