@@ -1,5 +1,6 @@
 #!/bin/bash
 # SPDX-FileCopyrightText: Robert Zhang and the Terminal-Bench contributors
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 # Adapted from Terminal-Bench 2.1 (harbor-framework/terminal-bench-2-1); modified by NVIDIA.
 

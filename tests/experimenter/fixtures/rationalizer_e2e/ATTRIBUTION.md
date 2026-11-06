@@ -10,7 +10,7 @@ carry the repository's Apache-2.0 header.
 
 Files with comment syntax name their upstream copyright holder and license in an
 SPDX header. JSON and other files without comment syntax are covered by this
-document. Copies marked unmodified differ from upstream only by that header;
+document. Files NVIDIA adapted also carry an NVIDIA copyright line. Copies marked unmodified differ from upstream only by that header;
 `.tex` and `.txt` task data are byte-identical. The license texts are in
 [`LICENSES/`](../../../../LICENSES) and the repository's root `LICENSE`.
 

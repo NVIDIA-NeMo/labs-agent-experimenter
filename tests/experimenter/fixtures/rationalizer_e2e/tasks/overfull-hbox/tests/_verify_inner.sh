@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-FileCopyrightText: Sam Buchanan and the Terminal-Bench contributors
 # SPDX-License-Identifier: Apache-2.0
-# Adapted from Terminal-Bench 2.1 (harbor-framework/terminal-bench-2-1); modified by NVIDIA.
+# From Terminal-Bench 2.1 (harbor-framework/terminal-bench-2-1) tests/test.sh; unchanged apart from whitespace.
 
 
 # You can modify anything in this script. Just make sure it generates test output that

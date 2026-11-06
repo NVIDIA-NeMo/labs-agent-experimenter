@@ -6,6 +6,8 @@ name = "agent-experimenter"
 version = "0.1.0"
 description = "NeMo Agent Experimenter: dataset-driven agent optimization with local artifacts and OpenShell execution."
 requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
 dependencies = [
     "autosaddler @ git+https://github.com/microsoft/AutoSaddler.git@30e20ce004486c58e7ee97c66182a8d0d41ec90e",
     "fastapi==0.138.0",
