@@ -1,0 +1,93 @@
+{
+  "baseline": {
+    "test": {
+      "attempts_per_task": 3,
+      "passes": 26,
+      "tasks": 28,
+      "trials": 84
+    },
+    "train": {
+      "attempts_per_task": 3,
+      "passes": 25,
+      "tasks": 41,
+      "trials": 123
+    },
+    "validation": {
+      "attempts_per_task": 3,
+      "passes": 22,
+      "tasks": 28,
+      "trials": 84
+    }
+  },
+  "checks": {
+    "actual_installed_winner_source_proven_and_heldout_contract_preserved": true,
+    "all_1044_search_outcomes_and_traces_verified_without_missing_jobs": true,
+    "all_30_proposals_finished_with_exact_paired_evaluation_coverage": true,
+    "all_84_heldout_raw_outcomes_traces_models_order_identities_and_budgets_verified": true,
+    "all_search_contracts_task_order_models_attempts_and_budgets_preserved": true,
+    "baseline_completed_successfully_and_all_291_traces_and_aggregates_reverified": true,
+    "cleanup_failure_recovered_on_same_submission_without_rerunning_search": true,
+    "exact_reviewed_retry_accounting_and_known_retention_limitation_recorded": true,
+    "final_summary_contains_exact_official_heldout_and_native_optimizer_results": true,
+    "generated_code_warnings_reviewed_and_official_outcomes_retained": true,
+    "intentional_cached_seed_is_separate_from_fresh_evaluations": true,
+    "native_winner_and_every_saved_candidate_match_evaluated_sources_and_rewards": true,
+    "outputs_retained_on_nvme": true,
+    "preflight_models_prerequisites_and_codex_verified": true,
+    "prepared_revision_and_clean_worktree_preserved": true,
+    "prepared_yaml_and_submission_snapshot_unchanged": true,
+    "same_pinned_image_and_strict_openshell_execution": true,
+    "source_dataset_shared_baseline_and_previous_experimenter_results_preserved": true,
+    "strict_baseline_reuse_compatible_and_all_shared_results_identical": true,
+    "successful_terminal_submission_and_completed_pairing": true,
+    "supervision_within_thirty_minutes_through_actual_terminal_time": true,
+    "supported_completed_optimizer_validation_and_fingerprints_agree": true
+  },
+  "optimization": {
+    "built_proposals": 30,
+    "fresh_scored_trials": 1044,
+    "native_tie_selection_preserved": true,
+    "native_winner": "agent-6",
+    "native_winner_proposal": 24,
+    "paired_training_evaluations": 60,
+    "persisted_candidates_including_baseline": 9,
+    "validation_evaluations": 8
+  },
+  "passed": true,
+  "publication": {
+    "attempt_indices": "Unavailable indices remain null; no synthetic grouping or replacement measurements.",
+    "credentials_execution_logs_agent_source_and_raw_traces_published": false,
+    "machine_paths_and_nonpublic_references_removed": true,
+    "scores_trial_evidence_and_usage_unchanged": true,
+    "source_revision_note": "Recorded execution revision is retained as provenance; no mapping to a post-migration public commit is claimed."
+  },
+  "published_run_id": "20261103T105217Z-5a092706",
+  "recovery": {
+    "generated_code_warnings": "Four search trials and two heldout trials emitted unawaited-coroutine warnings. Their official outcomes were reviewed and retained without rerunning trials.",
+    "heldout_harness_errors": 0,
+    "heldout_retries": 0,
+    "limitation": "The configured harness automatically retried one timed-out training trial. Its final scored trace was verified. The harness deleted the first attempt before retry, so its complete failed-attempt trace is unavailable.",
+    "optimization_rerun": false,
+    "reason": "Provider cleanup failed after optimization completed; supported resume reused the completed checkpoint and proceeded to heldout evaluation.",
+    "same_submission_supported_resumes": 1,
+    "search_harness_retries": 1
+  },
+  "schema_version": 1,
+  "scope": "completed baseline, 30-proposal optimization and native winner heldout verification",
+  "source_completion_audit_sha256": "96a42e78e23a66919bf66b66b968ce119fb9e4ee00b5e8e37aff9d444e6167d3",
+  "source_revision": "a29c45547bef77b9cabb3828e3b6388ea149a700",
+  "winner": {
+    "test": {
+      "attempts_per_task": 3,
+      "passes": 17,
+      "tasks": 28,
+      "trials": 84
+    },
+    "validation": {
+      "attempts_per_task": 1,
+      "passes": 8,
+      "tasks": 28,
+      "trials": 28
+    }
+  }
+}
