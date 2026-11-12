@@ -214,22 +214,10 @@
     },
     {
       "id": "20261002T142142Z-b98aad9b",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261003T073842Z-eaa26f96",
-      "promoted": true
-    },
-    {
-      "id": "20261106T085400Z-cfbbe7c0",
-      "promoted": true
-    },
-    {
-      "id": "20261109T140133Z-567665d1",
-      "promoted": true
-    },
-    {
-      "id": "20261108T214422Z-68610fb5",
       "promoted": true
     }
   ],
@@ -317,7 +305,8 @@
         "20260922T190700Z-03ca518c",
         "20260928T113908Z-7abb6e30",
         "20261001T085830Z-fc9b95f9",
-        "20261001T153753Z-e61ecb92"
+        "20261001T153753Z-e61ecb92",
+        "20261002T142142Z-b98aad9b"
       ],
       "baseline": "20261001T085830Z-fc9b95f9"
     },
@@ -351,15 +340,6 @@
       ],
       "baseline": "20260913T174827Z-4f2afad7",
       "baseline_mode": "per-run"
-    },
-    {
-      "id": "dabstep-deepseek-v4-flash-autosaddler-repeats",
-      "runs": [
-        "20261106T085400Z-cfbbe7c0",
-        "20261109T140133Z-567665d1",
-        "20261108T214422Z-68610fb5"
-      ],
-      "baseline": "20261106T085400Z-cfbbe7c0"
     }
   ],
   "measurement_groups": [
@@ -395,18 +375,6 @@
         "20260930T210251Z-26a540a0"
       ],
       "note": "Six independent test-only repeats of MR !222\u2019s unchanged hosted high-reasoning NOOA baseline: 8/28, 9/28, 9/28, 8/28, 8/28, 7/28. Mean 29.17%; sample standard deviation 2.69 percentage points (n=6, preliminary). No train or validation measurements. Historical approaches retain their own starting baselines; their agent and runtime contracts differ. Repeat spread is not an optimization gain or a confidence interval."
-    },
-    {
-      "anchor": "20261106T085400Z-cfbbe7c0",
-      "baseline": [
-        "20261030T110629Z-5523354d"
-      ],
-      "optimization": [
-        "20261106T085400Z-cfbbe7c0",
-        "20261109T140133Z-567665d1",
-        "20261108T214422Z-68610fb5"
-      ],
-      "note": "Three completed AutoSaddler runs with the same frozen LangChain baseline and 394 held-out tasks, three attempts per task. All trial errors are retained in the recorded rewards. The repeats require added analysis tools to be exposed through the Python REPL; the original uses its earlier ETHOS. The points are individual run outcomes, not confidence intervals. The older DABStep AutoSaddler run remains available in benchmark details."
     }
   ],
   "publication_normalization": {
