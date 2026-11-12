@@ -37,16 +37,17 @@ test('DataSpace AutoSaddler publishes its own holdout result without borrowing a
  delete autosaddler.optimization.selected_evaluations.test;
  assert.equal(comparisons('test').approaches.some(approach=>approach.record===autosaddler),false);
 });
-test('DABstep uses one overview comparison without collapsing Sol and Terra results', () => {
+test('the historical DABstep comparison keeps Sol and Terra results distinct', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
  const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
  const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
+ const comparisonRuns=new Set(overview.comparisons.find(c=>c.id==='dabstep-deepseek-v4-flash-experimenter').runs);
  assert.equal(promoted.has('20260918T153856Z-83d823f9'),false);
  assert.ok(fs.readdirSync(path.join(root,'dabstep')).some(dir=>dir.includes('83d823f9')),'older run remains available on the benchmark page');
  const records=fs.readdirSync(path.join(root,'dabstep'))
   .map(dir=>JSON.parse(fs.readFileSync(path.join(root,'dabstep',dir,'result.json'),'utf8')))
-  .filter(r=>r.optimization&&promoted.has(r.run.id));
+  .filter(r=>r.optimization&&promoted.has(r.run.id)&&comparisonRuns.has(r.run.id));
  const overrides=new Map(overview.comparisons.flatMap(c=>c.runs.map(id=>[id,{id:c.id,baseline:c.baseline}])));
  const added=['20261001T085830Z-fc9b95f9','20261001T153753Z-e61ecb92'];
  const previous=new Map([...overrides].filter(([id])=>!added.includes(id)));
@@ -61,10 +62,33 @@ test('DABstep uses one overview comparison without collapsing Sol and Terra resu
   }))).sort((a,b)=>a.run.localeCompare(b.run));
   assert.deepEqual(values(after),values(before));
   if(split==='validation') {
-   assert.equal(after[0].approaches.length,4);
+   assert.equal(after[0].approaches.length,3);
    for(const id of added) assert.ok(after[0].approaches.some(a=>a.record.run.id===id));
   }
  }
+});
+test('the DABstep overview shows three completed AutoSaddler measurements and demotes the older run', () => {
+ const fs=require('node:fs'),path=require('node:path');
+ const root=path.join(__dirname,'../experiments/results');
+ const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
+ const old='20261002T142142Z-b98aad9b';
+ const ids=['20261106T085400Z-cfbbe7c0','20261109T140133Z-567665d1','20261108T214422Z-68610fb5'];
+ assert.equal(promoted.has(old),false);
+ for(const id of ids)assert.ok(promoted.has(id));
+ assert.ok(!overview.comparisons.some(group=>group.runs.includes(old)));
+ const records=fs.readdirSync(path.join(root,'dabstep'))
+  .map(dir=>JSON.parse(fs.readFileSync(path.join(root,'dabstep',dir,'result.json'),'utf8')));
+ assert.ok(records.some(record=>record.run.id===old),'the older record remains available in benchmark details');
+ const group=overview.measurement_groups.find(group=>group.anchor===ids[0]);
+ assert.deepEqual(group.optimization,ids);
+ const series=analysis.measurementSeries(records,group,'test');
+ const autosaddler=series.find(item=>item.kind==='autosaddler');
+ assert.deepEqual(autosaddler.points.map(point=>point.id),ids);
+ assert.deepEqual(autosaddler.points.map(point=>point.score),[0.6446700507614214,0.7089678510998308,0.6049069373942471]);
+ for(const point of autosaddler.points)assert.equal(point.baseline,0.5465313028764806);
+ const byId=new Map(records.map(record=>[record.run.id,record]));
+ assert.deepEqual(ids.map(id=>byId.get(id).optimization.selected_evaluations.test.error_count),[42,25,14]);
 });
 test('LangChain completed run shares the GAIA2 diagram and retains its own baseline', () => {
  const fs=require('node:fs'), path=require('node:path');
