@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import inspect
 
+from experimenter.experimenter.components.cards import ToolsLever
+from experimenter.experimenter.components.coder import CodeEditBuilder
 from experimenter.experimenter.components.proposer import CodeChangeProposer, Improvement
 from experimenter.experimenter.strategies.evolutionary import EvolutionaryStrategy
 
@@ -66,6 +68,17 @@ def test_contract_keeps_proposals_at_graph_level_after_source_inspection() -> No
     assert "optimization` as the graph-level" in contract
     assert "reject any draft that names a" in contract
     assert "must not reference source file paths" in description.lower()
+
+
+def test_builder_contract_allows_a_cohesive_tool_group() -> None:
+    """Tool cards and builder prompts consistently treat a tool group as one change."""
+    card = " ".join((inspect.getdoc(ToolsLever) or "").lower().split())
+    apply = " ".join((inspect.getdoc(CodeEditBuilder.apply_change) or "").lower().split())
+    review = " ".join((inspect.getdoc(CodeEditBuilder._refine_subproblem_with_scripts) or "").lower().split())
+    assert "cohesive group of related tools" in card
+    assert "cohesive group of related tools" in apply
+    assert "cohesive group of related operations" in review
+    assert "one tool means one function" not in review
 
 
 def test_contract_forbids_deliberate_runtime_failure_as_agent_behavior() -> None:

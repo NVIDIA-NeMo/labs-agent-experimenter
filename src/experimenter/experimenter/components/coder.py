@@ -803,7 +803,7 @@ class CodeEditBuilder(Agent, roles.Builder):
           editing to understand the intended domain boundary. It is design context, not
           evaluation evidence; do not invent requirements that traces do not demonstrate.
         - max_primary_change_units (int): structural size budget. A primary unit is one tool
-          (implemented as one function or one small class), one method, one prompt, one
+          or cohesive group of related tools, one method, one prompt, one
           configuration setting, one signature change, or one declared structural
           transformation. Minimal imports, registration, and call-site wiring needed to
           connect that unit are included in the same unit.
@@ -836,8 +836,9 @@ class CodeEditBuilder(Agent, roles.Builder):
 
         Complete that evidence-gathering phase before making the first source edit. Then use
         a START SMALL policy: implement the smallest primary unit that can address the diagnosed
-        root cause, plus only its necessary wiring. Begin with one function or one small class
-        for a tool, one method for a method change, one setting for a config change, or one
+        root cause, plus only its necessary wiring. A tool change can include a cohesive group
+        of related operations sharing state and helpers. Begin with one method for a method
+        change, one setting for a config change, or one
         signature and its required call sites for a signature change. Do not add speculative
         helpers, adjacent refactors, alternate execution paths, or a general framework. Inspect
         the final diff and keep the number of primary units at or below
@@ -921,9 +922,9 @@ class CodeEditBuilder(Agent, roles.Builder):
         on that unchanged candidate snapshot, then close it.
 
         Inspect the source diff and enumerate its primary architectural units before deciding
-        readiness. The START SMALL budget is `max_primary_change_units`: one tool means one
-        function or one small class; one method, prompt, setting, or signature change means one
-        such unit. Minimal wiring belongs to its parent unit. If the diff exceeds the budget,
+        readiness. The START SMALL budget is `max_primary_change_units`: one tool capability
+        may include a cohesive group of related operations; one method, prompt, setting, or
+        signature change means one such unit. Minimal wiring belongs to its parent unit. If the diff exceeds the budget,
         use the current repair pass to reduce it; do not call a broad rewrite one unit.
 
         For target tasks, establish that the change is wired into the execution path and

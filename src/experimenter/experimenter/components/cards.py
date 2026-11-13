@@ -249,8 +249,10 @@ class ToolsLever(Skill):
 
     ## Approach: add an agent-callable capability
 
-    Give the tool a narrow typed boundary, bounded permissions, and a useful error result.
-    Attach it where the LLM can call it. Do not wire it as an unconditional Python call;
+    An `add_tool` change may add one tool or a cohesive group of related tools. Give each
+    operation a typed boundary, bounded permissions, and a useful error result. Related
+    tools may share state, helpers, and registration; expose each intended operation to the LLM.
+    Do not wire them as unconditional Python calls;
     that belongs under `topology`.
 
     A tool both implements an operation and advertises that operation as an affordance in
