@@ -56,17 +56,16 @@ def test_contract_allows_read_only_candidate_source_inspection() -> None:
     assert "do not open source files" not in contract
 
 
-def test_contract_allows_source_grounded_implementation_handoff() -> None:
-    """Source evidence can reach the builder through the proposal schema and prompt."""
+def test_contract_keeps_proposals_at_graph_level_after_source_inspection() -> None:
+    """Source inspection informs architecture-level proposals without prescribing code."""
     contract = _proposal_contract()
     description = Improvement.model_fields["optimization"].description
     assert description is not None
 
-    assert "source-grounded implementation details" in contract
-    assert "source file paths" in description.lower()
-    assert "callable names" in description.lower()
-    assert "must not reference" not in description.lower()
-    assert "reject any draft that names a source file" not in contract
+    assert "graph-level architect" in contract
+    assert "optimization` as the graph-level" in contract
+    assert "reject any draft that names a" in contract
+    assert "must not reference source file paths" in description.lower()
 
 
 def test_contract_forbids_deliberate_runtime_failure_as_agent_behavior() -> None:

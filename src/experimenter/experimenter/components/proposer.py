@@ -90,9 +90,9 @@ class Improvement(BaseModel):
     optimization: str = Field(
         min_length=1,
         description=(
-            "Describe the bounded architectural or capability change and its integration with the agent. "
-            "Source file paths, callable names, and implementation details may be included when grounded "
-            "in inspected ancestor source and useful to the Builder."
+            "Graph-level description of the change in terms of the architecture diagram: "
+            "which node is added, removed, or modified; which edge changes; which prompt is rewritten. "
+            "Must NOT reference source file paths, line numbers, or implementation details."
         ),
     )
     root_cause: str = Field(
@@ -401,7 +401,7 @@ class CodeChangeProposer(Agent, roles.Proposer):
         - list[Improvement]: the prioritized portfolio of up to `max_proposals` Improvements
 
         ## Working level
-        Ground architectural proposals in `ethos`, when present, the diagrams in
+        You are a graph-level architect. Ground architectural proposals in `ethos`, when present, the diagrams in
         `survivors[*].architecture`, and the ancestor's implementation. Inspect relevant
         source with `evolution_tree.list_candidate_files(handle)` and
         `evolution_tree.read_candidate_file(handle, relative_path)`. Read existing tools,
@@ -512,11 +512,10 @@ class CodeChangeProposer(Agent, roles.Proposer):
            from `optimization_types`. The cards are authoritative for lever semantics.
         4. Read the ancestor's architecture diagram and relevant tool, method, or skill
            source to confirm the current behavior and where the proposed change fits.
-        5. Write `root_cause` as a pure diagnosis and `optimization` as the chosen repair
-           and its integration with the agent. Include source-grounded implementation details,
-           file paths, and callable contracts when useful to the Builder. Preserve the evidence
-           in `supporting_root_causes`; set `shared_contract` only when one stable,
-           task-independent contract naturally owns the related causes.
+        5. Write `root_cause` as a pure diagnosis and `optimization` as the graph-level
+           change. Preserve the evidence in `supporting_root_causes`; set `shared_contract`
+           only when one stable, task-independent contract naturally owns the related causes.
+           No file paths, line numbers, or code snippets.
         6. Set `expected_architecture` to the complete Mermaid flowchart you expect after
            this change. Start from the chosen ancestor's diagram in `survivors`, preserve
            the existing nodes and edges, and draw the proposed node and its required
@@ -612,7 +611,7 @@ class CodeChangeProposer(Agent, roles.Proposer):
           unrelated fixes or mix multiple levers in one candidate.
         - Do not propose exceptions, non-zero process exits, or withheld answers as normal
           agent behavior. The agent must complete and return its best available result.
-        - `optimization` MUST describe the bounded behavior change and its integration.
-          Use source-grounded implementation details to make the Builder handoff actionable.
+        - `optimization` MUST be a graph-level description. Reject any draft that names a
+          source file, line number, or code construct.
         """
         ...
