@@ -6,6 +6,9 @@
 The YAML files in this directory define benchmark runs: starting agents, task
 splits, model settings, and optimization budgets.
 
+The [DABstep Codex control results](codex-dabstep-results-20261116.md) compare three
+completed searches, with two completed test evaluations and one pending test.
+
 - [Run a benchmark](../docs/run-a-benchmark.md): choose a configuration, launch a run,
   inspect results, and resume.
 - [Bring your own agent and benchmark](../docs/bring-your-own-agent-and-benchmark.md): prepare an integration.

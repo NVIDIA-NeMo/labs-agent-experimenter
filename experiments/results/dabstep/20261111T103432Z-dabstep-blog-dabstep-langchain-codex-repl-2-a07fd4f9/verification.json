@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "submission_id": "exp_0534165c7cd44530a91cfbf0b9d3df98",
+  "repeat_label": 2,
+  "optimizer_status": "completed",
+  "candidates_tried": 30,
+  "optimizer_resume_count": 1,
+  "publication_status": "completed",
+  "heldout_source_result_hashes_verified": 1182,
+  "validation_trials_verified": 59,
+  "shared_baseline_summary_sha256": "4b2daefb3630c06068bee45c5d1eab6888caf9e6717ed5b1007e1efcfb39dd2d",
+  "export_sha256": "2a75d32b866162bae48ade3b8359d6c3e4736e318c049ecaa4dc4a0065f72cac",
+  "verified_at": "2026-11-16T11:20:07.187778+00:00"
+}
