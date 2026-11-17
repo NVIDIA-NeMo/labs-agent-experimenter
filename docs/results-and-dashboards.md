@@ -63,10 +63,28 @@ experimenter benchmark record "$RUN_ID"
 experimenter benchmark results validate
 ```
 
-Review and commit the printed files under `experiments/results/`. CI builds the
-dashboard from committed records. `record` itself does not commit or push files.
-Incomplete runs are rejected by default; `--include-incomplete` records a partial
-snapshot with missing results identified explicitly.
+Review and commit the printed files under `experiments/results/`. `record` itself
+does not commit or push files. Incomplete runs are rejected by default;
+`--include-incomplete` records a partial snapshot with missing results identified
+explicitly.
+
+## Published dashboard
+
+The dashboard built from committed records on `main` is published with GitHub Pages
+at <https://nvidia-nemo.github.io/labs-agent-experimenter/>. While the repository is
+private, only people with repository access can open it, and GitHub may assign a
+different private URL. **Settings → Pages** shows the current address.
+
+The [Results dashboard workflow](../.github/workflows/dashboard.yaml) runs
+`experimenter benchmark results validate` and `experimenter benchmark dashboard` on
+every pull request and on every push to `main`; an invalid record or a failed build
+fails the check. Only runs on `main` deploy. GitHub Pages has no per-pull-request
+preview, so each run uploads the built site as the `dashboard` artifact. Download it
+from the workflow run's summary page, unzip it, and serve it locally:
+
+```bash
+python -m http.server 8000 --directory dashboard
+```
 
 ## Navigate the dashboard
 
