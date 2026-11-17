@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "test": {
+      "attempts_per_task": 3,
+      "passes": 26,
+      "tasks": 28,
+      "trials": 84
+    },
+    "train": {
+      "attempts_per_task": 3,
+      "passes": 25,
+      "tasks": 41,
+      "trials": 123
+    },
+    "validation": {
+      "attempts_per_task": 3,
+      "passes": 22,
+      "tasks": 28,
+      "trials": 84
+    }
+  },
+  "checks": {
+    "baseline_completed_successfully_and_all_291_traces_and_aggregates_reverified": true,
+    "source_dataset_shared_baseline_and_previous_experimenter_results_preserved": true,
+    "strict_baseline_reuse_compatible_and_all_shared_results_identical": true,
+    "supervision_within_thirty_minutes_through_actual_terminal_time": true
+  },
+  "passed": true,
+  "publication": {
+    "attempt_indices": "Unavailable indices remain null; no synthetic grouping or replacement measurements.",
+    "credentials_execution_logs_agent_source_and_raw_traces_published": false,
+    "machine_paths_and_nonpublic_references_removed": true,
+    "scores_trial_evidence_and_usage_unchanged": true,
+    "source_revision_note": "Recorded execution revision is retained as provenance; no mapping to a post-migration public commit is claimed."
+  },
+  "published_run_id": "20261103T105005Z-9b6a315b",
+  "schema_version": 1,
+  "scope": "completed shared baseline verification",
+  "source_completion_audit_sha256": "96a42e78e23a66919bf66b66b968ce119fb9e4ee00b5e8e37aff9d444e6167d3",
+  "source_revision": "a29c45547bef77b9cabb3828e3b6388ea149a700"
+}
