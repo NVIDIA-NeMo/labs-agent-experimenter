@@ -58,5 +58,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # A private repository can still publish a public Pages site. Refuse to deploy until
+      # the site's visibility is private; the check lapses once the repository is public.
+      - name: Require private Pages visibility for a private repository
+        if: github.event.repository.private
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          public="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.public')"
+          if [ "$public" != "false" ]; then
+            echo "::error::The repository is private but its Pages site is public (public=$public). Set Settings → Pages → GitHub Pages visibility to private."
+            exit 1
+          fi
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

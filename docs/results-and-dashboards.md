@@ -70,10 +70,15 @@ explicitly.
 
 ## Published dashboard
 
-The dashboard built from committed records on `main` is published with GitHub Pages
-at <https://nvidia-nemo.github.io/labs-agent-experimenter/>. While the repository is
-private, only people with repository access can open it, and GitHub may assign a
-different private URL. **Settings → Pages** shows the current address.
+The dashboard built from committed records on `main` is published with GitHub Pages.
+A public site is served at <https://nvidia-nemo.github.io/labs-agent-experimenter/>.
+
+A private repository does not make its Pages site private. While the repository is
+private, set **Settings → Pages → GitHub Pages visibility** to private. That option
+requires GitHub Enterprise Cloud. A privately published site is visible only to
+people with read access to the repository and has a different, generated address,
+which **Settings → Pages** shows. The deploy job checks this setting: while the
+repository is private, it stops before publishing if the Pages site is public.
 
 The [Results dashboard workflow](../.github/workflows/dashboard.yaml) runs
 `experimenter benchmark results validate` and `experimenter benchmark dashboard` on
