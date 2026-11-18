@@ -173,6 +173,15 @@ its existing behavior of inheriting `profile.evaluation_attempts`.
 `coding_agent.evaluation_retries` controls infrastructure retries separately from
 attempts per task.
 
+`profile.evaluation_concurrency` likewise sets the parallel trials for baseline
+and held-out test evaluations. Search evaluations use
+`profile.optimizer.outcome_evaluator_config.n_concurrent_trials` for Experimenter
+and AutoSaddler, or `coding_agent.evaluation_concurrency` for the Codex control,
+which inherits `profile.evaluation_concurrency` when omitted. A shared baseline
+is reusable only by contracts with the same `profile.evaluation_concurrency`, so
+raise it to speed up baseline and test evaluations without changing the load of
+each search evaluation.
+
 Set `bridge_max_concurrent_evaluations: 1` at the top level of a benchmark
 contract to run one bridge evaluation job at a time. This host-only setting
 accepts integers from 1 to 8 and overrides the corresponding host environment

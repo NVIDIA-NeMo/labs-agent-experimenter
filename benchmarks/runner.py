@@ -810,7 +810,11 @@ def _resolved_optimizer_config(
                     if coding_agent.evaluation_attempts is not None
                     else profile.evaluation_attempts
                 ),
-                "n_concurrent_trials": profile.evaluation_concurrency,
+                "n_concurrent_trials": (
+                    coding_agent.evaluation_concurrency
+                    if coding_agent.evaluation_concurrency is not None
+                    else profile.evaluation_concurrency
+                ),
                 "agent_timeout_multiplier": profile.agent_timeout_multiplier,
                 "evaluation_timeout_sec": coding_agent.evaluation_timeout_sec,
                 **(

@@ -45,6 +45,15 @@ class CodingAgentConfig(BaseModel):
             "Baseline and held-out test evaluation continue to use profile.evaluation_attempts."
         ),
     )
+    evaluation_concurrency: int | None = Field(
+        default=None,
+        strict=True,
+        gt=0,
+        description=(
+            "Parallel trials per evaluation during coding-agent search; omit to inherit profile.evaluation_concurrency. "
+            "Baseline and held-out test evaluation continue to use profile.evaluation_concurrency."
+        ),
+    )
     evaluation_retries: int | None = Field(
         default=None,
         ge=0,
