@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "attempts_per_task": 3,
+    "test": {
+      "passes": 17,
+      "trials": 84
+    },
+    "train": {
+      "passes": 26,
+      "trials": 123
+    },
+    "validation": {
+      "passes": 16,
+      "trials": 84
+    }
+  },
+  "heldout": {
+    "LLM_API_error_spans": 0,
+    "attempts_per_task": 3,
+    "fresh_trial_ids_disjoint_from_baseline": true,
+    "harness_errors": 0,
+    "passes": 25,
+    "raw_trial_rewards_rechecked_against_export": true,
+    "retries": 0,
+    "tasks": 28,
+    "trials": 84
+  },
+  "limitations": {
+    "agent_failures_retained": "A heldout task exhausted its generation output budget. A separate Unicode serialization case recovered within the agent. Official scored outcomes are retained. No heldout API or harness errors were observed.",
+    "source_revision": "Execution revisions are retained as provenance. This is a later independent run with a fresh baseline; differing baselines and repository revisions prevent attributing between-run differences solely to optimizer variance."
+  },
+  "optimization": {
+    "built_proposals": 30,
+    "native_winner": "agent-3",
+    "persisted_candidates_including_baseline": 13,
+    "validation_attempts_per_task": 1,
+    "validation_passes": 11,
+    "validation_trials": 28
+  },
+  "passed": true,
+  "publication": {
+    "attempt_indices": "Unavailable indices remain null; no synthetic attempt grouping.",
+    "credentials_execution_logs_agent_source_and_raw_traces_published": false,
+    "machine_paths_and_nonpublic_references_removed": true,
+    "scores_trial_evidence_and_usage_unchanged": true
+  },
+  "published_run_id": "20261110T184413Z-359bb860",
+  "schema_version": 1,
+  "scope": "Completed 30-proposal AutoSaddler repeat, native winner and fresh heldout evaluation.",
+  "source_completion_audit_sha256": "083d5d03b4d22fd0530bd0cb42cba3cbd6425f0d742645c41cbf8fd37af54fa1",
+  "source_revision": "34995e69b192b874e6aee1de2e5206d6629c8180"
+}
