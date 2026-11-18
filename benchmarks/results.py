@@ -35,7 +35,7 @@ MAX_TRACE_ANALYSIS_BYTES = 4 * 1024 * 1024
 # so the on-disk source may legitimately be far larger. This ceiling only keeps
 # a pathological file from being read into memory.
 MAX_TRACE_ANALYSIS_SOURCE_BYTES = 64 * 1024 * 1024
-RESULT_GENERATOR_VERSION = 21
+RESULT_GENERATOR_VERSION = 22
 
 LEGACY_PROFILE_NAMES = {
     ("dabstep", "full"): "dabstep-nooa-super",
@@ -1247,7 +1247,15 @@ def _candidate_evaluation(
         if task["outcome"] not in {"errored", "missing"} and isinstance(task["reward"], int | float)
     ]
     error_count = sum(task["outcome"] == "errored" for task in tasks)
-    score_including_errors = sum(scored_rewards) / len(tasks) if tasks else None
+    measured_rewards = (
+        [task["reward"] for task in tasks if isinstance(task["reward"], int | float)]
+        if metric != "reward"
+        else scored_rewards
+    )
+    retains_error_metrics = metric != "reward" and any(
+        task["outcome"] == "errored" and isinstance(task["reward"], int | float) for task in tasks
+    )
+    score_including_errors = sum(measured_rewards) / len(tasks) if tasks else None
     score_excluding_errors = sum(scored_rewards) / len(scored_rewards) if scored_rewards else None
     score = (
         score_including_errors
@@ -1264,7 +1272,11 @@ def _candidate_evaluation(
         "observed_trials": len(tasks),
         "tasks": tasks,
         "metric": metric,
-        "aggregation": "mean over all recorded trials; errored trials count as zero"
+        "aggregation": (
+            "mean over all recorded trials; measured error metrics retained"
+            if retains_error_metrics
+            else "mean over all recorded trials; errored trials count as zero"
+        )
         if score is not None
         and score_including_errors is not None
         and math.isclose(score, score_including_errors, rel_tol=1e-12, abs_tol=1e-12)
@@ -1306,7 +1318,9 @@ def _summary_evaluation(summary: dict[str, Any], *, metric: str = "reward") -> d
         and math.isclose(score, evaluation["score_including_errors"], rel_tol=1e-12, abs_tol=1e-12)
     ):
         aggregation = (
-            "mean over expected trials"
+            evaluation["aggregation"]
+            if evaluation["aggregation"] == "mean over all recorded trials; measured error metrics retained"
+            else "mean over expected trials"
             if summary.get("expected_trials") == evaluation["observed_trials"]
             else evaluation["aggregation"]
         )
