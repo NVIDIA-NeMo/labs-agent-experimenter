@@ -54,3 +54,17 @@ network_policies:
       - path: /app/.venv/bin/python
       - path: /app/.venv/bin/python3.13
       - path: /usr/local/bin/python3.13
+
+  python_packages:
+    name: Python package downloads
+    endpoints:
+      - host: pypi.org
+        port: 443
+      - host: files.pythonhosted.org
+        port: 443
+      - host: github.com
+        port: 443
+      - host: codeload.github.com
+        port: 443
+    binaries:
+      - path: /usr/local/bin/uv

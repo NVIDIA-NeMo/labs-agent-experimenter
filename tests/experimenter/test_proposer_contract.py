@@ -75,10 +75,23 @@ def test_builder_contract_allows_a_cohesive_tool_group() -> None:
     card = " ".join((inspect.getdoc(ToolsLever) or "").lower().split())
     apply = " ".join((inspect.getdoc(CodeEditBuilder.apply_change) or "").lower().split())
     review = " ".join((inspect.getdoc(CodeEditBuilder._refine_subproblem_with_scripts) or "").lower().split())
-    assert "cohesive group of related tools" in card
-    assert "cohesive group of related tools" in apply
-    assert "cohesive group of related operations" in review
+    assert "cohesive collection of tools" in card
+    assert "cohesive collection of tools" in apply
+    assert "cohesive capabilities" in review
     assert "one tool means one function" not in review
+
+
+def test_contract_allows_complete_reusable_capabilities() -> None:
+    """The proposal can include the code and integration needed for a complete capability."""
+    contract = _proposal_contract()
+
+    assert "supporting methods, modules" in contract
+    assert "semantic inputs" in contract
+    assert "primary lever" in contract
+    assert "may expose multiple related operations" in contract
+    assert "need not be one function or share an identical failure mechanism" in contract
+    assert "mix multiple levers" not in contract
+    assert "cannot replace the minimal candidate" not in contract
 
 
 def test_contract_forbids_deliberate_runtime_failure_as_agent_behavior() -> None:
@@ -88,25 +101,24 @@ def test_contract_forbids_deliberate_runtime_failure_as_agent_behavior() -> None
     assert "must complete and return its best available result" in contract
 
 
-def test_proposer_contract_keeps_a_minimal_fix_in_a_permissive_exploration_portfolio() -> None:
-    """Broader hypotheses are useful only alongside an evidence-backed narrow candidate."""
+def test_proposer_contract_chooses_capability_boundaries_from_evidence() -> None:
+    """Complete capabilities retain causal attribution without a mandatory symptom patch."""
     contract = _proposal_contract()
-    assert "include this minimal change" in contract
-    assert "broader exploration is allowed only as a bounded alternative" in contract
-    assert "it cannot replace the minimal candidate" in contract
+    assert "choose the repair boundary from the evidence" in contract
+    assert "do not require a narrower symptom patch" in contract
     assert "root cause and trace evidence choose both the scope and intervention" in contract
     assert "frequency alone does not determine" in contract
     assert "clear causal attribution" in contract
 
 
-def test_merge_contract_preserves_narrow_failure_clusters_and_allows_bounded_alternatives() -> None:
+def test_merge_contract_preserves_diagnoses_and_allows_shared_capabilities() -> None:
     """The merger is the upstream scope boundary for every later proposal."""
     contract = inspect.getdoc(EvolutionaryStrategy.merge_analysis)
     assert contract is not None
     contract = " ".join(contract.lower().split())
-    assert "one precise, smallest correction" in contract
-    assert "broader hypothesis is permitted only as a bounded alternative" in contract
-    assert "it cannot replace that primary recommendation" in contract
+    assert "keep diagnoses precise" in contract
+    assert "complete reusable repair contract" in contract
+    assert "do not require a narrower symptom patch first" in contract
     assert "choose the intervention mechanism only when the evidence supports it" in contract
     assert "frequency alone does not determine" in contract
     assert "clear causal attribution" in contract

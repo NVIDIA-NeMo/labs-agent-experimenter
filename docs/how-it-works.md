@@ -110,9 +110,11 @@ independent source copy, implements the change, and checks it on relevant
 training tasks. If those checks expose a defect, it tries to repair it within
 the configured round or total built-candidate budget.
 
-The result is a candidate or a build rejection. Inconclusive checks can still
-allow a candidate through, making validation essential. A successful build is
-not a claim that performance improved.
+The result is a candidate or a build rejection. Changed Python code must pass
+formatting, lint, and candidate-owned unit tests before promotion. Inconclusive
+task-shell checks can still allow a candidate through after those quality checks
+pass, making validation essential. A successful build is not a claim that
+performance improved.
 
 **6. Evaluate on validation: Measure how well candidates generalize.** The [Evaluator](components/evaluator.md) measures new candidates on validation tasks under
 the same evaluation conditions as the starting agent. The survivors and new

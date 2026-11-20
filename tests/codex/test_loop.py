@@ -46,7 +46,7 @@ def test_an_empty_run_config_gives_the_nooa_loops_defaults() -> None:
 @pytest.mark.parametrize(
     ("fields", "model"), [(BUILDER_FIELDS, CodeEditBuilderConfig), (ANALYZER_FIELDS, AnalyzerConfig)]
 )
-def test_the_copied_defaults_and_minimums_are_nooas(fields: dict[str, tuple[int, int]], model: type) -> None:
+def test_the_copied_defaults_and_minimums_are_nooas(fields: dict[str, tuple[int | None, int]], model: type) -> None:
     for key, (default, minimum) in fields.items():
         assert getattr(model(), key) == default
         assert getattr(model(**{key: minimum}), key) == minimum

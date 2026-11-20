@@ -29,6 +29,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && touch /etc/experimenter-container
 
 COPY --from=builder /app/.venv /app/.venv
+COPY --from=builder /usr/local/bin/uv /usr/local/bin/uv
 
 ENV HOME=/home/sandbox \
     PATH="/app/.venv/bin:$PATH" \

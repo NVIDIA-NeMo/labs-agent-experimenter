@@ -254,7 +254,7 @@ class AnalysisSkill(Skill):
     - How many tasks affected (e.g. "5/8 tasks")
     - Concrete example: task name, what agent did, what it should have done
     - Trace evidence: session + turn + direct quote from the trace
-    - The one minimal change that addresses this cluster
+    - An evidence-backed repair contract that addresses this cluster
 
     Single-cluster example:
     - **Agent interprets "net revenue" as "gross revenue"** (4/7 tasks): In task `q3-analysis`,
@@ -745,14 +745,15 @@ class EvolutionaryStrategy(Agent, roles.Strategy):
 
         ## Failure-cluster scope discipline
 
-        A failure cluster needs one precise, smallest correction; split clusters needing
-        different calculations, populations, predicates, rounding, or counterfactuals.
+        Keep diagnoses precise; split clusters with different failure mechanisms,
+        calculations, populations, predicates, rounding, or counterfactuals.
         Prefer an independently evaluable correction with clear causal attribution.
         Choose the intervention mechanism only when the evidence supports it; frequency
         alone does not determine whether the correction belongs in guidance, a tool, or
-        code. A broader hypothesis is permitted only as a bounded alternative that names
-        its task family and why the narrow correction may be insufficient; it cannot
-        replace that primary recommendation. Cross-pollination requires two evaluated,
+        code. Related clusters may share a complete reusable repair contract with
+        supporting methods, data loading, tests, wiring, and agent-facing text. Preserve
+        each demonstrated mechanism when recommending that contract; do not require a
+        narrower symptom patch first. Cross-pollination requires two evaluated,
         compatible changes.
 
         Preserve those boundaries in `Root Causes`: do not collapse distinct clusters

@@ -18,7 +18,7 @@ Read `../state-schema.md` first, especially "Proposal handoff."
   - `max_fix_attempts` repair passes (2 by default). Each review pass may make **at most
     one** repair; a pass that repairs is followed by a fresh pass. After the repair budget
     is spent there is one final **read-only** pass.
-  - `max_primary_change_units` (1 by default; see step 3).
+  - `max_primary_change_units` (null by default: no numeric size limit; see step 3).
 
   Nothing enforces these for you — count your own passes and stop at the
   limit.
@@ -55,14 +55,21 @@ Read `../state-schema.md` first, especially "Proposal handoff."
    "inspected": [...], "finding"}], "contract_coverage": [], "primary_change_units":
    null, "review_passes": []}` with one evidence entry per target task. Editing before this record exists means
    the evidence step was skipped.
-3. **Apply the change — START SMALL.** Implement the smallest *primary unit*
-   that can address the root cause, plus only its necessary wiring. A primary
-   unit is one tool (one function or one small class), one method, one
-   prompt, one configuration setting, one signature change with its required
-   call sites, or one declared structural transformation; imports,
-   registration and call-site wiring belong to their unit. The budget is
-   `max_primary_change_units` from the loop inputs. No speculative helpers, adjacent
-   refactors, alternate execution paths or general frameworks.
+3. **Implement the cohesive capability.** Choose clear module and class boundaries.
+   Supporting methods, shared data loading, caching, tests, wiring, and aligned
+   agent-facing text belong to the capability. When `max_primary_change_units`
+   is set, count cohesive capabilities, not functions or files.
+   An `add_tool` change may add a collection of tools with shared state
+   and helpers; register each intended operation independently so the model can
+   choose among them. The subtype name is not a limit on the number of callables.
+   Exclude unrelated fixes and speculative features. Prefer semantic inputs and complete reusable
+   calculations over requiring the model to reconstruct intermediate steps.
+   Add focused behavioral tests under `candidate_tests/test_*.py`, using synthetic
+   fixtures and boundary cases; never read or modify protected benchmark verifier
+   tests. Format changed Python files with Ruff, require E4/E7/E9/F lint checks,
+   and run the candidate tests with pytest in the locked uv environment. A definite
+   formatting, lint, or unit-test failure blocks promotion; repair it within the
+   build budget or reject the candidate.
    - When `shared_contract` is set, implement that complete contract and
      exercise every mechanism in `supporting_root_causes` — no broader.
    - When stable documented rules can be expressed deterministically, encode
