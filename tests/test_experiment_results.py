@@ -679,7 +679,12 @@ def test_baseline_repetitions_require_matching_complete_runs(path: tuple[str, ..
 def test_published_baseline_repetitions_separate_source_revisions_and_task_splits(tmp_path: Path) -> None:
     results_dir = Path(__file__).parents[1] / "experiments/results"
     records = experiment_results.load_results(results_dir)
-    config = experiment_results._overview_config(results_dir, records)
+    # The legacy overview curation pins the Tau and GAIA2 repetition groups; the live
+    # overview may promote different runs.
+    legacy_dir = tmp_path / "legacy"
+    legacy_dir.mkdir()
+    shutil.copy(Path(__file__).parent / "fixtures/dashboard/legacy-overview.json", legacy_dir / "overview.json")
+    config = experiment_results._overview_config(legacy_dir, records)
     summaries = experiment_results._baseline_repetitions(records, config["measurement_groups"])
     tau = next(group for group in summaries if group["benchmark"] == "tau2-bench")
     assert tau["split"] == "test"
@@ -691,8 +696,12 @@ def test_published_baseline_repetitions_separate_source_revisions_and_task_split
     for group in gaia:
         assert group["stats"]["n"] == 2
         assert "20260918T184107Z-72a04f57" not in group["runs"]
+    live = experiment_results._overview_config(results_dir, records)
     output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
-    assert _dashboard_payload(output)["overview"]["baseline_repetitions"] == summaries
+    # The dashboard omits the key when the live overview yields no repetition groups.
+    assert _dashboard_payload(output)["overview"].get(
+        "baseline_repetitions", []
+    ) == experiment_results._baseline_repetitions(records, live.get("measurement_groups", []))
     experiment_results._exclude_dashboard_splits(records, [{"benchmark": "tau2-bench", "split": "test"}])
     assert all(
         group["benchmark"] != "tau2-bench"

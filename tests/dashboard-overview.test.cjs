@@ -42,7 +42,7 @@ const record = (id, kind, baseline, score, winner = 'result') => ({run:{id},opti
 test('published Tau baseline repeats stay recorded but are excluded from overview graphs', () => {
  const path=require('node:path'),crypto=require('node:crypto');
  const results=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(results,'overview.json')));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json')));
  const tau=overview.comparisons.find(group=>group.id==='tau2-deepseek-v4-flash-initial');
  const group=overview.measurement_groups.find(group=>group.anchor===tau.baseline);
  const records=fs.readdirSync(path.join(results,'tau2-bench')).map(name=>JSON.parse(fs.readFileSync(path.join(results,'tau2-bench',name,'result.json'))));
@@ -489,7 +489,7 @@ test('Tau retrospective test uses its own verified baseline and preserves the Co
  const experimenter = JSON.parse(fs.readFileSync(path.join(directory, 'result.json')));
  const controlDirectory = fs.readdirSync(path.join(results, 'tau2-bench')).find(name => name.startsWith('20260915T095221Z-'));
  const control = JSON.parse(fs.readFileSync(path.join(results, 'tau2-bench', controlDirectory, 'result.json')));
- const overview = JSON.parse(fs.readFileSync(path.join(results, 'overview.json')));
+ const overview = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/dashboard/legacy-overview.json')));
  const overrides = new Map(overview.comparisons.flatMap(group => group.runs.map(id => [id, {id: group.id, baseline: group.baseline, baselineMode: group.baseline_mode}])));
  const comparisons = analysis.sharedOptimizationComparisons([experimenter, control], 'test', overrides);
  assert.equal(comparisons.length, 1);

@@ -7,7 +7,7 @@ const candidate = (id, round, score, tasks = [], parent = null) => ({id, round, 
 test('DataSpace AutoSaddler publishes its own holdout result without borrowing a missing selected test', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const group=overview.comparisons.find(c=>c.id==='dataspace-qwen3-5-397b-a17b-autosaddler-experimenter');
  const records=fs.readdirSync(path.join(root,'dataspace'))
   .map(dir=>JSON.parse(fs.readFileSync(path.join(root,'dataspace',dir,'result.json'),'utf8')));
@@ -40,7 +40,7 @@ test('DataSpace AutoSaddler publishes its own holdout result without borrowing a
 test('DABstep uses one overview comparison without collapsing Sol and Terra results', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
  assert.equal(promoted.has('20260918T153856Z-83d823f9'),false);
  assert.ok(fs.readdirSync(path.join(root,'dabstep')).some(dir=>dir.includes('83d823f9')),'older run remains available on the benchmark page');
@@ -69,7 +69,7 @@ test('DABstep uses one overview comparison without collapsing Sol and Terra resu
 test('LangChain completed run shares the GAIA2 diagram and retains its own baseline', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const records=fs.readdirSync(path.join(root,'gaia2')).map(dir=>JSON.parse(fs.readFileSync(path.join(root,'gaia2',dir,'result.json'),'utf8')));
  const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
  const id='20260928T210804Z-d7b12cfa', record=records.find(r=>r.run.id===id);
@@ -95,7 +95,7 @@ test('LangChain completed run shares the GAIA2 diagram and retains its own basel
 test('GAIA2 overview keeps only the newer NOOA Experimenter run and preserves historical data', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const records=fs.readdirSync(path.join(root,'gaia2')).map(dir=>JSON.parse(fs.readFileSync(path.join(root,'gaia2',dir,'result.json'),'utf8')));
  const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
  const completed='20261001T083213Z-6c44aece', previous='20260920T200704Z-89c755c4', anchor='20260922T061228Z-42450b08';

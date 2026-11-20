@@ -29,7 +29,7 @@ function render(records,overviewRecords,overviewConfig={},split='test',zoom=fals
 test('published CVE baseline is promoted and displayed as CVE Analysis in the overview',()=>{
  const path=require('node:path'),crypto=require('node:crypto');
  const results=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(results,'overview.json')));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json')));
  const directory=path.join(results,'cve-analysis');
  const records=fs.readdirSync(directory).map(name=>JSON.parse(fs.readFileSync(path.join(directory,name,'result.json'))));
  const promoted=records.filter(record=>!record.optimization&&overview.runs.some(entry=>entry.id===record.run.id&&entry.promoted));
