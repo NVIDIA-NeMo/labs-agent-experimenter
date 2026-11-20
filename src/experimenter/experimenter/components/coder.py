@@ -66,10 +66,7 @@ class CodeEditBuilderConfig(BaseModel):
     max_primary_change_units: int | None = Field(
         default=None,
         gt=0,
-        description=(
-            "Optional maximum number of cohesive capability changes per proposal. "
-            "Supporting methods, modules, tests, wiring, and agent-facing text belong to their capability."
-        ),
+        description="Optional limit on cohesive capability changes, including supporting code, tests, and wiring.",
     )
     max_architecture_doc_iterations: int = Field(
         default=100,
@@ -838,13 +835,10 @@ class CodeEditBuilder(Agent, roles.Builder):
           when the next check deliberately requires an untouched snapshot.
 
         Complete evidence gathering before the first source edit. Implement a cohesive repair
-        of the diagnosed behavior. Choose module and class boundaries for clarity; supporting
-        methods, shared data loading, caching, tests, and integration changes are allowed.
-        Align tool descriptions and prompts with capability changes so the agent can use them.
-        Do not add unrelated fixes or speculative features. If `max_primary_change_units` is
-        set, count cohesive capabilities, not their individual functions, files, or tests.
-        An `add_tool` change may introduce a cohesive collection of tools sharing state and
-        helpers.
+        of the diagnosed behavior, including its supporting methods, modules, tests, wiring,
+        and agent-facing text. An `add_tool` change may add a cohesive collection of tools
+        sharing state and helpers. When `max_primary_change_units` is set, count capabilities,
+        not individual functions or files. Do not add unrelated fixes or speculative features.
 
         Implement that bounded unit as production-quality agent code. When stable documented
         rules can be expressed deterministically, encode them in the method or tool itself;
@@ -853,9 +847,9 @@ class CodeEditBuilder(Agent, roles.Builder):
         Add focused behavioral tests in `candidate_tests/test_*.py`, using synthetic fixtures
         and boundary cases. These are candidate-owned unit tests, separate from protected
         benchmark verifier tests such as /tests. Do not read or change benchmark tests.
-        Format changed Python files with Ruff and fix its E4/E7/E9/F lint findings. Run the
+        Fix Ruff's E4/E7/E9/F lint findings in changed Python files. Run the
         candidate tests with pytest in the candidate's locked uv environment. The orchestrator
-        independently checks formatting, lint, and tests and blocks promotion on failure.
+        independently checks lint and tests and blocks promotion on failure.
         ## Constraints
         - Make one coherent change matching `optimization`, addressing
           `change.root_cause`. When `change.shared_contract` is present, implement that
@@ -1000,7 +994,6 @@ class CodeEditBuilder(Agent, roles.Builder):
         files = [str(workdir / name) for name in changed if name in sources] or [str(workdir / name) for name in tests]
         ruff = [str(find_ruff_bin())]
         commands = [
-            [*ruff, "format", "--check", "--isolated", "--line-length", "120", *files],
             [*ruff, "check", "--isolated", "--select", "E4,E7,E9,F", *files],
             [
                 "uv",

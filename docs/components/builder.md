@@ -13,8 +13,8 @@ A builder turns a proposal into a committed agent artifact.
 
 The builder starts from a copy of the candidate named in the proposal. It reads the proposed change, the failure that motivated it, the agent's architecture, and relevant training-task evidence. Each candidate is built independently, so competing proposals can be evaluated separately.
 
-The builder implements a cohesive capability; `max_primary_change_units` optionally limits capabilities, not functions or files.
-Changed Python files must pass Ruff and candidate-owned pytest tests before promotion; training-task checks guide bounded repairs, and validation measures performance.
+The builder implements a cohesive capability; `max_primary_change_units` optionally limits capabilities and defaults to null.
+Changed Python files must pass Ruff lint and candidate-owned pytest tests before promotion; training-task checks guide bounded repairs, and validation measures performance.
 
 Finally, the builder updates the agent documentation and commits the candidate artifact.
 

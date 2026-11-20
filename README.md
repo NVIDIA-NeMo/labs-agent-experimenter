@@ -85,14 +85,9 @@ their own baseline. The search then proceeds in rounds:
 4. **Propose.** Use the diagnoses and previous attempts to form
    hypotheses. Each proposal names a surviving candidate to build from and
    explains what to change and why it should help.
-5. **Build.** Implement each proposal in an independent source copy. Cohesive
-   capabilities may include supporting modules, methods, tests, and prompt updates;
-   `builder_config.max_primary_change_units` optionally limits capabilities and
-   defaults to null. Changed Python code must pass Ruff formatting (120 columns),
-   E4/E7/E9/F lint checks, and focused tests under `candidate_tests/` before promotion.
-   Tests run with pytest in the candidate's locked uv environment and must use
-   synthetic fixtures, not protected benchmark verifier tests. Run the modified
-   agent on relevant training tasks to check whether it addresses the diagnosed failure.
+5. **Build.** Implement each proposal in an independent source copy. Run the
+   modified agent on relevant training tasks to test whether the change addresses
+   the diagnosed failure.
 6. **Evaluate on validation.** Measure new candidates on validation tasks under the
    same evaluation protocol. These results guide selection in the next round.
 

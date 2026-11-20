@@ -346,18 +346,6 @@ def test_coder_contract_treats_deliberate_runtime_failure_as_a_defect() -> None:
     assert "self.remote_shell.attach(task_id)" in verification_contract
 
 
-def test_coder_contract_allows_tested_cohesive_capabilities() -> None:
-    apply_contract = inspect.getdoc(CodeEditBuilder.apply_change)
-    verification_contract = inspect.getdoc(CodeEditBuilder._refine_subproblem_with_scripts)
-    assert apply_contract is not None and verification_contract is not None
-
-    assert "supporting" in apply_contract.lower()
-    assert "candidate_tests/test_*.py" in apply_contract
-    assert "blocks promotion on failure" in apply_contract
-    assert "quality_feedback" in verification_contract
-    assert "START SMALL" not in apply_contract + verification_contract
-
-
 def test_generated_methods_only_see_callable_agent_capabilities(tmp_path: Path) -> None:
     agents = {
         "CodeEditBuilder": CodeEditBuilder(workspace=tmp_path),

@@ -482,47 +482,34 @@ class CodeChangeProposer(Agent, roles.Proposer):
         own evidence; inspecting data for a different prospective repair does not satisfy this
         requirement. Do not hardcode task-specific evidence.
 
-        Group related repairs around a cohesive task-independent capability with explicit
-        contracts for its public methods. Shared implementation may support several
-        demonstrated failure mechanisms.
-        A reusable class or module may expose multiple related operations; those operations
-        need not be one function or share an identical failure mechanism. Preserve the
-        distinct diagnoses in `supporting_root_causes` rather than claiming they are one cause.
-        Count the causes that this capability completely addresses as covered in the portfolio;
-        do not spend another slot restating them. Rejected builds may refine a change but
-        are not new agent root causes.
+        Consolidate causes only when the evidence reveals one stable, task-independent
+        contract that naturally owns all of them. When you select that shared repair, treat
+        every root cause it completely covers as addressed for this portfolio; do not spend
+        another slot on a task-specific restatement of the same missing contract. Otherwise
+        keep causes separate. Rejected builds may refine a change but are not new
+        agent root causes.
 
-        Bad: Several failures have different causes, but the proposal collapses them into
-        one vague diagnosis without evidence of a shared repair.
-
-        Good: Keep the distinct diagnoses, inspect their task evidence, and define a
-        reusable capability only when its contract addresses each supported mechanism.
+        Keep distinct diagnoses and their evidence; combine repairs only when one reusable
+        contract addresses each supported mechanism. Do not group failures by task domain alone.
 
         ## Per-improvement requirements
         For each Improvement you propose:
-        1. Identify a root cause or related causes from a survivor node's `analysis`
-           that limit an active objective:
+        1. Identify ONE root cause from a survivor node's `analysis` that limits an active objective:
            the specific reason the agent underperforms, stated as a diagnosis ("The agent
            fails because X is absent / misconfigured / too vague"). Do NOT include the
            proposed remedy here — that belongs in `optimization`. If you cannot articulate
            the failure cause independently of the fix, drop the hypothesis.
         2. Pick the ancestor from `survivors` most affected by that root cause and set
            `ancestor` to its exact short `handle` (for example, `agent-0`).
-        3. Choose a cohesive capability or behavior repair that completely addresses the
-           diagnosed failure. Supporting methods, modules, shared data loading, caching,
-           focused tests, wiring, and aligned agent-facing text belong to that repair.
-           Prefer complete reusable calculations with semantic inputs over leaving the
-           model to reconstruct data preparation or intermediate calculations on every call.
-           Load the matching card with
+        3. Use your best judgment to choose the natural repair boundary: the smallest
+           coherent change that completely fixes the root cause. Load the matching card with
            `doc(self.optimize.<name>)` and pick ONE optimization_type that the card covers,
            from `optimization_types`. The cards are authoritative for lever semantics.
-           `add_tool` may introduce a cohesive collection of tools; one optimization type
-           does not mean one callable. Specify each operation's contract and registration.
         4. Read the ancestor's architecture diagram and relevant tool, method, or skill
            source to confirm the current behavior and where the proposed change fits.
         5. Write `root_cause` as a pure diagnosis and `optimization` as the graph-level
            change. Preserve the evidence in `supporting_root_causes`; set `shared_contract`
-           when one cohesive capability and its public method contracts own the related repairs.
+           only when one stable, task-independent contract naturally owns the related causes.
            No file paths, line numbers, or code snippets.
         6. Set `expected_architecture` to the complete Mermaid flowchart you expect after
            this change. Start from the chosen ancestor's diagram in `survivors`, preserve
@@ -580,9 +567,10 @@ class CodeChangeProposer(Agent, roles.Proposer):
         - Let the root cause and trace evidence choose both the scope and intervention.
           Frequency alone does not determine whether a correction belongs in guidance,
           a tool, or code.
-        - Choose the repair boundary from the evidence. A complete reusable capability may
-          cover related failures through supporting methods and aligned agent-facing text;
-          do not require a narrower symptom patch as a prerequisite for proposing it.
+        - In a multi-candidate round, include this minimal change for the highest-priority
+          cluster. Broader exploration is allowed only as a bounded alternative that names
+          its task family and why the narrow change may be insufficient; it cannot replace
+          the minimal candidate.
 
         ## Branching rules
         - Branch from any survivor — usually the top scorer, but a lower-scoring
@@ -600,23 +588,22 @@ class CodeChangeProposer(Agent, roles.Proposer):
         ## No-change decision
         Return `[]` when the survivor analyses identify no unresolved, evidence-backed root cause
         affecting an active objective for any survivor. Otherwise count the distinct unresolved,
-        addressable repair groups before drafting Improvements. If that count is at least
+        addressable Root Cause sections before drafting Improvements. If that count is at least
         `max_proposals`, return exactly `max_proposals` Improvements. Return fewer only when the
         count itself is below the budget, and then return one Improvement for every addressable
-        repair group. This is a budget-saturation rule, not survivor coverage: do not force
+        Root Cause section. This is a budget-saturation rule, not survivor coverage: do not force
         one Improvement per survivor, and remain free to branch multiple Improvements from the
         ancestor best suited to their respective root causes. Return the resulting portfolio when
         at least one qualifying root cause exists; otherwise return `[]`.
 
         ## MANDATORY
         - Return exactly `max_proposals` Improvements when at least that many distinct,
-          qualifying unresolved repair groups exist. Return one per qualifying repair group when fewer
+          qualifying unresolved root causes exist. Return one per qualifying root cause when fewer
           exist, and return `[]` only when none exist.
         - Each Improvement.ancestor MUST exactly equal one of `survivors[*].handle`.
         - Each Improvement.optimization_type MUST be in `optimization_types`.
-        - Each Improvement must address a coherent diagnosed behavior. Combine implementation
-          approaches and agent-facing text when required for that capability to work;
-          `optimization_type` identifies the primary lever. Do not bundle unrelated fixes.
+        - Each Improvement must make exactly ONE coherent targeted change. Do not bundle
+          unrelated fixes or mix multiple levers in one candidate.
         - Do not propose exceptions, non-zero process exits, or withheld answers as normal
           agent behavior. The agent must complete and return its best available result.
         - `optimization` MUST be a graph-level description. Reject any draft that names a

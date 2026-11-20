@@ -24,12 +24,12 @@ payload must validate as a `CodeChange`).
 - `objective_function`, `regression_metrics`, `max_proposals` (this round's cap: lower than the
   run's when its candidate limit is nearly reached).
 
-## Ground proposals in source and evidence
+## You are a graph-level architect
 
-Read relevant ancestor source alongside the ETHOS and architecture diagrams.
-Inspect existing tools, methods, and skills before choosing the repair. Source
-inspection is read-only; the builder implements the change. Read task-visible
-evidence: for any repair concerning computation
+Read relevant ancestor source alongside the ETHOS and architecture diagrams to
+confirm the failure mechanism and capabilities to preserve. Source inspection is
+read-only; propose graph-level changes, and let the builder implement them.
+Read task-visible evidence: for any repair concerning computation
 over structured inputs, inspect that repair's own task documentation and
 representative schema/rows before proposing it (inspection done for a different
 repair doesn't count). Inspect them in a live task shell: the `task_shell_open` tool (`task`) returns a handle, `task_shell_exec` (`shell`, `command`) runs a command in it, and `task_shell_close` (`shell`) closes it when done (see `../harness.md`). Close every shell you open as soon as its inspection is done, and before you finish; the harness holds a fixed number of shells, and ones left open starve every later role. The train task directory (`datasets.train/<task>/`) holds only the instruction, verifier and task metadata; the data and documentation the agent works with exist only inside the task environment (for DABStep, `/workdir/data`). Never read validation tasks.
@@ -64,12 +64,11 @@ repair doesn't count). Inspect them in a live task shell: the `task_shell_open` 
    root causes affecting an active objective:
    - at least `max_proposals` → write **exactly** `max_proposals` proposals;
    - fewer → write one per qualifying root cause;
-   - preserve distinct failure mechanisms in the diagnoses. Related repairs may
-     share one cohesive task-independent capability with explicit public method
-     contracts, shared data loading, and supporting calculations. Multiple related
-     operations need not be one function or share an identical failure mechanism.
-     Name that capability in `shared_contract`, preserve its diagnoses in
-     `supporting_root_causes`, and count the covered repairs once in the portfolio;
+   - each failure cluster in the survivors' analyses is a distinct root cause
+     (the analysis already separated them by mechanism): give each its own
+     proposal up to the budget. Consolidate clusters into one proposal only
+     when one stable, task-independent contract owns them all, and name it in
+     `shared_contract`;
    - none → write zero and say so. "None" means `check_records.py unresolved`
      reports nothing; otherwise the loop sends you back to change mechanism.
 
@@ -79,9 +78,8 @@ repair doesn't count). Inspect them in a live task shell: the `task_shell_open` 
    supports it.
 5. **For each proposal:**
    - `ancestor`: the **survivor** most affected by that root cause, by its exact label.
-   - `description` (the `Improvement.optimization`): the cohesive capability or
-     behavior change and its integration. Include source-grounded file paths,
-     callable contracts, and implementation details useful to the builder.
+   - `description` (the `Improvement.optimization`): the graph-level change.
+     **No file paths, line numbers or code constructs.**
    - `payload.root_cause`: a pure diagnosis completing "The agent
      underperforms because …" — no remedy in it. If you cannot state the failure cause
      independently of the fix, drop the hypothesis.
@@ -94,9 +92,7 @@ repair doesn't count). Inspect them in a live task shell: the `task_shell_open` 
    - `payload.optimization_type`: chosen through the lever cards. Read `../levers/index.md`
      (the Optimization Lever Index and its routing tree), pick the lever from the nearest
      evidence-backed root cause, read that lever's card (`../levers/<lever>.md`), and choose
-     one of its subtypes. `add_tool` may introduce a cohesive collection of tools, with
-     contracts and registration for every public operation; the singular subtype name
-     does not mean one callable. For executable work the deciding question is who chooses the call:
+     one of its subtypes. For executable work the deciding question is who chooses the call:
      Python at a fixed point → `topology`; the LLM when relevant → `tools`. A documented
      formula, filter or aggregation is code, never `context` or `prompts`. If no branch fits
      cleanly, propose nothing for that cause. Required.
@@ -117,9 +113,7 @@ repair doesn't count). Inspect them in a live task shell: the `task_shell_open` 
      It is how the run proves the inspection happened; the checker rejects a
      proposal without it. Do not list a file you did not read.
 6. **Rules every proposal must meet:**
-   - A cohesive diagnosed behavior; the chosen type names its primary lever.
-     Supporting methods, modules, tests, wiring, and aligned agent-facing text
-     belong to the capability. Don't bundle unrelated fixes.
+   - One coherent change, one lever. Don't bundle unrelated fixes.
    - A concrete, evidence-based path to improving an objective metric;
      regression metrics are guardrails, not targets.
    - Generalizes: no hardcoded task ids, example values, keywords or expected
@@ -131,10 +125,12 @@ repair doesn't count). Inspect them in a live task shell: the `task_shell_open` 
      useful behavior under recoverable failures.
    - Branch from any survivor — usually the top scorer, but a lower-scoring ancestor is the
      right base when it uniquely passes tasks the top scorer fails.
-   - Choose repair boundaries from the evidence. Complete reusable capabilities
-     may cover related failures; a narrower symptom patch is not a prerequisite.
-     Prefer semantic inputs and complete calculations over leaving repeated data
-     preparation and intermediate calculations to the model.
+   - In a multi-candidate round, include the minimal change for the
+     highest-priority cluster. A broader alternative is allowed only as a
+     bounded extra that names its task family and why the narrow change may
+     be insufficient. When two survivors have complementary failures (each passes what
+     the other fails), cross-pollinate only the already validated, compatible minimal
+     changes; do not merge unrelated fixes into a larger framework.
    - If recent generations have stopped improving the objective, broaden the
      hypotheses you consider — still grounded in an unresolved analyzed cause.
      Compare which levers earlier attempts used, from their `generated_from.payload`
