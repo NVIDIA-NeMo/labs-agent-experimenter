@@ -165,8 +165,9 @@ Read `../state-schema.md` first, especially "Proposal handoff."
    execution path and addresses `root_cause`. For **controls**, look only for
    a *new* runtime failure or task-contract violation plausibly caused by
    this change — don't repair an unrelated failure or chase reward. Before
-   deciding, read the diff against the ancestor and count its primary units;
-   if it exceeds the budget, use this pass's repair to shrink it.
+   deciding, read the diff and count cohesive capabilities, including their helpers,
+   tests, wiring, and agent-facing text. If `max_primary_change_units` is set and
+   exceeded, use this pass's repair to shrink it.
 
    Classify what you find: a non-zero exit the candidate itself introduced is
    a **defect**; a bridge, sandbox, Docker or other infrastructure failure is

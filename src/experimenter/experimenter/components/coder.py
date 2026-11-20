@@ -836,8 +836,8 @@ class CodeEditBuilder(Agent, roles.Builder):
 
         Complete evidence gathering before the first source edit. Implement a cohesive repair
         of the diagnosed behavior, including its supporting methods, modules, tests, wiring,
-        and agent-facing text. An `add_tool` change may add a cohesive collection of tools
-        sharing state and helpers. When `max_primary_change_units` is set, count capabilities,
+        and agent-facing text. An `add_tool` change is a cohesive capability that may span
+        tool callables, helper functions, classes, or modules. When `max_primary_change_units` is set, count capabilities,
         not individual functions or files. Do not add unrelated fixes or speculative features.
 
         Implement that bounded unit as production-quality agent code. When stable documented

@@ -113,7 +113,8 @@ repair doesn't count). Inspect them in a live task shell: the `task_shell_open` 
      It is how the run proves the inspection happened; the checker rejects a
      proposal without it. Do not list a file you did not read.
 6. **Rules every proposal must meet:**
-   - One coherent change, one lever. Don't bundle unrelated fixes.
+   - One cohesive capability, including supporting helpers, tests, wiring, and agent-facing
+     text. Choose its primary lever; don't bundle unrelated fixes.
    - A concrete, evidence-based path to improving an objective metric;
      regression metrics are guardrails, not targets.
    - Generalizes: no hardcoded task ids, example values, keywords or expected

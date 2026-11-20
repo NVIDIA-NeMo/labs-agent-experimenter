@@ -602,8 +602,9 @@ class CodeChangeProposer(Agent, roles.Proposer):
           exist, and return `[]` only when none exist.
         - Each Improvement.ancestor MUST exactly equal one of `survivors[*].handle`.
         - Each Improvement.optimization_type MUST be in `optimization_types`.
-        - Each Improvement must make exactly ONE coherent targeted change. Do not bundle
-          unrelated fixes or mix multiple levers in one candidate.
+        - Each Improvement must implement one cohesive capability, including its supporting
+          helpers, tests, wiring, and agent-facing text. Choose its primary lever;
+          do not bundle unrelated fixes.
         - Do not propose exceptions, non-zero process exits, or withheld answers as normal
           agent behavior. The agent must complete and return its best available result.
         - `optimization` MUST be a graph-level description. Reject any draft that names a
