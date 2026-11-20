@@ -22,11 +22,11 @@
     },
     {
       "id": "20261103T105005Z-9b6a315b",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261103T105217Z-5a092706",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261029T172814Z-cdf6868c",
@@ -38,15 +38,15 @@
     },
     {
       "id": "20261030T091808Z-d325ad76",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261110T164021Z-daa0cef8",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261110T184413Z-359bb860",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261029T120650Z-c8be36dc",
@@ -247,6 +247,18 @@
     {
       "id": "20261003T073842Z-eaa26f96",
       "promoted": false
+    },
+    {
+      "id": "20261118T130341Z-509ccf0a",
+      "promoted": true
+    },
+    {
+      "id": "20261110T184148Z-47046b4a",
+      "promoted": true
+    },
+    {
+      "id": "20261110T184412Z-09a4681a",
+      "promoted": true
     }
   ],
   "subbenchmarks": [
@@ -263,7 +275,7 @@
     {
       "benchmark": "tau-banking",
       "id": "17c5d8e67ef995f994573b238e695451c6e161e1a395dcc20e373264aa0e1bae",
-      "promoted": false
+      "promoted": true
     },
     {
       "benchmark": "cve-analysis",
@@ -288,7 +300,7 @@
     {
       "benchmark": "digbench",
       "id": "fbc4133f5fad7d960a3179da18ed7afe9a838c2251d35b4d41ef4fbcdaaa9f23",
-      "promoted": false
+      "promoted": true
     },
     {
       "benchmark": "gaia2",
@@ -327,9 +339,35 @@
         "20261115T230158Z-c1b28c8d"
       ],
       "baseline": "20261106T165300Z-8cf415aa"
+    },
+    {
+      "id": "tau-banking-blog-methods",
+      "runs": [
+        "20261030T091808Z-d325ad76",
+        "20261103T105217Z-5a092706",
+        "20261110T184413Z-359bb860",
+        "20261118T130341Z-509ccf0a"
+      ],
+      "baseline": "20261030T091808Z-d325ad76",
+      "baseline_mode": "per-run"
     }
   ],
-  "measurement_groups": [],
+  "measurement_groups": [
+    {
+      "anchor": "20261030T091808Z-d325ad76",
+      "baseline": [
+        "20261103T105005Z-9b6a315b",
+        "20261110T164021Z-daa0cef8"
+      ],
+      "optimization": [
+        "20261030T091808Z-d325ad76",
+        "20261103T105217Z-5a092706",
+        "20261110T184413Z-359bb860",
+        "20261118T130341Z-509ccf0a"
+      ],
+      "note": "Three AutoSaddler optimizations and one Experimenter optimization. Each result retains its own recorded starting baseline; source revisions and baseline measurements differ between runs."
+    }
+  ],
   "publication_normalization": {
     "version": 1,
     "kind": "project-name-normalization",
