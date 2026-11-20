@@ -9,7 +9,7 @@
 [![License: Apache 2.0](docs/assets/license-badge.svg)](LICENSE)
 [![Research software](docs/assets/research-badge.svg)](#quick-start)
 
-**[Quick start](#quick-start)** · **[How it works](docs/how-it-works.md)** · **[Run a benchmark](docs/run-a-benchmark.md)** · **[Bring your own agent and benchmark](docs/bring-your-own-agent-and-benchmark.md)** · **[Contributing](CONTRIBUTING.md)**
+**[Quick start](#quick-start)** · **[Results dashboard](https://nvidia-nemo.github.io/labs-agent-experimenter/)** · **[How it works](docs/how-it-works.md)** · **[Run a benchmark](docs/run-a-benchmark.md)** · **[Bring your own agent and benchmark](docs/bring-your-own-agent-and-benchmark.md)** · **[Contributing](CONTRIBUTING.md)**
 
 NeMo Agent Experimenter automatically improves a Python agent given a dataset of
 tasks through measured code changes. It uses sub-agents in an evolutionary
