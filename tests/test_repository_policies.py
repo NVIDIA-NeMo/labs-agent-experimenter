@@ -121,6 +121,37 @@ def test_ci_requires_sign_off_for_each_commit(tmp_path: Path, signed: bool) -> N
     )
 
 
+def test_ci_sign_off_check_skips_branch_update_merges(tmp_path: Path) -> None:
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", *args],
+            cwd=tmp_path,
+            text=True,
+        ).strip()
+
+    def check(base: str) -> subprocess.CompletedProcess[bytes]:
+        return subprocess.run(
+            ["bash", str(ROOT / "tools/ci/check-dco.sh"), base, "HEAD"], cwd=tmp_path, capture_output=True
+        )
+
+    git("init", "-b", "main")
+    git("commit", "--allow-empty", "-s", "-m", "test: base")
+    git("switch", "-c", "feature")
+    git("commit", "--allow-empty", "-s", "-m", "fix: change")
+    git("switch", "main")
+    git("commit", "--allow-empty", "-s", "-m", "fix: change on main")
+    main = git("rev-parse", "HEAD")
+    git("switch", "feature")
+    # Like GitHub's "Update branch": a merge commit without a sign-off.
+    git("merge", "--no-ff", "--no-edit", "main")
+    assert check(main).returncode == 0
+
+    git("commit", "--allow-empty", "-m", "fix: unsigned after update")
+    completed = check(main)
+    assert completed.returncode == 1
+    assert b"missing a DCO sign-off" in completed.stderr
+
+
 @pytest.mark.parametrize("builder_type", [SdistBuilder, WheelBuilder])
 def test_release_archives_exclude_prepared_benchmarks(
     tmp_path: Path, builder_type: type[SdistBuilder] | type[WheelBuilder]
