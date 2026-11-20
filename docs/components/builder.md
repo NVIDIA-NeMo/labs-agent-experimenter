@@ -13,16 +13,8 @@ A builder turns a proposal into a committed agent artifact.
 
 The builder starts from a copy of the candidate named in the proposal. It reads the proposed change, the failure that motivated it, the agent's architecture, and relevant training-task evidence. Each candidate is built independently, so competing proposals can be evaluated separately.
 
-The builder implements a cohesive capability, including supporting modules, methods, tests, wiring, and agent-facing text. The optional `max_primary_change_units` limit counts capabilities, not individual functions or files; its default is null.
-
-Changed Python files must pass Ruff formatting at 120 columns, E4/E7/E9/F lint checks, and focused pytest tests in `candidate_tests/`. Tests use synthetic fixtures and run in the candidate's locked uv environment. These are candidate-owned tests; protected benchmark verifier tests remain inaccessible. Definite quality failures block promotion after the bounded repair budget. Ruff is installed with the optimizer; pytest is supplied through `uv run --with pytest==9.1.1` without editing the candidate's dependency lock.
-
-The runtime image includes `uv`. The OpenShell policies permit only that executable
-to download dependencies over HTTPS from `pypi.org`, `files.pythonhosted.org`,
-`github.com`, and `codeload.github.com`. This supports the locked test environment
-without granting other programs general package-host access.
-
-The builder also checks the modified agent on relevant training tasks. If a check exposes a defect, it tries to repair it within the configured budget. An inconclusive task-shell check can still allow a candidate through to validation after its code-quality checks pass. Validation measures whether the implementation improves performance.
+The builder implements a cohesive capability; `max_primary_change_units` optionally limits capabilities, not functions or files.
+Changed Python files must pass Ruff and candidate-owned pytest tests before promotion; training-task checks guide bounded repairs, and validation measures performance.
 
 Finally, the builder updates the agent documentation and commits the candidate artifact.
 

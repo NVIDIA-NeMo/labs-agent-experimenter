@@ -921,8 +921,6 @@ class Optimize(Skill):
     - Prefer code when behavior is fully specified.
     - `add_concrete_method` needs a real Python caller. If the LLM decides relevance, use
       `add_tool`.
-    - `add_tool` may introduce a cohesive collection of tools with independently callable
-      operations and shared implementation. The singular subtype name is not a size limit.
     - A formula, parser, validator, aggregation, or transformation is code even if it came
       from documentation.
     - Use `models_and_configs` only after ruling out the other levers.

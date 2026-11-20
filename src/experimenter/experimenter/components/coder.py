@@ -34,13 +34,13 @@ with hidden:
     from nooa.skill_registry import SkillRegistry
     from nooa.tools import Match, ShellResult, TodoManager
     from pydantic import BaseModel, Field
+    from ruff import find_ruff_bin
 
     from experimenter.entities import Candidate, Proposal
     from experimenter.experimenter import roles
     from experimenter.experimenter.seam import BuilderContext
     from experimenter.model_clients import get_component_model
 
-    from .candidate_quality import check_candidate_quality, python_source_snapshot
     from .cards import Optimize
     from .proposer import CODE_CHANGE
     from .task_shell import RemoteShellTools, TaskShellTools, task_shell_context_documentation
@@ -755,7 +755,7 @@ class CodeEditBuilder(Agent, roles.Builder):
         )
         self.remote_shell = remote_shell
         try:
-            original_sources = python_source_snapshot(fork.workdir)
+            original_sources = self._python_source_snapshot(fork.workdir)
             await self.apply_change(
                 fork.workdir,
                 proposal.description,
@@ -800,7 +800,7 @@ class CodeEditBuilder(Agent, roles.Builder):
 
         Args:
         - workdir (Path): the agent directory to modify. Every file you touch is under here.
-        - optimization (str): source-grounded capability or behavior change to make.
+        - optimization (str): graph-level description of the change to make.
         - change (CodeChange): why this change was proposed — `change.root_cause` is the
           diagnosed reason the agent underperforms, `change.optimization_type` says which
           optimization card covers it, and `change.task_ids` are the tasks that exercise it.
@@ -844,15 +844,12 @@ class CodeEditBuilder(Agent, roles.Builder):
         Do not add unrelated fixes or speculative features. If `max_primary_change_units` is
         set, count cohesive capabilities, not their individual functions, files, or tests.
         An `add_tool` change may introduce a cohesive collection of tools sharing state and
-        helpers. Expose every intended operation independently through the framework's tool
-        registration; the singular subtype name does not limit the number of callables.
+        helpers.
 
         Implement that bounded unit as production-quality agent code. When stable documented
         rules can be expressed deterministically, encode them in the method or tool itself;
         do not merely move those rules into a new LLM prompt or docstring. Keep task-instance
         values out of the code.
-        Prefer semantic inputs and complete calculations over asking the model to reconstruct
-        data loading, rule normalization, or intermediate calculations on every call.
         Add focused behavioral tests in `candidate_tests/test_*.py`, using synthetic fixtures
         and boundary cases. These are candidate-owned unit tests, separate from protected
         benchmark verifier tests such as /tests. Do not read or change benchmark tests.
@@ -964,6 +961,76 @@ class CodeEditBuilder(Agent, roles.Builder):
         ...
 
     @hidden
+    def _python_source_snapshot(self, workdir: Path) -> dict[str, bytes]:
+        """Return Python source contents without environments or runtime caches."""
+        excluded_directories = {".git", ".venv", ".runtime-cache", "__pycache__", "node_modules", "venv"}
+        sources: dict[str, bytes] = {}
+        for directory, directories, filenames in workdir.walk():
+            directories[:] = [name for name in directories if name not in excluded_directories]
+            for filename in filenames:
+                path = directory / filename
+                if path.suffix == ".py" and not path.is_symlink():
+                    sources[path.relative_to(workdir).as_posix()] = path.read_bytes()
+        return sources
+
+    @hidden
+    async def _check_candidate_quality(
+        self,
+        workdir: Path,
+        original_sources: dict[str, bytes],
+    ) -> str | None:
+        """Return blocking diagnostics for changed Python files and candidate-owned tests.
+
+        Checks use optimizer-owned Ruff settings and run tests in the candidate's
+        locked dependency environment. Benchmark verifier tests are never selected.
+        """
+        test_directory = "candidate_tests"
+        sources = self._python_source_snapshot(workdir)
+        changed = sorted(
+            name for name in sources.keys() | original_sources.keys() if original_sources.get(name) != sources.get(name)
+        )
+        if not changed:
+            return None
+        tests = sorted(
+            name for name in sources if Path(name).parts[0] == test_directory and Path(name).name.startswith("test_")
+        )
+        if not tests:
+            return f"Add focused test_*.py tests under {test_directory}/ for the changed behavior before promotion."
+
+        files = [str(workdir / name) for name in changed if name in sources] or [str(workdir / name) for name in tests]
+        ruff = [str(find_ruff_bin())]
+        commands = [
+            [*ruff, "format", "--check", "--isolated", "--line-length", "120", *files],
+            [*ruff, "check", "--isolated", "--select", "E4,E7,E9,F", *files],
+            [
+                "uv",
+                "run",
+                "--project",
+                str(workdir),
+                "--frozen",
+                "--with",
+                "pytest==9.1.1",
+                "python",
+                "-m",
+                "pytest",
+                "-q",
+                "-c",
+                "/dev/null",
+                "-o",
+                f"pythonpath={workdir}",
+                "--confcutdir",
+                str(workdir / test_directory),
+                str(workdir / test_directory),
+            ],
+        ]
+        for arguments in commands:
+            command = shlex.join(arguments)
+            result = await self.shell.run(command, timeout=300.0)
+            if not result.success:
+                return f"Code-quality check failed: {command}\n{result.stdout[-6000:]}\n{result.stderr[-6000:]}"
+        return None
+
+    @hidden
     async def verify_change(
         self,
         workdir: Path,
@@ -976,12 +1043,9 @@ class CodeEditBuilder(Agent, roles.Builder):
         """Run bounded task-shell validation and repair for one candidate change."""
         original_sources = original_sources or {}
 
-        async def run_quality_command(command: str) -> ShellResult:
-            return await self.shell.run(command, timeout=300.0)
-
         for review_index in range(self._config.max_fix_attempts + 1):
             can_repair = review_index < self._config.max_fix_attempts
-            quality_feedback = await check_candidate_quality(workdir, original_sources, run=run_quality_command)
+            quality_feedback = await self._check_candidate_quality(workdir, original_sources)
             if quality_feedback is not None and not can_repair:
                 raise RuntimeError(f"Candidate {workdir.name} failed mandatory code-quality checks: {quality_feedback}")
             ready_for_promotion = await self._refine_subproblem_with_scripts(
@@ -995,7 +1059,7 @@ class CodeEditBuilder(Agent, roles.Builder):
                 quality_feedback=quality_feedback,
             )
             if ready_for_promotion or not can_repair:
-                final_feedback = await check_candidate_quality(workdir, original_sources, run=run_quality_command)
+                final_feedback = await self._check_candidate_quality(workdir, original_sources)
                 if final_feedback is not None:
                     if can_repair:
                         continue

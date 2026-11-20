@@ -483,8 +483,8 @@ class CodeChangeProposer(Agent, roles.Proposer):
         requirement. Do not hardcode task-specific evidence.
 
         Group related repairs around a cohesive task-independent capability with explicit
-        contracts for its public methods. Shared data loading, schema normalization,
-        rule matching, and aggregations may support several demonstrated mechanisms.
+        contracts for its public methods. Shared implementation may support several
+        demonstrated failure mechanisms.
         A reusable class or module may expose multiple related operations; those operations
         need not be one function or share an identical failure mechanism. Preserve the
         distinct diagnoses in `supporting_root_causes` rather than claiming they are one cause.
@@ -492,13 +492,11 @@ class CodeChangeProposer(Agent, roles.Proposer):
         do not spend another slot restating them. Rejected builds may refine a change but
         are not new agent root causes.
 
-        Bad: Three agents answer the same fee task incorrectly for three different reasons,
-        so describe "incomplete fee handling" as one cause and propose a generic fee tool.
+        Bad: Several failures have different causes, but the proposal collapses them into
+        one vague diagnosis without evidence of a shared repair.
 
-        Good: Keep "ignored a required applicability procedure", "semantic handoff omitted
-        non-rate predicates", and "assumed the highest band was sufficient" as distinct
-        causes. Inspect their task evidence, then define the public methods and integration
-        of a reusable capability that addresses the supported mechanisms.
+        Good: Keep the distinct diagnoses, inspect their task evidence, and define a
+        reusable capability only when its contract addresses each supported mechanism.
 
         ## Per-improvement requirements
         For each Improvement you propose:

@@ -353,7 +353,6 @@ def test_coder_contract_allows_tested_cohesive_capabilities() -> None:
 
     assert "supporting" in apply_contract.lower()
     assert "candidate_tests/test_*.py" in apply_contract
-    assert "semantic inputs and complete calculations" in apply_contract
     assert "blocks promotion on failure" in apply_contract
     assert "quality_feedback" in verification_contract
     assert "START SMALL" not in apply_contract + verification_contract
