@@ -106,7 +106,7 @@ Every key `ExperimentRun` allows (no other key may appear; `check_records.py run
     "max_rounds": 15, "max_candidates": null, "max_survivors": 3, "max_proposals": 3,
     "min_rounds_before_stopping": 3, "terminator": "convergence",
     "max_train_batch_tasks": null, "train_batch_seed": 0, "max_fix_attempts": 2,
-    "max_primary_change_units": 1, "max_trials": 5, "max_divergent_pairs": 3,
+    "max_primary_change_units": null, "max_trials": 5, "max_divergent_pairs": 3,
     "objective_function": [{"name": "reward", "direction": "maximize", "target": null}],
     "regression_metrics": [], "max_evaluations": null, "trajectory_scorer": null,
     "candidate_root": "<candidate_root>"

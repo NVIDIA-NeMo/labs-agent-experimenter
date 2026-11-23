@@ -13,7 +13,8 @@ A builder turns a proposal into a committed agent artifact.
 
 The builder starts from a copy of the candidate named in the proposal. It reads the proposed change, the failure that motivated it, the agent's architecture, and relevant training-task evidence. Each candidate is built independently, so competing proposals can be evaluated separately.
 
-The builder implements the change and checks it on training tasks that exercise the intended behavior. If a check exposes a defect, it tries to repair it within the configured budget. A failed build can be rejected; an inconclusive check can still allow a candidate through to validation. These checks assess the implementation, while validation measures whether it improves performance.
+The builder implements a cohesive capability; `max_primary_change_units` optionally limits capabilities and defaults to null.
+Changed Python files must pass Ruff lint and candidate-owned pytest tests before promotion; training-task checks guide bounded repairs, and validation measures performance.
 
 Finally, the builder updates the agent documentation and commits the candidate artifact.
 

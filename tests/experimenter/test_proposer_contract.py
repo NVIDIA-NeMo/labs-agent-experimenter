@@ -45,6 +45,17 @@ def test_contract_allows_a_singleton_root_cause_to_remain_isolated() -> None:
     assert "do not pad with unrelated passing tasks" in contract
 
 
+def test_contract_allows_read_only_candidate_source_inspection() -> None:
+    """The proposer can inspect implementation details before choosing an intervention."""
+    contract = _proposal_contract()
+
+    assert "evolution_tree.list_candidate_files(handle)" in contract
+    assert "evolution_tree.read_candidate_file(handle, relative_path)" in contract
+    assert "source inspection is read-only" in contract
+    assert "do not read source files" not in contract
+    assert "do not open source files" not in contract
+
+
 def test_contract_forbids_deliberate_runtime_failure_as_agent_behavior() -> None:
     contract = _proposal_contract()
 

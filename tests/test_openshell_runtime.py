@@ -1478,6 +1478,15 @@ def test_openshell_assets_expose_only_bounded_authority() -> None:
     assert development["landlock"]["compatibility"] == "best_effort"
     assert strict["filesystem_policy"] == development["filesystem_policy"]
     assert "nemo_platform" not in strict["network_policies"]
+    packages = strict["network_policies"]["python_packages"]
+    assert packages == development["network_policies"]["python_packages"]
+    assert packages["binaries"] == [{"path": "/usr/local/bin/uv"}]
+    assert {(endpoint["host"], endpoint["port"]) for endpoint in packages["endpoints"]} == {
+        ("pypi.org", 443),
+        ("files.pythonhosted.org", 443),
+        ("github.com", 443),
+        ("codeload.github.com", 443),
+    }
     otlp = strict["network_policies"]["otlp"]["endpoints"][0]
     assert otlp["host"] == "host.openshell.internal"
     assert otlp["port"] == 5001
