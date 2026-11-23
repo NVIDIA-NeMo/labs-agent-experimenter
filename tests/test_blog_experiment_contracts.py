@@ -63,7 +63,7 @@ _EXPERIMENTS = [
 def test_plan_coverage_and_one_config_per_method() -> None:
     expected = {
         "dabstep-langchain": {"experimenter", "autosaddler", "codex"},
-        "gaia2-langchain": {"experimenter", "autosaddler", "codex", "experimenter-codex"},
+        "gaia2-langchain": {"experimenter", "experimenter-v2", "autosaddler", "codex", "experimenter-codex"},
         "tau-banking-nooa": {"experimenter", "autosaddler"},
         "digbench-nooa": {"experimenter", "autosaddler", "astra-rationalizer-experimenter"},
         "terminal-bench-2-1-nooa": {"experimenter", "autosaddler"},
