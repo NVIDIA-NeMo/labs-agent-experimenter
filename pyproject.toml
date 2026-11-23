@@ -14,7 +14,7 @@ dependencies = [
     "gitpython>=3.2.1",
     "harbor==0.20.0",
     "httpx",
-    "mcp==1.29.0",
+    "mcp==1.30.0",
     "nooa @ https://github.com/NVIDIA-NeMo/labs-OO-Agents/archive/54fe49c1d2360643439c287e9a25d9bf3178df2e.tar.gz#sha256=20aa98fc75f814f7127d4df9d005bc4ae740e32fec0c8b5284e6746a003c82c1",
     "openai-codex==0.144.4",
     "pydantic>=2",

@@ -173,10 +173,11 @@ def test_generated_task_is_valid_and_keeps_oracles_private(prepare: ModuleType, 
     assert "ports:" not in compose
     sidecar = (destination / "environment/are-sidecar/Dockerfile").read_text(encoding="utf-8")
     server = (destination / "environment/are-sidecar/are_mcp_server.py").read_text(encoding="utf-8")
-    assert "pip install --no-cache-dir fastmcp" not in sidecar
-    assert "from mcp.server.fastmcp import FastMCP" in server
-    assert "from __future__ import annotations" not in server
-    assert 'mcp.run(transport="streamable-http")' in server
+    assert f"RUN pip install --no-cache-dir fastmcp=={prepare.FASTMCP_VERSION}\n" in sidecar
+    assert "from fastmcp import FastMCP" in server
+    assert "mcp.server.fastmcp" not in server
+    assert 'mcp.run(transport="streamable-http", host="0.0.0.0", port=port)' in server
+    assert 'gzip.open(SCENARIO_PATH, mode="rt", encoding="utf-8")' in server
     assert gzip.open(destination / "environment/scenario.json.gz", "rt", encoding="utf-8").read().endswith("\n")
     assert (destination / "tests/oracle_answer.txt").read_text(encoding="utf-8") == "Done\n"
     assert not any("oracle" in path.name for path in (destination / "environment").rglob("*"))

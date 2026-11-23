@@ -36,6 +36,23 @@ def _contract(name: str) -> ExperimentConfig:
     return ExperimentConfig.model_validate(payload)
 
 
+# GAIA2 gives every method 45 built candidates; the other benchmarks keep 30.
+_CANDIDATE_BUDGETS = {"gaia2": 45}
+
+
+def _candidate_budget(config: dict[str, Any]) -> int:
+    return _CANDIDATE_BUDGETS.get(config["benchmark_name"], 30)
+
+
+# GAIA2 runs its baseline and held-out test evaluations at 50 parallel trials and
+# every method's search evaluations at 16. Other benchmarks use one value for both.
+_SEARCH_CONCURRENCY = {"gaia2": 16}
+
+
+def _search_concurrency(config: dict[str, Any]) -> int:
+    return _SEARCH_CONCURRENCY.get(config["benchmark_name"], config["profile"]["evaluation_concurrency"])
+
+
 _EXPERIMENTS = [
     {"id": path.stem, "benchmark": _read(path.name)["baselines"][0], "configs": [path.name]}
     for path in sorted(_ROOT.glob("*.yaml"))
@@ -46,7 +63,7 @@ _EXPERIMENTS = [
 def test_plan_coverage_and_one_config_per_method() -> None:
     expected = {
         "dabstep-langchain": {"experimenter", "autosaddler", "codex"},
-        "gaia2-langchain": {"experimenter", "autosaddler", "codex"},
+        "gaia2-langchain": {"experimenter", "autosaddler", "codex", "experimenter-codex"},
         "tau-banking-nooa": {"experimenter", "autosaddler"},
         "digbench-nooa": {"experimenter", "autosaddler", "astra-rationalizer-experimenter"},
         "terminal-bench-2-1-nooa": {"experimenter", "autosaddler"},
@@ -83,7 +100,7 @@ def test_contract_uses_current_runtime_schemas(path: Path) -> None:
         HarborEvaluatorConfig.model_validate(optimizer.outcome_evaluator_config)
         if optimizer.strategy == "autosaddler":
             settings = AutoSaddlerStrategyConfig.model_validate(optimizer.strategy_config)
-            assert settings.max_candidate == 30
+            assert settings.max_candidate == _candidate_budget(_read(path.name))
 
 
 @pytest.mark.parametrize("path", sorted(_ROOT.glob("*.yaml")), ids=lambda path: path.stem)
@@ -92,6 +109,19 @@ def test_model_connections_use_current_schema_and_preserve_assignments(path: Pat
     assert not any(key.startswith(("experimenter_default_", "experimenter_fast_")) for key in config)
     if config["baseline_only"] or config.get("improver") == "coding-agent":
         assert "model_connections" not in config
+        return
+    if config.get("improver") == "experimenter-codex":
+        # Codex runs every optimizer role on the quality model of the comparison's Experimenter run.
+        assert "model_connections" not in config
+        experimenter = _read(f"{config['baselines'][0]}-experimenter.yaml")
+        # The two loops differ only in who runs them, so they read the same run config.
+        assert config["profile"]["optimizer"] == experimenter["profile"]["optimizer"]
+        quality = experimenter["model_connections"]["default"]
+        codex = config["codex"]["codex"]
+        assert codex["model"] == quality["model"]
+        assert codex["reasoning_effort"] == quality["reasoning_effort"]
+        assert codex["approval_policy"] == "never"
+        assert codex["provider"] == {"base_url": quality["endpoint"], "api_key_env": quality["api_key_env"]}
         return
 
     # Preserve the explicit component assignments as well as their schema validity.
@@ -168,7 +198,7 @@ def test_methods_share_workload_and_evaluation_contract(entry: dict[str, Any]) -
         evaluator = HarborEvaluatorConfig.model_validate(resolved.outcome_evaluator_config)
         assert config["bridge_max_concurrent_evaluations"] == resolved.max_proposals
         assert evaluator.n_attempts == 1
-        assert evaluator.n_concurrent_trials == profile["evaluation_concurrency"]
+        assert evaluator.n_concurrent_trials == _search_concurrency(config)
         assert evaluator.agent_timeout_multiplier == profile["agent_timeout_multiplier"]
         assert evaluator.verifier_timeout_multiplier == (2.0 if benchmark == "terminal-bench-2-1-nooa" else 1.0)
         assert evaluator.agent_setup_timeout_multiplier == evaluator.environment_build_timeout_multiplier == 1.0
@@ -215,20 +245,21 @@ def test_methods_share_workload_and_evaluation_contract(entry: dict[str, Any]) -
 def test_candidate_budget_is_global_and_has_no_competing_ceiling(entry: dict[str, Any]) -> None:
     for filename in entry["configs"]:
         config = _read(filename)
+        budget = _candidate_budget(config)
         if config.get("improver") == "coding-agent":
-            assert config["coding_agent"]["candidate_count"] == 30
+            assert config["coding_agent"]["candidate_count"] == budget
             assert config["coding_agent"]["max_runtime_seconds"] is None
             assert "optimizer" not in config["profile"]
             continue
         optimizer = config["profile"]["optimizer"]
-        assert optimizer["max_candidates"] == 30
+        assert optimizer["max_candidates"] == budget
         assert optimizer["max_rounds"] is None
         assert optimizer["max_proposals"] == 3
         assert optimizer["terminator"] is None
         assert "min_rounds_before_stopping" not in optimizer
         if optimizer["strategy"] == "autosaddler":
             settings = optimizer["strategy_config"]
-            assert settings["max_candidate"] == 30
+            assert settings["max_candidate"] == budget
             assert settings["max_metric_calls"] is None
             assert "max_candidate_proposals" not in settings
 

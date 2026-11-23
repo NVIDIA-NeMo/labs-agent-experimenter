@@ -135,9 +135,23 @@ def test_search_attempts_must_be_a_positive_integer(attempts: object) -> None:
         )
 
 
+@pytest.mark.parametrize("concurrency", [0, -1, True, "1"])
+def test_search_concurrency_must_be_a_positive_integer(concurrency: object) -> None:
+    with pytest.raises(ValueError):
+        CodingAgentConfig.model_validate(
+            {
+                "model": "model",
+                "inference_base_url": "https://inference.example.test/v1",
+                "evaluation_timeout_sec": 60,
+                "evaluation_concurrency": concurrency,
+            }
+        )
+
+
+@pytest.mark.parametrize("search_concurrency", [None, 2])
 @pytest.mark.parametrize("search_attempts", [None, 1, 2])
 def test_search_attempts_reach_control_without_changing_final_attempts(
-    tmp_path: Path, search_attempts: int | None
+    tmp_path: Path, search_attempts: int | None, search_concurrency: int | None
 ) -> None:
     profile = RunProfile(
         schema_version=1,
@@ -152,6 +166,7 @@ def test_search_attempts_reach_control_without_changing_final_attempts(
         model="model",
         evaluation_timeout_sec=60,
         evaluation_attempts=search_attempts,
+        evaluation_concurrency=search_concurrency,
     )
     manifest.coding_agent = config
     manifest.config = runner._resolved_optimizer_config(
@@ -162,8 +177,9 @@ def test_search_attempts_reach_control_without_changing_final_attempts(
     for split in ("train", "validation"):
         options = control._evaluator_options(restored, output=tmp_path, split=split, invocation=1)
         assert options.n_attempts == (3 if search_attempts is None else search_attempts)
-        assert options.n_concurrent_trials == 7
+        assert options.n_concurrent_trials == (7 if search_concurrency is None else search_concurrency)
     assert profile.evaluation_attempts == 3
+    assert profile.evaluation_concurrency == 7
 
 
 @pytest.mark.parametrize("maximum", [-1])

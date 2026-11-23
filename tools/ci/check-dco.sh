@@ -5,7 +5,9 @@
 set -euo pipefail
 
 status=0
-commits=$(git rev-list "$1..$2")
+# Merge commits are skipped: GitHub's "Update branch" creates them without a
+# sign-off, and the repository only squash- or rebase-merges into main.
+commits=$(git rev-list --no-merges "$1..$2")
 for commit in $commits; do
     if ! git log -1 --format=%B "$commit" | grep -qE '^Signed-off-by: .+ <.+>'; then
         echo "error: commit $commit is missing a DCO sign-off" >&2
