@@ -69,6 +69,42 @@ def test_evaluation_contract_is_shared_by_candidates_and_runner_summaries(metric
     assert all("source_result_sha256" in trial for trial in recorded["tasks"])
 
 
+@pytest.mark.parametrize("metric", ["progress", "accuracy"])
+def test_failed_partial_credit_is_retained_in_nonreward_exports(metric: str) -> None:
+    payload = _evaluation_payload("task", [0.5, 0.25, None], metric)
+    payload["trials"][1].update(status="failed", error={"type": "RuntimeError"})
+    original = copy.deepcopy(payload)
+    summary = {
+        "evaluation": payload,
+        "aggregate_metrics": payload["metrics"],
+        "expected_trials": 3,
+        "observed_trials": 3,
+        "harness_error_count": 2,
+    }
+    for evaluation in (
+        experiment_results._candidate_evaluation(payload, metric=metric),
+        experiment_results._summary_evaluation(summary, metric=metric),
+    ):
+        assert evaluation["score"] == 0.25
+        assert evaluation["score_including_errors"] == 0.25
+        assert evaluation["score_excluding_errors"] == 0.5
+        assert evaluation["error_count"] == 2
+        assert evaluation["tasks"][1]["status"] == "failed"
+        assert evaluation["tasks"][1]["outcome"] == "errored"
+        assert evaluation["tasks"][1]["reward"] == 0.25
+        assert evaluation["aggregation"] == "mean over all recorded trials; measured error metrics retained"
+    assert payload == original
+
+
+def test_binary_reward_export_keeps_existing_error_policy() -> None:
+    payload = _evaluation_payload("task", [1.0, 1.0, None])
+    payload["trials"][1].update(status="failed", error={"type": "RuntimeError"})
+    evaluation = experiment_results._candidate_evaluation(payload)
+    assert evaluation["score_including_errors"] == pytest.approx(1 / 3)
+    assert evaluation["score_excluding_errors"] == 1.0
+    assert evaluation["error_count"] == 2
+
+
 def test_recorded_custom_score_and_error_diagnostics_have_separate_contracts() -> None:
     payload = _evaluation_payload("task", [1.0, 0.5, None], "progress")
     payload["metrics"]["progress"] = 0.75
