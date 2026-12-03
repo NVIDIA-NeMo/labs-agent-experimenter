@@ -46,6 +46,7 @@ equivalent mechanisms in other frameworks.
 
 When Python knows the operation applies, call it from the workflow and pass its typed
 result to the LLM-backed method. A helper is not wired until a real caller invokes it.
+The implementation may span related helper functions, classes, and modules.
 Do not invent that caller: name it or add the routing edge. If an LLM must interpret an
 open-ended request to decide relevance, the helper is a `tool`, not topology.
 

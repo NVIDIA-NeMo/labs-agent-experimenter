@@ -275,7 +275,7 @@ def test_the_loop_inputs_state_the_builder_analyzer_source_and_progress_settings
     plain_text = prepare_module.render_loop_inputs(layout, plain, CodexRunConfig(), ethos=None)
     custom_text = prepare_module.render_loop_inputs(layout, custom, CodexRunConfig(), ethos=None)
 
-    assert "- Build `max_fix_attempts`: 2. `max_primary_change_units`: 1." in plain_text
+    assert "- Build `max_fix_attempts`: 2. `max_primary_change_units`: None." in plain_text
     assert "- Analysis `max_trials`: 5 per survivor. `max_divergent_pairs`: 3." in plain_text
     assert "- `source_path`: none. `entrypoint`: none." in plain_text
     assert "- `progress_unit`: `round`. `progress_total`: 15." in plain_text
