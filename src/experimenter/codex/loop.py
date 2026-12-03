@@ -12,7 +12,8 @@ reported as unused.
 
 from __future__ import annotations
 
-from typing import Literal
+from collections.abc import Mapping
+from typing import Literal, cast
 
 from pydantic import BaseModel, ConfigDict
 
@@ -37,7 +38,7 @@ UNUSED_COMPONENT_CONFIGS = ("proposer_config", "terminator_config")
 # settings tune NOOA's model calls. The defaults are CodeEditBuilderConfig's and
 # AnalyzerConfig's, copied because those modules load NOOA; tests/codex/test_loop.py keeps
 # them equal.
-BUILDER_FIELDS = {"max_fix_attempts": (2, 0), "max_primary_change_units": (1, 1)}
+BUILDER_FIELDS = {"max_fix_attempts": (2, 0), "max_primary_change_units": (None, 1)}
 ANALYZER_FIELDS = {"max_trials": (5, 1), "max_divergent_pairs": (3, 0)}
 # GoalTreeConfig's defaults, which goal_tree.py and the goal-tree role follow.
 GOAL_TREE_DEFAULTS = {
@@ -67,7 +68,7 @@ class LoopSettings(BaseModel):
     max_train_batch_tasks: int | None
     train_batch_seed: int
     max_fix_attempts: int
-    max_primary_change_units: int
+    max_primary_change_units: int | None
     max_trials: int
     max_divergent_pairs: int
     source_path: str | None
@@ -148,10 +149,10 @@ def loop_settings(config: EvolutionaryOptimizerConfig) -> tuple[LoopSettings, li
         terminator=config.terminator,  # ty: ignore[invalid-argument-type]
         max_train_batch_tasks=config.max_train_batch_tasks,
         train_batch_seed=config.train_batch_seed,
-        max_fix_attempts=builder["max_fix_attempts"],
+        max_fix_attempts=cast(int, builder["max_fix_attempts"]),
         max_primary_change_units=builder["max_primary_change_units"],
-        max_trials=analyzer["max_trials"],
-        max_divergent_pairs=analyzer["max_divergent_pairs"],
+        max_trials=cast(int, analyzer["max_trials"]),
+        max_divergent_pairs=cast(int, analyzer["max_divergent_pairs"]),
         source_path=config.source.source_path,
         entrypoint=config.source.entrypoint,
         trajectory_scorer=config.trajectory_scorer,  # ty: ignore[invalid-argument-type]
@@ -162,11 +163,16 @@ def loop_settings(config: EvolutionaryOptimizerConfig) -> tuple[LoopSettings, li
     return settings, warnings
 
 
-def _integers(name: str, settings: dict, fields: dict[str, tuple[int, int]], problems: list[str]) -> dict[str, int]:
+def _integers(
+    name: str, settings: Mapping[str, object], fields: Mapping[str, tuple[int | None, int]], problems: list[str]
+) -> dict[str, int | None]:
     """The ``fields`` of a component config, each its default when unset; a bad value is a problem."""
-    values: dict[str, int] = {}
+    values: dict[str, int | None] = {}
     for key, (default, minimum) in fields.items():
         value = settings.get(key, default)
+        if value is None and default is None:
+            values[key] = None
+            continue
         if type(value) is not int or value < minimum:
             problems.append(f"{name}.{key} must be an integer of at least {minimum}")
             value = default

@@ -63,10 +63,33 @@ experimenter benchmark record "$RUN_ID"
 experimenter benchmark results validate
 ```
 
-Review and commit the printed files under `experiments/results/`. CI builds the
-dashboard from committed records. `record` itself does not commit or push files.
-Incomplete runs are rejected by default; `--include-incomplete` records a partial
-snapshot with missing results identified explicitly.
+Review and commit the printed files under `experiments/results/`. `record` itself
+does not commit or push files. Incomplete runs are rejected by default;
+`--include-incomplete` records a partial snapshot with missing results identified
+explicitly.
+
+## Published dashboard
+
+The dashboard built from committed records on `main` is published with GitHub Pages.
+A public site is served at <https://nvidia-nemo.github.io/labs-agent-experimenter/>.
+
+A private repository does not make its Pages site private. While the repository is
+private, set **Settings → Pages → GitHub Pages visibility** to private. That option
+requires GitHub Enterprise Cloud. A privately published site is visible only to
+people with read access to the repository and has a different, generated address,
+which **Settings → Pages** shows. The deploy job checks this setting: while the
+repository is private, it stops before publishing if the Pages site is public.
+
+The [Results dashboard workflow](../.github/workflows/dashboard.yaml) runs
+`experimenter benchmark results validate` and `experimenter benchmark dashboard` on
+every pull request and on every push to `main`; an invalid record or a failed build
+fails the check. Only runs on `main` deploy. GitHub Pages has no per-pull-request
+preview, so each run uploads the built site as the `dashboard` artifact. Download it
+from the workflow run's summary page, unzip it, and serve it locally:
+
+```bash
+python -m http.server 8000 --directory dashboard
+```
 
 ## Navigate the dashboard
 

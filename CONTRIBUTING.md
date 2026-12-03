@@ -30,6 +30,10 @@ Signed-off-by: Jane Smith <jane.smith@example.com>
 DCO sign-off is separate from cryptographic commit signing. Contributions are
 licensed under [Apache License 2.0](LICENSE).
 
+The DCO check skips merge commits, so GitHub's **Update branch** button keeps a
+pull request's checks passing. Prefer **Update with rebase** from that button's
+menu, or `git pull --rebase origin main`, to keep the branch history linear.
+
 ## Contribution workflow
 
 1. Create a branch in this repository. Do not commit or push directly to `main`.

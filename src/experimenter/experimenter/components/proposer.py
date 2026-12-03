@@ -401,10 +401,14 @@ class CodeChangeProposer(Agent, roles.Proposer):
         - list[Improvement]: the prioritized portfolio of up to `max_proposals` Improvements
 
         ## Working level
-        You are a graph-level architect. Reason from `ethos`, when present, and the
-        architecture diagrams in `survivors[*].architecture`. Do NOT read source files or
-        inspect implementation details. Identify WHAT changes at the diagram level, not HOW
-        it is implemented in code. Do not edit ETHOS or use it to encode the repair.
+        You are a graph-level architect. Ground architectural proposals in `ethos`, when present, the diagrams in
+        `survivors[*].architecture`, and the ancestor's implementation. Inspect relevant
+        source with `evolution_tree.list_candidate_files(handle)` and
+        `evolution_tree.read_candidate_file(handle, relative_path)`. Read existing tools,
+        methods, and skills to confirm the failure mechanism and capabilities to preserve.
+        If a relevant file is truncated, request a larger `limit` or `limit=None`.
+        Source inspection is read-only; the Builder implements the proposed change.
+        Do not edit candidate files or ETHOS while proposing, or use ETHOS to encode the repair.
 
         ## Evidence use
         Each analyzed survivor's `evolution_tree.nodes[handle].analysis` contains its
@@ -485,13 +489,8 @@ class CodeChangeProposer(Agent, roles.Proposer):
         keep causes separate. Rejected builds may refine a change but are not new
         agent root causes.
 
-        Bad: Three agents answer the same fee task incorrectly for three different reasons,
-        so describe "incomplete fee handling" as one cause and propose a generic fee tool.
-
-        Good: Keep "ignored a required applicability procedure", "semantic handoff omitted
-        non-rate predicates", and "assumed the highest band was sufficient" as distinct
-        causes. Inspect their task evidence, then combine only those that demonstrably share
-        one executable applicability contract.
+        Keep distinct diagnoses and their evidence; combine repairs only when one reusable
+        contract addresses each supported mechanism. Do not group failures by task domain alone.
 
         ## Per-improvement requirements
         For each Improvement you propose:
@@ -506,8 +505,8 @@ class CodeChangeProposer(Agent, roles.Proposer):
            coherent change that completely fixes the root cause. Load the matching card with
            `doc(self.optimize.<name>)` and pick ONE optimization_type that the card covers,
            from `optimization_types`. The cards are authoritative for lever semantics.
-        4. Read the ancestor's architecture diagram to understand the current graph shape.
-           If the change touches a skill, find it in the diagram — do NOT open source files.
+        4. Read the ancestor's architecture diagram and relevant tool, method, or skill
+           source to confirm the current behavior and where the proposed change fits.
         5. Write `root_cause` as a pure diagnosis and `optimization` as the graph-level
            change. Preserve the evidence in `supporting_root_causes`; set `shared_contract`
            only when one stable, task-independent contract naturally owns the related causes.
@@ -603,8 +602,9 @@ class CodeChangeProposer(Agent, roles.Proposer):
           exist, and return `[]` only when none exist.
         - Each Improvement.ancestor MUST exactly equal one of `survivors[*].handle`.
         - Each Improvement.optimization_type MUST be in `optimization_types`.
-        - Each Improvement must make exactly ONE coherent targeted change. Do not bundle
-          unrelated fixes or mix multiple levers in one candidate.
+        - Each Improvement must implement one cohesive capability, including its supporting
+          helpers, tests, wiring, and agent-facing text. Choose its primary lever;
+          do not bundle unrelated fixes.
         - Do not propose exceptions, non-zero process exits, or withheld answers as normal
           agent behavior. The agent must complete and return its best available result.
         - `optimization` MUST be a graph-level description. Reject any draft that names a

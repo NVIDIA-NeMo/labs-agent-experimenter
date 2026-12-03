@@ -34,6 +34,7 @@ with hidden:
     from nooa.skill_registry import SkillRegistry
     from nooa.tools import Match, ShellResult, TodoManager
     from pydantic import BaseModel, Field
+    from ruff import find_ruff_bin
 
     from experimenter.entities import Candidate, Proposal
     from experimenter.experimenter import roles
@@ -62,12 +63,10 @@ class CodeEditBuilderConfig(BaseModel):
         ge=0,
         description="Max repair passes after task-shell validation finds a concrete candidate defect.",
     )
-    max_primary_change_units: int = Field(
-        default=1,
+    max_primary_change_units: int | None = Field(
+        default=None,
         gt=0,
-        description=(
-            "Maximum primary architectural units changed by one proposal; minimal wiring for the unit is included."
-        ),
+        description="Optional limit on cohesive capability changes, including supporting code, tests, and wiring.",
     )
     max_architecture_doc_iterations: int = Field(
         default=100,
@@ -753,6 +752,7 @@ class CodeEditBuilder(Agent, roles.Builder):
         )
         self.remote_shell = remote_shell
         try:
+            original_sources = self._python_source_snapshot(fork.workdir)
             await self.apply_change(
                 fork.workdir,
                 proposal.description,
@@ -761,7 +761,9 @@ class CodeEditBuilder(Agent, roles.Builder):
                 max_primary_change_units=self._config.max_primary_change_units,
             )
             tasks = self._verification_tasks_for_change(change, self._dataset, ancestor=proposal.ancestor)
-            await self.verify_change(fork.workdir, proposal.description, change, tasks)
+            await self.verify_change(
+                fork.workdir, proposal.description, change, tasks, original_sources=original_sources
+            )
 
             # Seeded only now, after the change is final: during editing the ancestor's
             # architecture doc would describe an agent that no longer exists, and the fork
@@ -789,7 +791,7 @@ class CodeEditBuilder(Agent, roles.Builder):
         optimization: str,
         change: CodeChange,
         ethos: Path | None = None,
-        max_primary_change_units: int = 1,
+        max_primary_change_units: int | None = None,
     ) -> None:
         """Apply the ONE change described by `optimization`.
 
@@ -802,11 +804,9 @@ class CodeEditBuilder(Agent, roles.Builder):
         - ethos (Path | None): authoritative agent contract. When present, read it before
           editing to understand the intended domain boundary. It is design context, not
           evaluation evidence; do not invent requirements that traces do not demonstrate.
-        - max_primary_change_units (int): structural size budget. A primary unit is one tool
-          (implemented as one function or one small class), one method, one prompt, one
-          configuration setting, one signature change, or one declared structural
-          transformation. Minimal imports, registration, and call-site wiring needed to
-          connect that unit are included in the same unit.
+        - max_primary_change_units (int | None): optional limit on cohesive capability changes.
+          A capability includes its supporting methods, modules, tests, imports, registration,
+          call-site wiring, and agent-facing text. None imposes no numeric size limit.
 
         ## Pre-staged destination — DO NOT re-copy from the ancestor
         {workdir} has ALREADY been populated with a copy of the ancestor's source files
@@ -834,19 +834,22 @@ class CodeEditBuilder(Agent, roles.Builder):
           inspection and close it once that inspection is complete. Open a replacement only
           when the next check deliberately requires an untouched snapshot.
 
-        Complete that evidence-gathering phase before making the first source edit. Then use
-        a START SMALL policy: implement the smallest primary unit that can address the diagnosed
-        root cause, plus only its necessary wiring. Begin with one function or one small class
-        for a tool, one method for a method change, one setting for a config change, or one
-        signature and its required call sites for a signature change. Do not add speculative
-        helpers, adjacent refactors, alternate execution paths, or a general framework. Inspect
-        the final diff and keep the number of primary units at or below
-        `max_primary_change_units`.
+        Complete evidence gathering before the first source edit. Implement a cohesive repair
+        of the diagnosed behavior, including its supporting methods, modules, tests, wiring,
+        and agent-facing text. An `add_tool` change is a cohesive capability that may span
+        tool callables, helper functions, classes, or modules. When `max_primary_change_units` is set, count capabilities,
+        not individual functions or files. Do not add unrelated fixes or speculative features.
 
         Implement that bounded unit as production-quality agent code. When stable documented
         rules can be expressed deterministically, encode them in the method or tool itself;
         do not merely move those rules into a new LLM prompt or docstring. Keep task-instance
         values out of the code.
+        Add focused behavioral tests in `candidate_tests/test_*.py`, using synthetic fixtures
+        and boundary cases. These are candidate-owned unit tests, separate from protected
+        benchmark verifier tests such as /tests. Do not read or change benchmark tests.
+        Fix Ruff's E4/E7/E9/F lint findings in changed Python files. Run the
+        candidate tests with pytest in the candidate's locked uv environment. The orchestrator
+        independently checks lint and tests and blocks promotion on failure.
         ## Constraints
         - Make one coherent change matching `optimization`, addressing
           `change.root_cause`. When `change.shared_contract` is present, implement that
@@ -885,7 +888,8 @@ class CodeEditBuilder(Agent, roles.Builder):
         *,
         validation_pass: int,
         can_repair: bool,
-        max_primary_change_units: int,
+        max_primary_change_units: int | None,
+        quality_feedback: str | None = None,
     ) -> bool:  # pyright: ignore[reportReturnType]
         """Validate one fixed target-plus-regression scope through task shells.
 
@@ -893,6 +897,11 @@ class CodeEditBuilder(Agent, roles.Builder):
         identify the one coherent behavior that should change. Read the affected source
         and confirm that the change is wired into the real path without broadening to
         unrelated failures.
+
+        If `quality_feedback` contains a failing code-quality check, repair that concrete
+        issue and return False without starting expensive task-shell runs. Add or update
+        candidate-owned tests under `candidate_tests/` as needed. Never alter protected
+        benchmark verifier tests. The orchestrator reruns its checks after each repair.
 
         Prefer focused scripts, existing unit tests, or direct calls to the changed method
         or tool. Iterate on those cheap checks until the isolated behavior is sound. For
@@ -920,11 +929,11 @@ class CodeEditBuilder(Agent, roles.Builder):
         Do not replace it with a short timeout. Keep each task shell open for all checks
         on that unchanged candidate snapshot, then close it.
 
-        Inspect the source diff and enumerate its primary architectural units before deciding
-        readiness. The START SMALL budget is `max_primary_change_units`: one tool means one
-        function or one small class; one method, prompt, setting, or signature change means one
-        such unit. Minimal wiring belongs to its parent unit. If the diff exceeds the budget,
-        use the current repair pass to reduce it; do not call a broad rewrite one unit.
+        Inspect the source diff for a cohesive repair before deciding readiness. Supporting
+        methods, modules, tests, shared data loading, caching, wiring, and agent-facing text
+        belong to their capability. When `max_primary_change_units` is set, enforce it on
+        cohesive capabilities rather than individual functions or files. Exclude unrelated
+        fixes and speculative features; preserve sensible module boundaries.
 
         For target tasks, establish that the change is wired into the execution path and
         addresses `change.root_cause`. For regression controls, check only for a new runtime
@@ -946,16 +955,92 @@ class CodeEditBuilder(Agent, roles.Builder):
         ...
 
     @hidden
+    def _python_source_snapshot(self, workdir: Path) -> dict[str, bytes]:
+        """Return Python source contents without environments or runtime caches."""
+        excluded_directories = {".git", ".venv", ".runtime-cache", "__pycache__", "node_modules", "venv"}
+        sources: dict[str, bytes] = {}
+        for directory, directories, filenames in workdir.walk():
+            directories[:] = [name for name in directories if name not in excluded_directories]
+            for filename in filenames:
+                path = directory / filename
+                if path.suffix == ".py" and not path.is_symlink():
+                    sources[path.relative_to(workdir).as_posix()] = path.read_bytes()
+        return sources
+
+    @hidden
+    async def _check_candidate_quality(
+        self,
+        workdir: Path,
+        original_sources: dict[str, bytes],
+    ) -> str | None:
+        """Return blocking diagnostics for changed Python files and candidate-owned tests.
+
+        Checks use optimizer-owned Ruff settings and run tests in the candidate's
+        locked dependency environment. Benchmark verifier tests are never selected.
+        """
+        test_directory = "candidate_tests"
+        sources = self._python_source_snapshot(workdir)
+        changed = sorted(
+            name for name in sources.keys() | original_sources.keys() if original_sources.get(name) != sources.get(name)
+        )
+        if not changed:
+            return None
+        tests = sorted(
+            name for name in sources if Path(name).parts[0] == test_directory and Path(name).name.startswith("test_")
+        )
+        if not tests:
+            return f"Add focused test_*.py tests under {test_directory}/ for the changed behavior before promotion."
+
+        files = [str(workdir / name) for name in changed if name in sources] or [str(workdir / name) for name in tests]
+        ruff = [str(find_ruff_bin())]
+        commands = [
+            [*ruff, "check", "--isolated", "--select", "E4,E7,E9,F", *files],
+            [
+                "uv",
+                "run",
+                "--project",
+                str(workdir),
+                "--frozen",
+                "--with",
+                "pytest==9.1.1",
+                "python",
+                "-m",
+                "pytest",
+                "-q",
+                "-c",
+                "/dev/null",
+                "-o",
+                f"pythonpath={workdir}",
+                "--confcutdir",
+                str(workdir / test_directory),
+                str(workdir / test_directory),
+            ],
+        ]
+        for arguments in commands:
+            command = shlex.join(arguments)
+            result = await self.shell.run(command, timeout=300.0)
+            if not result.success:
+                return f"Code-quality check failed: {command}\n{result.stdout[-6000:]}\n{result.stderr[-6000:]}"
+        return None
+
+    @hidden
     async def verify_change(
         self,
         workdir: Path,
         optimization: str,
         change: CodeChange,
         tasks: Sequence[Task],
+        *,
+        original_sources: dict[str, bytes] | None = None,
     ) -> None:
         """Run bounded task-shell validation and repair for one candidate change."""
+        original_sources = original_sources or {}
+
         for review_index in range(self._config.max_fix_attempts + 1):
             can_repair = review_index < self._config.max_fix_attempts
+            quality_feedback = await self._check_candidate_quality(workdir, original_sources)
+            if quality_feedback is not None and not can_repair:
+                raise RuntimeError(f"Candidate {workdir.name} failed mandatory code-quality checks: {quality_feedback}")
             ready_for_promotion = await self._refine_subproblem_with_scripts(
                 workdir,
                 optimization,
@@ -964,10 +1049,18 @@ class CodeEditBuilder(Agent, roles.Builder):
                 validation_pass=review_index + 1,
                 can_repair=can_repair,
                 max_primary_change_units=self._config.max_primary_change_units,
+                quality_feedback=quality_feedback,
             )
-            if ready_for_promotion:
-                return
-            if not can_repair:
+            if ready_for_promotion or not can_repair:
+                final_feedback = await self._check_candidate_quality(workdir, original_sources)
+                if final_feedback is not None:
+                    if can_repair:
+                        continue
+                    raise RuntimeError(
+                        f"Candidate {workdir.name} failed mandatory code-quality checks: {final_feedback}"
+                    )
+                if ready_for_promotion:
+                    return
                 logger.warning(
                     f"Promoting {workdir.name} after final task-shell validation remained inconclusive; "
                     "full candidate evaluation will determine acceptance"
