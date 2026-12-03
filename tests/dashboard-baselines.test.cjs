@@ -19,7 +19,9 @@ function render(records,overviewRecords,overviewConfig={},split='test',zoom=fals
   subName:()=> 'Suite',subLabel:()=> '28 test tasks',esc:String,pct:v=>(100*v).toFixed(2)+'%',
   performance:r=>({before:r.score===null?null:{score:r.score,observed_trials:28,expected_trials:28,tasks:r.tasks||[]}}),
   scored:task=>Number.isFinite(task.reward),reliabilityCell:()=>'',submissionDate:r=>r.date||null,
-  newestSubmissionFirst:(a,b)=>b.run.id.localeCompare(a.run.id)});
+  newestSubmissionFirst:(a,b)=>b.run.id.localeCompare(a.run.id),
+  // Group order is covered by the overview order test; keep insertion order here.
+  overviewBaselineGroupOrder:groups=>[...groups]});
  const labels=script.slice(script.indexOf('const benchmarkNames='),script.indexOf('const model='));
  vm.runInContext(labels+markers+ranges+source,context);
  context.renderBaselineChart();

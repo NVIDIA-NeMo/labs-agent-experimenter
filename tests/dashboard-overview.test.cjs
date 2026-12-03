@@ -35,17 +35,21 @@ test('overview uses curated benchmark order with newest-first ties and unknown b
  comparisons.sort(context.overviewComparisonOrder);
  assert.deepEqual(comparisons.map(c=>c.representative.run.benchmark),['dabstep','gaia2','gaia2','digbench','tau2-bench','terminal-bench-ii','dataspace','future-benchmark']);
  assert.equal(comparisons[1].representative.run.recorded_at,'2026-10-02');
+ // Latest baseline evaluations use the same benchmark order, keeping newest-first ties.
+ const group=(benchmark,id)=>[{run:{id,benchmark}}];
+ const groups=[group('tau-banking','t'),group('gaia2','g-new'),group('future-benchmark','f'),group('dabstep','d'),group('gaia2','g-old'),group('digbench','dig')];
+ assert.deepEqual(Array.from(context.overviewBaselineGroupOrder(groups),g=>g[0].run.id),['d','g-new','g-old','dig','t','f']);
 });
 const record = (id, kind, baseline, score, winner = 'result') => ({run:{id},optimization:{kind,baseline:'base',winner,candidates:[
  {id:'base',evaluations:{validation:{score:baseline}}}, {id:'result',evaluations:{validation:{score}}},
 ]}});
-test('live overview plots all three Tau AutoSaddler runs and Experimenter with their own baselines', () => {
+test('live overview plots the newest Tau AutoSaddler run and Experimenter with their own baselines', () => {
  const path=require('node:path'),root=path.join(__dirname,'../experiments/results');
  const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json')));
  const records=fs.readdirSync(path.join(root,'tau-banking')).map(name=>JSON.parse(fs.readFileSync(path.join(root,'tau-banking',name,'result.json'))));
  const promoted=new Set(overview.runs.filter(entry=>entry.promoted).map(entry=>entry.id));
  const selected=records.filter(record=>record.optimization&&promoted.has(record.run.id));
- const expected=['20261030T091808Z-d325ad76','20261103T105217Z-5a092706','20261110T184413Z-359bb860','20261118T130341Z-509ccf0a'];
+ const expected=['20261030T091808Z-d325ad76','20261118T130341Z-509ccf0a'];
  assert.deepEqual(selected.map(record=>record.run.id).sort(),expected);
  for(const record of selected)assert.ok(overview.subbenchmarks.some(entry=>entry.promoted&&entry.benchmark===record.run.benchmark&&entry.id===record.subbenchmark.id));
  const overrides=new Map(overview.comparisons.flatMap(group=>group.runs.map(id=>[id,{id:group.id,baseline:group.baseline,baselineMode:group.baseline_mode}])));
@@ -58,7 +62,7 @@ test('live overview plots all three Tau AutoSaddler runs and Experimenter with t
   const plot=context.overviewGraph(comparisons[0],value=>value*100);
   const points=plot.series.flatMap(series=>series.points);
   assert.deepEqual(Array.from(points,point=>point.id).sort(),expected);
-  assert.equal(plot.series.find(series=>series.kind==='autosaddler').points.length,3);
+  assert.equal(plot.series.find(series=>series.kind==='autosaddler').points.length,1);
   assert.equal(plot.series.find(series=>series.kind==='experimenter').points.length,1);
   for(const point of points){
    const record=records.find(record=>record.run.id===point.id);
@@ -66,25 +70,25 @@ test('live overview plots all three Tau AutoSaddler runs and Experimenter with t
    assert.equal(point.baseline,baseline.attempt_statistics?.mean??baseline.task_repeat_statistics?.mean??baseline.score);
    assert.ok(plot.marks.includes(`href="#run=${point.id}"`));
   }
-  assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,4);
+  assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,2);
  }
 });
-test('live overview includes the verified DiG Experimenter regression and standalone baseline', () => {
+test('live overview shows the newest DiG Experimenter (Astra Rationalizer) regression and standalone baseline', () => {
  const path=require('node:path'),root=path.join(__dirname,'../experiments/results');
  const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json')));
  const records=fs.readdirSync(path.join(root,'digbench')).map(name=>JSON.parse(fs.readFileSync(path.join(root,'digbench',name,'result.json'))));
  const promoted=new Set(overview.runs.filter(entry=>entry.promoted).map(entry=>entry.id));
  const selected=records.filter(record=>promoted.has(record.run.id));
- assert.deepEqual(selected.map(record=>record.run.id).sort(),['20261110T184148Z-47046b4a','20261110T184412Z-09a4681a']);
+ assert.deepEqual(selected.map(record=>record.run.id).sort(),['20261118T190314Z-39176354','20261125T103910Z-61a63baa']);
  const optimization=selected.find(record=>record.optimization);
  assert.ok(overview.subbenchmarks.some(entry=>entry.promoted&&entry.benchmark==='digbench'&&entry.id===optimization.subbenchmark.id));
  const comparisons=analysis.sharedOptimizationComparisons(selected,'test');
  assert.equal(comparisons.length,1);
  const approach=comparisons[0].approaches[0];
  assert.equal(approach.record,optimization);
- assert.equal(approach.candidate.id,'agent-23');
+ assert.equal(approach.candidate.id,'agent-4');
  assert.ok(approach.delta<0);
- assert.equal(approach.evaluation.error_count,11);
+ assert.equal(approach.evaluation.error_count,0);
  const plot=graph(selected,overview,'test');
  assert.ok(plot.marks.includes(`href="#run=${optimization.run.id}"`));
  assert.match(plot.marks,/attached-baseline/);

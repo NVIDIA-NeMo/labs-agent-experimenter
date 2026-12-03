@@ -6,7 +6,7 @@
     },
     {
       "id": "20261106T173351Z-71467b69",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261106T173356Z-e7efa852",
@@ -21,12 +21,16 @@
       "promoted": true
     },
     {
-      "id": "20261103T105005Z-9b6a315b",
+      "id": "20261123T160145Z-d874783b",
       "promoted": true
     },
     {
+      "id": "20261103T105005Z-9b6a315b",
+      "promoted": false
+    },
+    {
       "id": "20261103T105217Z-5a092706",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261029T172814Z-cdf6868c",
@@ -34,7 +38,7 @@
     },
     {
       "id": "20261030T110629Z-5523354d",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261030T091808Z-d325ad76",
@@ -46,7 +50,7 @@
     },
     {
       "id": "20261110T184413Z-359bb860",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261029T120650Z-c8be36dc",
@@ -254,10 +258,54 @@
     },
     {
       "id": "20261110T184148Z-47046b4a",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261110T184412Z-09a4681a",
+      "promoted": false
+    },
+    {
+      "id": "20261113T152541Z-5de7f684",
+      "promoted": true
+    },
+    {
+      "id": "20261116T163226Z-4b250497",
+      "promoted": true
+    },
+    {
+      "id": "20261118T093244Z-654fbfba",
+      "promoted": true
+    },
+    {
+      "id": "20261106T085400Z-cfbbe7c0",
+      "promoted": true
+    },
+    {
+      "id": "20261109T140133Z-567665d1",
+      "promoted": true
+    },
+    {
+      "id": "20261108T214422Z-68610fb5",
+      "promoted": true
+    },
+    {
+      "id": "20261111T091945Z-a65b488c",
+      "promoted": true
+    },
+    {
+      "id": "20261111T103432Z-a07fd4f9",
+      "promoted": true
+    },
+    {
+      "id": "20261112T110914Z-eaef2884",
+      "promoted": true
+    },
+    {
+      "id": "20261118T190314Z-39176354",
+      "promoted": true
+    },
+    {
+      "id": "20261125T103910Z-61a63baa",
       "promoted": true
     }
   ],
@@ -270,7 +318,7 @@
     {
       "benchmark": "dabstep",
       "id": "554ec06a50be94f0934a3bacb0a85f544782e3af4e7979de38b4bef907f149b9",
-      "promoted": false
+      "promoted": true
     },
     {
       "benchmark": "tau-banking",
@@ -333,10 +381,10 @@
       "id": "gaia2-langchain-blog-methods",
       "runs": [
         "20261106T165300Z-8cf415aa",
-        "20261106T173351Z-71467b69",
         "20261106T173356Z-e7efa852",
         "20261106T173403Z-0b1d2b19",
-        "20261115T230158Z-c1b28c8d"
+        "20261115T230158Z-c1b28c8d",
+        "20261123T160145Z-d874783b"
       ],
       "baseline": "20261106T165300Z-8cf415aa"
     },
@@ -344,28 +392,45 @@
       "id": "tau-banking-blog-methods",
       "runs": [
         "20261030T091808Z-d325ad76",
-        "20261103T105217Z-5a092706",
-        "20261110T184413Z-359bb860",
         "20261118T130341Z-509ccf0a"
       ],
       "baseline": "20261030T091808Z-d325ad76",
       "baseline_mode": "per-run"
+    },
+    {
+      "id": "dabstep-langchain-blog-methods",
+      "runs": [
+        "20261116T163226Z-4b250497",
+        "20261118T093244Z-654fbfba",
+        "20261109T140133Z-567665d1",
+        "20261108T214422Z-68610fb5",
+        "20261111T091945Z-a65b488c",
+        "20261111T103432Z-a07fd4f9",
+        "20261112T110914Z-eaef2884",
+        "20261113T152541Z-5de7f684",
+        "20261106T085400Z-cfbbe7c0"
+      ],
+      "baseline": "20261118T093244Z-654fbfba"
     }
   ],
   "measurement_groups": [
     {
-      "anchor": "20261030T091808Z-d325ad76",
+      "anchor": "20261118T093244Z-654fbfba",
       "baseline": [
-        "20261103T105005Z-9b6a315b",
-        "20261110T164021Z-daa0cef8"
+        "20261030T110629Z-5523354d"
       ],
       "optimization": [
-        "20261030T091808Z-d325ad76",
-        "20261103T105217Z-5a092706",
-        "20261110T184413Z-359bb860",
-        "20261118T130341Z-509ccf0a"
+        "20261116T163226Z-4b250497",
+        "20261118T093244Z-654fbfba",
+        "20261109T140133Z-567665d1",
+        "20261108T214422Z-68610fb5",
+        "20261111T091945Z-a65b488c",
+        "20261111T103432Z-a07fd4f9",
+        "20261112T110914Z-eaef2884",
+        "20261113T152541Z-5de7f684",
+        "20261106T085400Z-cfbbe7c0"
       ],
-      "note": "Three AutoSaddler optimizations and one Experimenter optimization. Each result retains its own recorded starting baseline; source revisions and baseline measurements differ between runs."
+      "note": "Three runs each of Experimenter, AutoSaddler and Codex Plain against one shared three-attempt baseline. The first Experimenter and AutoSaddler runs used an earlier Experimenter revision than their repeats. Points show each run; spread reflects run-to-run variation, not confidence intervals."
     }
   ],
   "publication_normalization": {

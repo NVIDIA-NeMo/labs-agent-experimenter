@@ -1410,7 +1410,7 @@ def test_build_dashboard_publishes_lazy_data(tmp_path: Path) -> None:
     assert "External SOTA references provide context only and are not directly comparable" in html
     assert "Gray dots: each run" not in html
     assert "Reference only: do not calculate or interpret a performance gap" in html
-    assert "DataSpace-Agent + Grok 4.5" in official
+    assert "Claude Opus 4.6 (high) + OpenClaw 2026.4.1" in official
     assert "NVIDIA KGMON (NeMo Agent Toolkit) Data Explorer" in official
     assert "https://huggingface.co/spaces/adyen/DABstep" in official
     assert 'id="model-summary-rows"' in html

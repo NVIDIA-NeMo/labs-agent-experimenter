@@ -14,18 +14,6 @@
       "source_url": "https://huggingface.co/spaces/meta-agents-research-environments/leaderboard"
     },
     {
-      "benchmark": "dataspace",
-      "benchmark_label": "DataSpace",
-      "version": "1.0",
-      "score": 0.6634,
-      "metric": "Accuracy",
-      "scope": "Full benchmark · 410 tasks",
-      "leader": "DataSpace-Agent + Grok 4.5",
-      "snapshot": "Official leaderboard · checked September 2026",
-      "source_label": "DataSpace leaderboard",
-      "source_url": "https://dataspace-bench.github.io/"
-    },
-    {
       "benchmark": "digbench",
       "benchmark_label": "DiG-bench",
       "version": "1.0",
@@ -38,8 +26,8 @@
       "source_url": "https://digbench.ai/"
     },
     {
-      "benchmark": "tau2-bench",
-      "benchmark_label": "Tau-bench",
+      "benchmark": "tau-banking",
+      "benchmark_label": "Tau Banking",
       "version": "1.0.1",
       "score": 0.5515463917525774,
       "metric": "Pass^1",
@@ -48,18 +36,6 @@
       "snapshot": "Official leaderboard · checked September 2026",
       "source_label": "Tau-bench core leaderboard",
       "source_url": "https://taubench.com/leaderboard?benchmark=core"
-    },
-    {
-      "benchmark": "terminal-bench-ii",
-      "benchmark_label": "Terminal Bench II",
-      "version": "2.0",
-      "score": 0.847,
-      "metric": "Resolution rate",
-      "scope": "Official 89-task leaderboard · rank-one entry marked unverified",
-      "leader": "GPT-5.5 + NexAU-AHE",
-      "snapshot": "Official leaderboard · checked September 2026",
-      "source_label": "Terminal-Bench 2.0 leaderboard",
-      "source_url": "https://www.tbench.ai/?version=2.0"
     },
     {
       "benchmark": "dabstep",

@@ -219,11 +219,14 @@ function newestSubmissionFirst(a,b){
  return first===second?a.run.id.localeCompare(b.run.id):first>second?-1:1;
 }
 function comparisonRecord(comparison){return [...comparison.members].sort(newestSubmissionFirst)[0]||comparison.representative;}
+const overviewFamilyOrder=['dabstep','gaia2','digbench','tau2-bench','tau-banking','terminal-bench-ii','dataspace'];
+function overviewFamilyRank(name){const index=overviewFamilyOrder.indexOf(name);return index<0?overviewFamilyOrder.length:index;}
 function overviewComparisonOrder(a,b){
- const order=['dabstep','gaia2','digbench','tau2-bench','tau-banking','terminal-bench-ii','dataspace'];
- const rank=comparison=>{const index=order.indexOf(family(comparison.representative));return index<0?order.length:index;};
- return rank(a)-rank(b)||newestSubmissionFirst(comparisonRecord(a),comparisonRecord(b));
+ return overviewFamilyRank(family(a.representative))-overviewFamilyRank(family(b.representative))||newestSubmissionFirst(comparisonRecord(a),comparisonRecord(b));
 }
+// Baseline groups follow the optimization comparisons' benchmark order; the stable sort
+// keeps their existing newest-first order within one benchmark.
+function overviewBaselineGroupOrder(groups){return [...groups].sort((a,b)=>overviewFamilyRank(family(a[0]))-overviewFamilyRank(family(b[0])));}
 function approachMarker(kind){return kind==='coding-agent-control'?'codex-marker':kind==='experimenter-codex'?'experimenter-codex-marker':kind==='experimenter'?'experimenter-marker':kind==='autosaddler'?'autosaddler-marker':'winner-marker';}
 function baselineMarker(family){return family?.includes('langchain')?'langchain-baseline-marker':family?.includes('nooa')?'nooa-baseline-marker':'baseline-marker';}
 function baselineFamilyLabel(family){return family?.includes('langchain')?'LangChain':family?.includes('nooa')?'NOOA':family||'baseline';}
@@ -403,7 +406,7 @@ function renderBaselineChart(){
  const position=value=>(value-low)/(high-low)*100;
  const axis=Array.from({length:5},(_,index)=>`<span style="left:${index*25}%">${pct(low+(high-low)*index/4).replace(/\.00%$/,'%')}</span>`).join('');
  $('baseline-chart-note').textContent=`${scoreSplit()==='validation'?'Validation':'Test'} · ${zoom?'Zoomed · ':''}${pct(low)}–${pct(high)} · recorded / expected trials`;
- $('overview-baselines').innerHTML=[...grouped.values()].map(runs=>{
+ $('overview-baselines').innerHTML=overviewBaselineGroupOrder(grouped.values()).map(runs=>{
   const first=runs[0];
   return `<section class="baseline-group"><h3>${esc(name(family(first)))} <span>${esc(subName(first))}</span></h3><p>${esc(subLabel(first))} · ${esc(first.subbenchmark.id.slice(0,8))}</p><div class="baseline-axis" aria-hidden="true"><span>Model</span><span class="baseline-axis-track">${axis}</span><span>Score</span><span>Trials</span></div>`+runs.map(r=>{
    const e=performance(r).before,score=e?.score,date=submissionDate(r),tasks=e?.tasks||[];
