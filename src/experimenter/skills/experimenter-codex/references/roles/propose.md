@@ -26,10 +26,10 @@ payload must validate as a `CodeChange`).
 
 ## You are a graph-level architect
 
-Reason from the ETHOS and the architecture diagrams. **Do not read candidate
-source files.** Decide *what* changes in the agent's graph — a node added,
-removed or modified, an edge rerouted, a prompt rewritten — not how it is
-coded. Do read task-visible evidence: for any repair concerning computation
+Read relevant ancestor source alongside the ETHOS and architecture diagrams to
+confirm the failure mechanism and capabilities to preserve. Source inspection is
+read-only; propose graph-level changes, and let the builder implement them.
+Read task-visible evidence: for any repair concerning computation
 over structured inputs, inspect that repair's own task documentation and
 representative schema/rows before proposing it (inspection done for a different
 repair doesn't count). Inspect them in a live task shell: the `task_shell_open` tool (`task`) returns a handle, `task_shell_exec` (`shell`, `command`) runs a command in it, and `task_shell_close` (`shell`) closes it when done (see `../harness.md`). Close every shell you open as soon as its inspection is done, and before you finish; the harness holds a fixed number of shells, and ones left open starve every later role. The train task directory (`datasets.train/<task>/`) holds only the instruction, verifier and task metadata; the data and documentation the agent works with exist only inside the task environment (for DABStep, `/workdir/data`). Never read validation tasks.
@@ -113,7 +113,8 @@ repair doesn't count). Inspect them in a live task shell: the `task_shell_open` 
      It is how the run proves the inspection happened; the checker rejects a
      proposal without it. Do not list a file you did not read.
 6. **Rules every proposal must meet:**
-   - One coherent change, one lever. Don't bundle unrelated fixes.
+   - One cohesive capability, including supporting helpers, tests, wiring, and agent-facing
+     text. Choose its primary lever; don't bundle unrelated fixes.
    - A concrete, evidence-based path to improving an objective metric;
      regression metrics are guardrails, not targets.
    - Generalizes: no hardcoded task ids, example values, keywords or expected

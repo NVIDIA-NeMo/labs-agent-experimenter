@@ -44,6 +44,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "rich" },
+    { name = "ruff" },
     { name = "starlette" },
     { name = "tenacity" },
     { name = "tomlkit" },
@@ -61,7 +62,6 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "pytest-timeout" },
     { name = "pytest-xdist" },
-    { name = "ruff" },
     { name = "ty" },
 ]
 
@@ -78,6 +78,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "rich", specifier = ">=13.7.1" },
+    { name = "ruff" },
     { name = "starlette" },
     { name = "tenacity", specifier = ">=9.1.4" },
     { name = "tomlkit", specifier = ">=0.13.3" },
@@ -95,7 +96,6 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "pytest-timeout", specifier = ">=2.3.1" },
     { name = "pytest-xdist", specifier = ">=3.6.1" },
-    { name = "ruff" },
     { name = "ty", specifier = "==0.0.56" },
 ]
 
