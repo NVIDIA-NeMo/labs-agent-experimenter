@@ -1,4 +1,8 @@
 {
+  "cve-analysis": {
+    "6a5c9594c8acc4fd03f6be7a0cff7eee5fc0ff80ac6810a11c7bd32b23126d2b": "Reviewed 79-case split",
+    "6f7593a32017b3a22202f16c7d4cafe5d2df7dfb6a93febbc120681f7188b112": "Original 85-case split"
+  },
   "digbench": {
     "fbc4133f5fad7d960a3179da18ed7afe9a838c2251d35b4d41ef4fbcdaaa9f23": "Full DIG-bench v1 split"
   },

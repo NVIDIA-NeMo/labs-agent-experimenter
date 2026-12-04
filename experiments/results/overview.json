@@ -95,6 +95,14 @@
     {
       "id": "20261125T103910Z-61a63baa",
       "promoted": true
+    },
+    {
+      "id": "20261029T120650Z-c8be36dc",
+      "promoted": false
+    },
+    {
+      "id": "20261029T172814Z-cdf6868c",
+      "promoted": false
     }
   ],
   "subbenchmarks": [
@@ -117,6 +125,16 @@
       "benchmark": "gaia2",
       "id": "3b8c0bbdcbc0b8d726cee4cbdece31c4388b69ffacac93d5b74f5f4697a21aad",
       "promoted": true
+    },
+    {
+      "benchmark": "cve-analysis",
+      "id": "6a5c9594c8acc4fd03f6be7a0cff7eee5fc0ff80ac6810a11c7bd32b23126d2b",
+      "promoted": false
+    },
+    {
+      "benchmark": "cve-analysis",
+      "id": "6f7593a32017b3a22202f16c7d4cafe5d2df7dfb6a93febbc120681f7188b112",
+      "promoted": false
     }
   ],
   "comparisons": [
