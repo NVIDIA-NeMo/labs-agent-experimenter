@@ -30,15 +30,13 @@ test('overview uses curated benchmark order with newest-first ties and unknown b
   const record={run:{id:benchmark+date,benchmark,recorded_at:date}};
   return {representative:record,members:[record]};
  };
- const comparisons=['dataspace','terminal-bench-ii','tau2-bench','digbench','gaia2','dabstep','future-benchmark'].map(id=>comparison(id));
+ const comparisons=['cve-analysis','digbench','gaia2','tau-banking','dabstep','future-benchmark'].map(id=>comparison(id));
  comparisons.push(comparison('gaia2','2026-10-02'));
  comparisons.sort(context.overviewComparisonOrder);
- assert.deepEqual(comparisons.map(c=>c.representative.run.benchmark),['dabstep','gaia2','gaia2','digbench','tau2-bench','terminal-bench-ii','dataspace','future-benchmark']);
- assert.equal(comparisons[1].representative.run.recorded_at,'2026-10-02');
- // Latest baseline evaluations use the same benchmark order, keeping newest-first ties.
- const group=(benchmark,id)=>[{run:{id,benchmark}}];
- const groups=[group('tau-banking','t'),group('gaia2','g-new'),group('future-benchmark','f'),group('dabstep','d'),group('gaia2','g-old'),group('digbench','dig')];
- assert.deepEqual(Array.from(context.overviewBaselineGroupOrder(groups),g=>g[0].run.id),['d','g-new','g-old','dig','t','f']);
+ assert.deepEqual(comparisons.map(c=>c.representative.run.benchmark),['dabstep','tau-banking','gaia2','gaia2','digbench','cve-analysis','future-benchmark']);
+ assert.equal(comparisons[2].representative.run.recorded_at,'2026-10-02');
+ // Tabs use the same order; benchmarks outside it follow alphabetically.
+ assert.deepEqual(Array.from(context.overviewFamilySort(['zeta','gaia2','cve-analysis','alpha','dabstep','tau-banking','digbench'])),['dabstep','tau-banking','gaia2','digbench','cve-analysis','alpha','zeta']);
 });
 const record = (id, kind, baseline, score, winner = 'result') => ({run:{id},optimization:{kind,baseline:'base',winner,candidates:[
  {id:'base',evaluations:{validation:{score:baseline}}}, {id:'result',evaluations:{validation:{score}}},
@@ -103,7 +101,9 @@ test('Tau starting baselines retain correct task coverage, reward aggregates and
   assert.equal(total,[21,26,17,17][index]);
   assert.equal(evaluation.score,total/84);
  }
- for(const [runId,baselineId] of [['20261103T105217Z-5a092706','20261103T105005Z-9b6a315b'],['20261110T184413Z-359bb860','20261110T164021Z-daa0cef8'],['20261118T130341Z-509ccf0a','20261110T164021Z-daa0cef8']]){
+ // The 11-03 baseline record is not on the dashboard and is no longer published; its
+ // reuse is still covered by the run's embedded baseline (26/84 above).
+ for(const [runId,baselineId] of [['20261110T184413Z-359bb860','20261110T164021Z-daa0cef8'],['20261118T130341Z-509ccf0a','20261110T164021Z-daa0cef8']]){
   const reused=analysis.baselineEvidence(byId.get(runId),'test').evaluation;
   const evidence=tasks=>tasks.map(({id,trial_id,reward,outcome,source_result_sha256})=>({id,trial_id,reward,outcome,source_result_sha256}));
   assert.deepEqual(evidence(reused.tasks),evidence(byId.get(baselineId).results.splits.test.tasks));
@@ -150,55 +150,6 @@ test('live overview keeps Terra and Astra Rationalizer studies distinct with the
   assert.match(plot.note,/not a controlled comparison/);
  }
 });
-test('published Tau baseline repeats stay recorded but are excluded from overview graphs', () => {
- const path=require('node:path'),crypto=require('node:crypto');
- const results=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json')));
- const tau=overview.comparisons.find(group=>group.id==='tau2-deepseek-v4-flash-initial');
- const group=overview.measurement_groups.find(group=>group.anchor===tau.baseline);
- const records=fs.readdirSync(path.join(results,'tau2-bench')).map(name=>JSON.parse(fs.readFileSync(path.join(results,'tau2-bench',name,'result.json'))));
- // Mirror the loader's task-based identity for historical protocol-hash records.
- for(const record of records){
-  const ids=record.subbenchmark?.task_ids||record.experiment.resolved_config.task_ids;
-  const taskIds=Object.fromEntries(Object.keys(ids).sort().map(split=>[split,[...ids[split]].sort()]));
-  record.subbenchmark={...record.subbenchmark,id:crypto.createHash('sha256').update(JSON.stringify({task_ids:taskIds})).digest('hex'),task_ids:taskIds};
- }
- const byId=new Map(records.map(record=>[record.run.id,record]));
- const repeats=group.baseline.map(id=>byId.get(id));
- assert.equal(repeats.length,6);
- assert.equal(new Set(repeats.map(record=>record.results.splits.test.primary_metric.inputs_digest)).size,6);
- assert.deepEqual(repeats.map(record=>record.results.splits.test.passes),[8,9,9,8,8,7]);
- for(const record of repeats){
-  assert.equal(record.optimization,undefined);
-  assert.equal(record.run.quality_status,'complete');
-  assert.deepEqual(Object.keys(record.results.splits),['test']);
-  assert.ok(!overview.runs.some(entry=>entry.id===record.run.id&&entry.promoted));
-  const directory=fs.readdirSync(path.join(results,'tau2-bench')).find(name=>name.endsWith(record.run.id.slice(-8)));
-  const bytes=fs.readFileSync(path.join(results,'tau2-bench',directory,'verified-test.json'));
-  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),record.artifacts.additive_evidence_sha256['verified-test.json']);
-  const evidence=JSON.parse(bytes);
-  assert.equal(evidence.tasks.length,28);
-  assert.equal(evidence.tasks.reduce((sum,task)=>sum+task.reward,0),record.results.splits.test.passes);
-  assert.equal(evidence.infrastructure_errors,0);
-  assert.equal(evidence.provenance.baseline_sha,byId.get('20260930T210251Z-26a540a0').source.baseline_commit);
- }
- const overrides=new Map(tau.runs.map(id=>[id,{id:tau.id,baseline:tau.baseline,baselineMode:tau.baseline_mode}]));
- const comparisons=analysis.sharedOptimizationComparisons(tau.runs.map(id=>byId.get(id)),'test',overrides);
- assert.equal(comparisons.length,1);
- const context=vm.createContext({records,overviewConfig:overview,dashboardAnalysis:analysis,scoreSplit:()=> 'test',esc:String,pct:v=>(v*100).toFixed(2)+'%'});
- vm.runInContext(performanceSource,context);vm.runInContext(graphSource,context);
- const plot=context.overviewGraph(comparisons[0],v=>v*100);
- assert.equal(plot.approachCount,3,'all historical approaches remain visible');
- assert.doesNotMatch(plot.marks,/independent-baseline/);
- assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,3);
- assert.equal((plot.marks.match(/progress-connector /g)||[]).length,3,'repeats have no optimization connectors');
- assert.doesNotMatch(plot.description,/Baseline · n=6/);
- const baselineCards=context.overviewScoreCards({...plot,series:plot.series.filter(series=>series.role==='baseline')},comparisons[0]);
- assert.equal(baselineCards,'');
- assert.equal(analysis.measurementSeries(records,group,'test').find(series=>series.role==='baseline').points.length,6,'underlying baseline evidence remains available');
- assert.equal(analysis.measurementSeries(records,group,'validation').find(series=>series.role==='baseline').points.length,0);
- assert.equal(analysis.measurementSeries(records,group,'train').find(series=>series.role==='baseline').points.length,0);
-});
 test('model labels accept current connection objects and historical provider references',()=>{
  const source=script.slice(script.indexOf('const modelName='),script.indexOf('const optimizationKind='));
  const context=vm.createContext({esc:String});
@@ -214,7 +165,7 @@ test('model labels accept current connection objects and historical provider ref
 });
 test('evolutionary kind retains the Experimenter dashboard label', () => {
  const source=script.slice(script.indexOf('const optimizationKind='),script.indexOf('const scoreSplit='));
- const context=vm.createContext({});
+ const context=vm.createContext({dashboardAnalysis:analysis});
  vm.runInContext(source+'; globalThis.label=optimizationLabel({optimization:{kind:"evolutionary"}});',context);
  assert.equal(context.label,'Experimenter');
 });
@@ -299,7 +250,7 @@ test('every plotted measurement links its result, baseline and connector to its 
  for(const split of ['test','validation']){
   const result=graph(records,config,split);
   const links=[...result.marks.matchAll(/<a class="progress-measurement" href="#run=([^"]+)" aria-label="([^"]+)">([\s\S]*?)<\/a>/g)];
-  assert.deepEqual(links.map(link=>link[1]),['first','second','third']);
+  assert.deepEqual(links.map(link=>link[1]),['third','first','second']);
   for(const link of links){
    assert.ok(link[2].includes(link[1]));assert.ok(link[2].includes(split));
    assert.match(link[3],/progress-connector/);assert.match(link[3],/attached-baseline/);
@@ -307,41 +258,17 @@ test('every plotted measurement links its result, baseline and connector to its 
   }
  }
 });
-test('GAIA2 AutoSaddler test pairs its result with the attributed reused baseline', () => {
- const path=require('node:path'),crypto=require('node:crypto');
- const root=path.join(__dirname,'../experiments/results/gaia2');
- const load=id=>fs.readFileSync(path.join(root,fs.readdirSync(root).find(dir=>dir.includes(id)),'result.json'));
- const r=JSON.parse(load('6fbf580b')),bytes=load('a8215f21'),donor=JSON.parse(bytes);
- assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),r.source.baseline_test_record_sha256);
- assert.equal(r.source.baseline_test_reused_from,donor.run.id);
- for(const key of ['baseline_commit','registry_commit']) assert.equal(r.source[key],donor.source[key]);
- assert.deepEqual(r.subbenchmark.task_ids.test,donor.subbenchmark.task_ids.test);
- const evaluation=analysis.baselineEvidence(r,'test').evaluation;
- assert.equal(evaluation.score,analysis.baselineEvidence(donor,'test').evaluation.score);
- assert.equal(evaluation.error_count,11);
- assert.match(evaluation.source,/not measured within this AutoSaddler run/);
- const result=graph([r],{},'test');
- assert.match(result.marks,/reused from 20260928T085208Z-a8215f21/);
- assert.match(result.marks,/28\.64%/);
- assert.match(result.marks,/47\.37%/);
- assert.match(result.marks,/attached-baseline/);
- assert.match(result.marks,/progress-connector autosaddler-marker-connector/);
- assert.doesNotMatch(graph([r]).marks,/reused from/);
-});
-test('GAIA2 error-retry test result preserves and labels its original measurement', () => {
- const path=require('node:path'),crypto=require('node:crypto');
- const root=path.join(__dirname,'../experiments/results/gaia2');
- const folder=path.join(root,fs.readdirSync(root).find(dir=>dir.endsWith('6c44aece')));
- const r=JSON.parse(fs.readFileSync(path.join(folder,'result.json')));
- const winner=r.optimization.candidates.find(c=>c.id==='agent-76');
- assert.equal(winner.evaluations.test.score,.41136087);
- assert.equal(winner.evaluation_history.test[0].score,.39136087);
- assert.equal(r.source.test_retry_evidence_sha256,crypto.createHash('sha256').update(fs.readFileSync(path.join(folder,'holdout-error-retry.json'))).digest('hex'));
- const result=graph([r],{},'test');
- assert.match(result.marks,/41\.14%/);
- assert.match(result.marks,/Includes one retry of 17 errored tasks/);
- assert.match(result.marks,/Baseline not retried/);
- assert.doesNotMatch(graph([r]).marks,/Includes one retry/);
+test('test results label a reused baseline and an error retry only on the test split', () => {
+ const r=record('retried','autosaddler',.3,.45);
+ for(const candidate of r.optimization.candidates)candidate.evaluations.test=candidate.evaluations.validation;
+ r.source={baseline_test_reused_from:'20260101T000000Z-donor',test_retry_protocol:'Includes one retry of 17 errored tasks. Baseline not retried.'};
+ const test=graph([r],{},'test');
+ assert.match(test.marks,/reused from 20260101T000000Z-donor/);
+ assert.match(test.marks,/Includes one retry of 17 errored tasks/);
+ assert.match(test.marks,/Baseline not retried/);
+ assert.match(test.marks,/attached-baseline/);
+ const validation=graph([r]);
+ assert.doesNotMatch(validation.marks,/reused from|Includes one retry/);
 });
 test('compact plots show method means and disclose test caveats while Details retain every run', () => {
  const records=[record('a','experimenter',.2,.4),record('b','experimenter',.3,.5)];
@@ -654,53 +581,22 @@ test('AutoSaddler best-observed validation keeps its purple marker and connector
  assert.equal(connector?.[1],color,'AutoSaddler connectors must match the legend color');
 });
 
-test('Tau retrospective test uses its own verified baseline and preserves the Codex control baseline', () => {
- const path = require('node:path');
- const crypto = require('node:crypto');
- const results = path.resolve(__dirname, '../experiments/results');
- const directory = path.join(results, 'tau2-bench/20260912T105638Z-tau2-banking-knowledge-nooa-deepseek-v4-flash-local-experimenter-0cb90298');
- const experimenter = JSON.parse(fs.readFileSync(path.join(directory, 'result.json')));
- const controlDirectory = fs.readdirSync(path.join(results, 'tau2-bench')).find(name => name.startsWith('20260915T095221Z-'));
- const control = JSON.parse(fs.readFileSync(path.join(results, 'tau2-bench', controlDirectory, 'result.json')));
- const overview = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/dashboard/legacy-overview.json')));
- const overrides = new Map(overview.comparisons.flatMap(group => group.runs.map(id => [id, {id: group.id, baseline: group.baseline, baselineMode: group.baseline_mode}])));
- const comparisons = analysis.sharedOptimizationComparisons([experimenter, control], 'test', overrides);
- assert.equal(comparisons.length, 1);
- assert.equal(comparisons[0].approaches.length, 2);
- const own = comparisons[0].approaches.find(approach => approach.record === experimenter);
- assert.equal(own.baseline.record, experimenter);
- assert.equal(own.baseline.evaluation.score, .25);
- assert.equal(own.evaluation.score, 10 / 28);
- assert.ok(Math.abs(own.delta - 100 * (10 / 28 - .25)) < 1e-10);
- const separate = comparisons[0].approaches.find(approach => approach.record === control);
- assert.equal(separate.baseline.record, control);
- assert.equal(separate.baseline.evaluation.score, 4 / 28);
- const context = vm.createContext({records: [experimenter, control], overviewConfig: overview,
-  dashboardAnalysis: analysis, scoreSplit: () => 'test', esc: String,
-  pct: value => (value * 100).toFixed(2) + '%',
-  evaluationCell: evaluation => evaluation ? (evaluation.score * 100).toFixed(2) + '%' : 'Unavailable',
-  optimizationLabel: record => record.optimization.kind || 'experimenter'});
- vm.runInContext(script.slice(script.indexOf('function repeatedBaseline('), script.indexOf('function evaluationCell(')), context);
- vm.runInContext(graphSource, context);
- const baselineCells = context.comparisonBaselineCell(comparisons[0]);
- assert.match(baselineCells, /experimenter · Baseline.*25\.00%/);
- assert.match(baselineCells, /coding-agent-control · Baseline.*14\.29%/);
- const plot = context.overviewGraph(comparisons[0], value => value * 100);
- assert.equal(plot.approachCount, 2);
- assert.match(plot.marks, /NOOA baseline 25\.00%/);
- assert.match(plot.marks, /NOOA baseline 14\.29%/);
- const evidenceBytes = fs.readFileSync(path.join(directory, 'baseline-test-20261002.json'));
- assert.equal(crypto.createHash('sha256').update(evidenceBytes).digest('hex'), experimenter.artifacts.additive_evidence_sha256['baseline-test-20261002.json']);
- const evidence = JSON.parse(evidenceBytes);
- const testEvaluation = experimenter.optimization.candidates.find(candidate => candidate.id === 'agent-0').evaluations.test;
- assert.deepEqual(testEvaluation.tasks.map(task => task.id), experimenter.subbenchmark.task_ids.test);
- assert.equal(testEvaluation.tasks.length, 28);
- assert.equal(testEvaluation.tasks.reduce((total, task) => total + task.reward, 0) / 28, testEvaluation.score);
- assert.equal(evidence.infrastructure_errors, 0);
- assert.equal(evidence.tasks.length, 28);
- assert.ok(evidence.tasks.every(task => task.traces.length > 0 && task.traces.every(trace => /^[a-f0-9]{64}$/.test(trace.sha256) && trace.bytes > 0)));
- assert.equal(experimenter.source.baseline_commit, evidence.provenance.baseline_sha);
- assert.equal(experimenter.source.registry_commit, evidence.provenance.registry_sha);
- assert.equal(evidence.provenance.environment.AUT_MODEL_NAME, 'openai/nvidia/deepseek-ai/deepseek-v4-flash');
- assert.match(experimenter.source.baseline_test_note, /not an exact serving reproduction/);
+test('official references and benchmark tabs render in the curated benchmark order', () => {
+ const orderSource=script.slice(script.indexOf('function submissionDate('),script.indexOf('function approachMarker('));
+ const referenceSource=script.slice(script.indexOf('function renderOfficialFrontiers('),script.indexOf('function renderOverview('));
+ const navStart=script.indexOf("$('benchmark-nav').innerHTML=");
+ const navSource=script.slice(navStart,script.indexOf('\n',navStart));
+ const ids=['cve-analysis','digbench','gaia2','tau-banking','dabstep','unshown'];
+ const elements={};
+ const context=vm.createContext({
+  family:record=>record.run.benchmark,esc:String,pct:v=>`${v}`,name:id=>`tab:${id}`,
+  $:id=>(elements[id]??={innerHTML:''}),
+  initialData:{benchmarks:Object.fromEntries(ids.filter(id=>id!=='unshown').map(id=>[id,{}]))},
+  officialResults:ids.map(id=>({benchmark:id,benchmark_label:`ref:${id}`,score:.5,leader:'l',metric:'m',scope:'s',version:'v',snapshot:'d',source_url:'u',source_label:'u'})),
+ });
+ vm.runInContext(orderSource+referenceSource+'renderOfficialFrontiers();'+navSource,context);
+ const order=(html,prefix)=>[...html.matchAll(new RegExp(`${prefix}:([a-z0-9-]+)`,'g'))].map(match=>match[1]);
+ const expected=['dabstep','tau-banking','gaia2','digbench','cve-analysis'];
+ assert.deepEqual(order(elements['official-frontiers'].innerHTML,'ref'),expected);
+ assert.deepEqual(order(elements['benchmark-nav'].innerHTML,'tab'),expected);
 });

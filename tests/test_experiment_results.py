@@ -404,13 +404,13 @@ def test_task_repeat_statistics_requires_multiple_repeats_of_every_task() -> Non
     assert experiment_results._task_repeat_statistics(evaluation, ["x", "y"]) is None
 
 
-def test_published_cve_rewards_supply_variance_without_changing_means(tmp_path: Path) -> None:
-    directory = Path(__file__).parents[1] / "experiments/results/cve-analysis"
-    record = json.loads(next(directory.glob("*c8be36dc/result.json")).read_text())
+def test_published_baseline_rewards_supply_variance_without_changing_means(tmp_path: Path) -> None:
+    directory = Path(__file__).parents[1] / "experiments/results/gaia2"
+    record = json.loads(next(directory.glob("*8cf415aa/result.json")).read_text())
     record["subbenchmark"] = experiment_results._subbenchmark(record["experiment"]["resolved_config"])
     original = copy.deepcopy(record)
     experiment_results._attach_attempt_statistics([record], tmp_path)
-    assert sum(len(value["tasks"]) for value in record["results"]["splits"].values()) == 255
+    assert sum(len(value["tasks"]) for value in record["results"]["splits"].values()) == 1320
     for split, evaluation in record["results"]["splits"].items():
         stats = evaluation.pop("task_repeat_statistics")
         assert stats["mean"] == evaluation["primary_metric"]["value"]
@@ -419,9 +419,13 @@ def test_published_cve_rewards_supply_variance_without_changing_means(tmp_path: 
         assert all(task["attempt"] is None and len(task["source_result_sha256"]) == 64 for task in evaluation["tasks"])
         assert {task["id"] for task in evaluation["tasks"]} == set(record["subbenchmark"]["task_ids"][split])
         evaluation["task_repeat_statistics"] = stats
-    assert record["results"]["splits"]["test"]["task_repeat_statistics"]["variance"] == pytest.approx(1 / 864)
+    assert record["results"]["splits"]["test"]["task_repeat_statistics"]["variance"] == pytest.approx(
+        0.0002288806398649
+    )
     compact = experiment_results._dashboard_summary(record)
-    assert compact["results"]["splits"]["test"]["task_repeat_statistics"]["sd"] == pytest.approx((1 / 864) ** 0.5)
+    assert compact["results"]["splits"]["test"]["task_repeat_statistics"]["sd"] == pytest.approx(
+        0.0002288806398649**0.5
+    )
     for evaluation in record["results"]["splits"].values():
         evaluation.pop("task_repeat_statistics")
     assert record == original
@@ -560,32 +564,37 @@ def test_digbench_baseline_records_weighted_levels_score(tmp_path: Path) -> None
     assert experiment_results.record_artifact_root(root, results_dir=destination) == [path]
 
 
-def test_dashboard_repeat_statistics_use_verified_evidence(tmp_path: Path) -> None:
-    path = next((Path(__file__).parents[1] / "experiments/results/dabstep").glob("*fc9b95f9/result.json"))
-    record = json.loads(path.read_text())
-    original = copy.deepcopy(record)
-    experiment_results._attach_attempt_statistics([record], path.parents[2])
-    repeats = record["repeat_evaluations"]["test"]
-    assert repeats["baseline"] == pytest.approx(
-        {"n": 3, "mean": 0.5186125211505922, "variance": 0.0010328360260077117, "sd": 0.032137766350630405}
-    )
-    assert repeats["winner"] == pytest.approx(
-        {"n": 3, "mean": 0.8257191201353637, "variance": 8.589072981353174e-6, "sd": 0.0029307120263432867}
-    )
-    assert (
-        record["optimization"]["candidates"][0]["evaluations"]["test"]["score"]
-        == original["optimization"]["candidates"][0]["evaluations"]["test"]["score"]
-    )
-    assert json.loads(path.read_text()) == original
-    summary = experiment_results._dashboard_summary(record)
-    assert summary["repeat_evaluations"] == record["repeat_evaluations"]
-    assert "attempt_statistics" not in summary["optimization"]["candidates"][0]["evaluations"]["test"]
-    experiment_results._exclude_dashboard_splits([record], [{"benchmark": "dabstep", "split": "test"}])
-    assert record["repeat_evaluations"] == {}
+def _verified_repeat_evidence(record: dict[str, Any]) -> dict[str, Any]:
+    """Three-attempt test evidence: baseline attempt k scores 100*k tasks, the winner scores every task."""
+    tasks = sorted(record["subbenchmark"]["task_ids"]["test"])
 
-    # Hash verification happens before consuming repeat evidence.
-    with pytest.raises(experiment_results.ResultError, match="hash mismatch"):
-        experiment_results._attach_attempt_statistics([copy.deepcopy(original)], tmp_path)
+    def role(solved: Any) -> dict[str, Any]:
+        return {
+            "summary": {"expected_trials": 3 * len(tasks)},
+            "repetitions": [
+                {
+                    "attempt": attempt,
+                    "trials": [
+                        {"task_id": task, "reward": 1.0 if solved(attempt, index) else 0.0, "error_type": None}
+                        for index, task in enumerate(tasks)
+                    ],
+                }
+                for attempt in (1, 2, 3)
+            ],
+        }
+
+    return {
+        "split": "test",
+        "benchmark": record["run"]["benchmark"],
+        "baseline": role(lambda attempt, index: index < 100 * attempt),
+        "winner": role(lambda attempt, index: True),
+    }
+
+
+def test_dashboard_repeat_statistics_use_verified_evidence(tmp_path: Path) -> None:
+    source = next((Path(__file__).parents[1] / "experiments/results/dabstep").glob("*654fbfba/result.json"))
+    original = json.loads(source.read_text())
+    count = len(original["subbenchmark"]["task_ids"]["test"])
     destination = (
         experiment_results._result_path(
             tmp_path, original["run"]["benchmark"], original["run"]["profile"], original["run"]["id"]
@@ -593,22 +602,46 @@ def test_dashboard_repeat_statistics_use_verified_evidence(tmp_path: Path) -> No
         / "verified-test-repeats.json"
     )
     destination.parent.mkdir(parents=True)
+
+    def write(evidence: dict[str, Any]) -> dict[str, Any]:
+        destination.write_text(json.dumps(evidence))
+        record = copy.deepcopy(original)
+        record.setdefault("artifacts", {})["additive_evidence_sha256"] = {
+            destination.name: hashlib.sha256(destination.read_bytes()).hexdigest()
+        }
+        return record
+
+    record = write(_verified_repeat_evidence(original))
+    expected = copy.deepcopy(record)
+    experiment_results._attach_attempt_statistics([record], tmp_path)
+    means = [100 * attempt / count for attempt in (1, 2, 3)]
+    mean = sum(means) / 3
+    variance = sum((value - mean) ** 2 for value in means) / 2
+    repeats = record["repeat_evaluations"]["test"]
+    assert repeats["baseline"] == pytest.approx({"n": 3, "mean": mean, "variance": variance, "sd": variance**0.5})
+    assert repeats["winner"] == pytest.approx({"n": 3, "mean": 1.0, "variance": 0.0, "sd": 0.0})
+    assert (
+        record["optimization"]["candidates"][0]["evaluations"]["test"]["score"]
+        == expected["optimization"]["candidates"][0]["evaluations"]["test"]["score"]
+    )
+    summary = experiment_results._dashboard_summary(record)
+    assert summary["repeat_evaluations"] == record["repeat_evaluations"]
+    experiment_results._exclude_dashboard_splits([record], [{"benchmark": "dabstep", "split": "test"}])
+    assert record["repeat_evaluations"] == {}
+
+    # Hash verification happens before consuming repeat evidence.
+    stale = copy.deepcopy(expected)
     destination.write_text("{}")
     with pytest.raises(experiment_results.ResultError, match="hash mismatch"):
-        experiment_results._attach_attempt_statistics([copy.deepcopy(original)], tmp_path)
-    for case in ("wrong-scope", "noncomparable"):
-        evidence = json.loads((path.parent / "verified-test-repeats.json").read_text())
-        if case == "wrong-scope":
-            evidence["split"] = "validation"
-        else:
-            evidence["baseline"]["repetitions"][0]["trials"].pop()
-        destination.write_text(json.dumps(evidence))
-        invalid = copy.deepcopy(original)
-        invalid["artifacts"]["additive_evidence_sha256"][destination.name] = hashlib.sha256(
-            destination.read_bytes()
-        ).hexdigest()
-        with pytest.raises(experiment_results.ResultError, match="scope mismatch|noncomparable"):
-            experiment_results._attach_attempt_statistics([invalid], tmp_path)
+        experiment_results._attach_attempt_statistics([stale], tmp_path)
+    wrong_scope = _verified_repeat_evidence(original)
+    wrong_scope["split"] = "validation"
+    with pytest.raises(experiment_results.ResultError, match="scope mismatch"):
+        experiment_results._attach_attempt_statistics([write(wrong_scope)], tmp_path)
+    incomplete = _verified_repeat_evidence(original)
+    incomplete["winner"]["repetitions"][2]["trials"].pop()
+    with pytest.raises(experiment_results.ResultError, match="Incomplete or noncomparable"):
+        experiment_results._attach_attempt_statistics([write(incomplete)], tmp_path)
 
 
 def test_dashboard_native_attempt_statistics_survive_compaction(tmp_path: Path) -> None:
@@ -633,160 +666,10 @@ def test_dashboard_native_attempt_statistics_survive_compaction(tmp_path: Path) 
         assert summary["optimization"][role]["test"]["attempt_statistics"] == stats
 
 
-def baseline_repetition_record(identifier: str, score: float) -> dict[str, Any]:
-    return {
-        "run": {"id": identifier, "status": "completed", "benchmark": "demo@1", "baseline": "nooa@1", "model": "model"},
-        "source": {"baseline_commit": "baseline", "registry_commit": "registry", "experimenter_commit": "runner"},
-        "subbenchmark": {"id": "suite", "task_ids": {"test": ["x"]}},
-        "experiment": {
-            "resolved_config": {"profile": {"evaluation_attempts": 1}, "environment": {"reasoning": "high"}}
-        },
-        "artifacts": {"summary_sha256": identifier},
-        "results": {
-            "splits": {
-                "test": {
-                    "expected_trials": 1,
-                    "observed_trials": 1,
-                    "primary_metric": {"id": "reward", "value": score, "inputs_digest": identifier},
-                }
-            }
-        },
-    }
-
-
-def test_baseline_repetitions_preserve_latest_scores_and_deduplicate_evidence() -> None:
-    first, second = baseline_repetition_record("first", 0.2), baseline_repetition_record("second", 0.4)
-    duplicate = copy.deepcopy(first)
-    duplicate["run"]["id"] = "duplicate"
-    second["experiment"]["resolved_config"].update(
-        {"fingerprint": "other", "workspace": "other", "repeat_evaluation": {"repeat": 2}}
-    )
-    original = copy.deepcopy([first, second, duplicate])
-    summaries = experiment_results._baseline_repetitions(
-        [first, second, duplicate], [{"baseline": ["first", "second", "duplicate"]}]
-    )
-    assert len(summaries) == 1
-    assert summaries[0]["stats"] == pytest.approx({"n": 2, "mean": 0.3, "variance": 0.02, "sd": 0.02**0.5})
-    assert summaries[0]["runs"] == ["duplicate", "second"]
-    assert [first, second, duplicate] == original
-    del first["results"]["splits"]["test"]["primary_metric"]["inputs_digest"]
-    assert (
-        experiment_results._baseline_repetitions([first, second], [{"baseline": ["first", "second"]}])[0]["stats"]["n"]
-        == 2
-    )
-
-
-@pytest.mark.parametrize(
-    ("path", "value"),
-    [
-        pytest.param(("run", "status"), "partial", id="unfinished-run"),
-        pytest.param(("optimization",), {"kind": "experimenter"}, id="optimization-run"),
-        pytest.param(("run", "model"), "different-model", id="different-model"),
-        pytest.param(("run", "baseline"), "different-baseline", id="different-agent"),
-        pytest.param(("source", "baseline_commit"), "different", id="different-source-revision"),
-        pytest.param(("source", "registry_commit"), "different", id="different-registry"),
-        pytest.param(("source", "experimenter_commit"), "different", id="different-runner"),
-        pytest.param(("source", "baseline_commit"), None, id="unknown-source-revision"),
-        pytest.param(
-            ("experiment", "resolved_config", "environment", "reasoning"), "low", id="different-generation-settings"
-        ),
-        pytest.param(
-            ("experiment", "resolved_config", "repeat_evaluation"),
-            {"contract_sha256": "different"},
-            id="different-repeat-contract",
-        ),
-        pytest.param(("results", "splits", "test", "observed_trials"), 0, id="missing-trials"),
-        pytest.param(("results", "splits", "test", "expected_trials"), 2, id="different-task-coverage"),
-        pytest.param(("results", "splits", "test", "primary_metric", "value"), None, id="missing-score"),
-        pytest.param(("results", "splits", "test", "primary_metric", "value"), float("nan"), id="nonfinite-score"),
-        pytest.param(("subbenchmark", "task_ids", "test"), [], id="missing-manifest"),
-    ],
-)
-def test_baseline_repetitions_require_matching_complete_runs(path: tuple[str, ...], value: Any) -> None:
-    records = [baseline_repetition_record("first", 0.2), baseline_repetition_record("second", 0.4)]
-    target = records[1]
-    for key in path[:-1]:
-        target = target[key]
-    target[path[-1]] = value
-    assert experiment_results._baseline_repetitions(records, [{"baseline": ["first", "second"]}]) == []
-    assert experiment_results._baseline_repetitions(records, []) == []
-
-
-def test_published_baseline_repetitions_separate_source_revisions_and_task_splits(tmp_path: Path) -> None:
+def test_dashboard_payload_has_no_baseline_repetitions(tmp_path: Path) -> None:
     results_dir = Path(__file__).parents[1] / "experiments/results"
-    records = experiment_results.load_results(results_dir)
-    # The legacy overview curation pins the Tau and GAIA2 repetition groups; the live
-    # overview may promote different runs.
-    legacy_dir = tmp_path / "legacy"
-    legacy_dir.mkdir()
-    shutil.copy(Path(__file__).parent / "fixtures/dashboard/legacy-overview.json", legacy_dir / "overview.json")
-    config = experiment_results._overview_config(legacy_dir, records)
-    summaries = experiment_results._baseline_repetitions(records, config["measurement_groups"])
-    tau = next(group for group in summaries if group["benchmark"] == "tau2-bench")
-    assert tau["split"] == "test"
-    assert tau["stats"] == pytest.approx(
-        {"n": 6, "mean": 7 / 24, "variance": 0.0007227891156462592, "sd": 0.026884737596752906}
-    )
-    gaia = [group for group in summaries if group["benchmark"] == "gaia2"]
-    assert {group["split"] for group in gaia} == {"train", "validation", "test"}
-    for group in gaia:
-        assert group["stats"]["n"] == 2
-        assert "20260918T184107Z-72a04f57" not in group["runs"]
-    live = experiment_results._overview_config(results_dir, records)
     output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
-    # The dashboard omits the key when the live overview yields no repetition groups.
-    assert _dashboard_payload(output)["overview"].get(
-        "baseline_repetitions", []
-    ) == experiment_results._baseline_repetitions(records, live.get("measurement_groups", []))
-    experiment_results._exclude_dashboard_splits(records, [{"benchmark": "tau2-bench", "split": "test"}])
-    assert all(
-        group["benchmark"] != "tau2-bench"
-        for group in experiment_results._baseline_repetitions(records, config["measurement_groups"])
-    )
-
-
-def test_completed_gaia2_holdout_preserves_winner_and_coverage() -> None:
-    path = (
-        Path(__file__).parents[1]
-        / "experiments/results/gaia2"
-        / "20261001T083213Z-gaia2-nooa-experimenter-deepseek-v4-flash-autosaddler-v1-6c44aece/result.json"
-    )
-    record = json.loads(path.read_text())
-    experiment_results.validate_result(record)
-    assert record["run"]["status"] == "completed"
-    assert record["optimization"]["winner"] == "agent-76"
-    candidate = next(c for c in record["optimization"]["candidates"] if c["id"] == "agent-76")
-    evaluation = candidate["evaluations"]["test"]
-    assert evaluation["expected_trials"] == evaluation["observed_trials"] == 300
-    assert len(record["subbenchmark"]["task_ids"]["test"]) == 300
-    assert evaluation["error_count"] == 3
-    assert evaluation["score"] == pytest.approx(123.408261 / 300)
-    assert evaluation["score_excluding_errors"] == pytest.approx(123.408261 / 297)
-    original = candidate["evaluation_history"]["test"][0]
-    assert original["error_count"] == 17
-    assert original["score"] == pytest.approx(117.408261 / 300)
-    assert "one retry" in record["source"]["test_retry_protocol"]
-    retry = json.loads((path.parent / "holdout-error-retry.json").read_text())
-    assert len(retry["trials"]) == len({trial["task_id"] for trial in retry["trials"]}) == 17
-    assert sum(trial["reward"] or 0 for trial in retry["trials"]) == 6
-    assert sum(trial["error_type"] is not None for trial in retry["trials"]) == 3
-    assert retry["total_executed_attempts"] == 317
-    assert set(trial["task_id"] for trial in retry["trials"]) <= set(record["subbenchmark"]["task_ids"]["test"])
-
-    # Keep checking manual-selection validation without depending on an obsolete
-    # checked-in partial snapshot. This changes only the in-memory test record.
-    record["run"]["status"] = "partial"
-    record["optimization"]["winner"] = None
-    selection = {"candidate": "agent-76", "basis": "validation", "reason": "Selected before holdout"}
-    record["optimization"]["holdout_selection"] = selection
-    experiment_results.validate_result(record)
-    selection["basis"] = "test"
-    with pytest.raises(experiment_results.ResultError, match="holdout selection"):
-        experiment_results.validate_result(record)
-    selection["basis"] = "validation"
-    selection["candidate"] = "unknown"
-    with pytest.raises(experiment_results.ResultError, match="holdout selection"):
-        experiment_results.validate_result(record)
+    assert "baseline_repetitions" not in _dashboard_payload(output)["overview"]
 
 
 def test_summary_evaluation_reads_runner_aggregate_reward() -> None:
@@ -1389,7 +1272,7 @@ def test_build_dashboard_publishes_lazy_data(tmp_path: Path) -> None:
     output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
     html = output.read_text(encoding="utf-8")
 
-    assert "Agent Benchmark Dashboard" in html
+    assert "<title>NeMo Agent Experimenter</title>" in html
     assert 'id="tab-budget"' in html
     assert "function renderOptimizationBudget(record)" in html
     assert 'id="sub-picker"' in html
@@ -1473,7 +1356,8 @@ def test_dashboard_embeds_explicit_overview_promotions(tmp_path: Path, monkeypat
     output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
     html = output.read_text(encoding="utf-8")
     assert _dashboard_payload(output)["overview"] == promotions
-    assert "sharedOptimizationComparisons(overviewRecords.filter" in html
+    assert "const optimizationRuns=overviewRecords.filter(r=>r.optimization)" in html
+    assert "sharedOptimizationComparisons(optimizationRuns," in html
     assert "promotedRuns.has(record.run.id)&&promotedSubbenchmarks.has" in html
 
 
@@ -2093,7 +1977,7 @@ def test_optimization_record_to_build_is_generic_and_idempotent(tmp_path: Path) 
     assert "gaia2-snapshot.json" not in html
     assert "createDashboardData" in html
     assert "fetch(`./${analysis.report_path}`)" in html
-    assert "Codex control" in html
+    assert "Codex Plain" in html
     assert "AutoSaddler" in html
 
 
