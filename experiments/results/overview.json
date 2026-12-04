@@ -441,7 +441,7 @@
         "20261113T152541Z-5de7f684",
         "20261106T085400Z-cfbbe7c0"
       ],
-      "note": "Three runs each of Experimenter, AutoSaddler and Codex Plain against one shared three-attempt baseline. The first Experimenter and AutoSaddler runs used an earlier Experimenter revision than their repeats. Points show each run; spread reflects run-to-run variation, not confidence intervals."
+      "note": "Three runs each of Experimenter, AutoSaddler and Codex Plain against one shared three-attempt baseline. Each method shows the mean across runs; individual evaluations are shown below. The first Experimenter and AutoSaddler runs used an earlier Experimenter revision than their repeats."
     },
     {
       "anchor": "20261030T091808Z-d325ad76",
@@ -454,7 +454,7 @@
         "20261110T184413Z-359bb860",
         "20261118T130341Z-509ccf0a"
       ],
-      "note": "Observed spread across three AutoSaddler optimization runs; Experimenter has one run. Each result is paired with its own baseline. Runs 2 and 3 reuse the same baseline evaluation. Repository revisions differ across runs, and the third AutoSaddler winner used a 600-step conversation limit versus 200 for its baseline. These differences do not isolate optimizer variance. Bars show variation across evaluation attempts, not across optimization runs."
+      "note": "Mean across three AutoSaddler runs; Experimenter has one run. Each result is paired with its own starting baseline. Baseline test scores are verified from saved rewards: 25.00% (21/84), 30.95% (26/84), and 20.24% (17/84). AutoSaddler runs 2 and 3 reuse the same 17/84 evaluation. Task IDs and model settings match, but dataset digests and endpoint-handling code differ; redacted endpoints prevent full serving verification. These baseline differences cannot be attributed to variance alone."
     },
     {
       "anchor": "20261110T184412Z-09a4681a",

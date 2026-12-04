@@ -221,6 +221,19 @@ const dashboardAnalysis = (() => {
         max: points.length ? Math.max(...points.map(p => p.score)) : null};
     });
   }
-  return {median, efficiency, generations, comparableAttemptMeans, taskCells, ancestry, heatmap, runTabs, optimizationOutcome, baselineEvidence, sharedOptimizationComparisons, measurementSeries};
+  function meanMeasurement(points) {
+    const mean = values => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+    const statistics = values => {
+      if (values.length < 2) return null;
+      const average = mean(values);
+      const variance = values.reduce((sum, value) => sum + (value - average) ** 2, 0) / (values.length - 1);
+      return {n: values.length, mean: average, variance, sd: Math.sqrt(variance), method: 'optimization-runs'};
+    };
+    const paired = points.filter(point => finite(point.baseline));
+    return {score: mean(points.map(point => point.score)), baseline: mean(paired.map(point => point.baseline)),
+      delta: mean(paired.map(point => (point.score - point.baseline) * 100)), n: points.length, pairs: paired.length,
+      resultStats: statistics(points.map(point => point.score)), baselineStats: statistics(paired.map(point => point.baseline))};
+  }
+  return {median, efficiency, generations, comparableAttemptMeans, taskCells, ancestry, heatmap, runTabs, optimizationOutcome, baselineEvidence, sharedOptimizationComparisons, measurementSeries, meanMeasurement};
 })();
 if (typeof module !== 'undefined') module.exports = dashboardAnalysis;
