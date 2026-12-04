@@ -5,10 +5,17 @@
 .compact-overview .compact-labels{position:relative;min-width:0;font-size:11px}
 .compact-score{position:absolute;left:0;right:0;transform:translateY(-50%);line-height:1.4}
 .compact-score strong{font-size:13px;font-variant-numeric:tabular-nums}
+.compact-score>span{white-space:nowrap}
 .compact-score small{display:block;color:var(--muted);font-size:10px}
+.compact-overview>.progress-label{align-self:start}
+.variance-view{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(215px,1fr);gap:8px 28px;min-width:0}
+.variance-view h4{grid-column:1/-1;font-size:11px;margin:12px 0 0;color:var(--muted)}
+.variance-view .progress-track{grid-column:1;grid-row:2}
+.variance-view .compact-labels{grid-column:2;grid-row:2}
+@media(max-width:800px){.compact-overview>.progress-label{grid-row:auto}.compact-overview>.compact-details{grid-column:1/-1}.variance-view{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(145px,1fr);column-gap:12px}}
 .compact-badges{display:flex;flex-wrap:wrap;gap:3px}
 .compact-badges span{font-size:9px;padding:0 4px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
-.compact-details{grid-column:1/-1;font-size:11px;min-width:0}
+.compact-details{grid-column:2/-1;font-size:11px;min-width:0}
 .compact-details summary{cursor:pointer;color:var(--muted);padding:4px 0}
 .compact-details[open] .progress-scores{padding:12px 0;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .compact-details li{margin:8px 0;overflow-wrap:anywhere}
