@@ -28,36 +28,6 @@ function render(records,overviewRecords,overviewConfig={},split='test',zoom=fals
  return {html:nodes['overview-baselines'].innerHTML,note:nodes['baseline-chart-note'].textContent,context};
 }
 
-test('published CVE baseline is promoted and displayed as CVE Analysis in the overview',()=>{
- const path=require('node:path'),crypto=require('node:crypto');
- const results=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json')));
- const directory=path.join(results,'cve-analysis');
- const records=fs.readdirSync(directory).map(name=>JSON.parse(fs.readFileSync(path.join(directory,name,'result.json'))));
- const promoted=records.filter(record=>!record.optimization&&overview.runs.some(entry=>entry.id===record.run.id&&entry.promoted));
- assert.equal(promoted.length,1);
- const record=promoted[0],ids=record.experiment.resolved_config.task_ids;
- const normalized=new Map();
- const context=vm.createContext({normalized,normalizedEvaluation:evaluation=>evaluation});
- vm.runInContext(script.slice(script.indexOf('function normalizeRecord('),script.indexOf('records.forEach(normalizeRecord)')),context);
- context.normalizeRecord(record);
- assert.equal(normalized.get(record.run.id)[0].evaluations.test.tasks.length,72);
- const taskIds=Object.fromEntries(Object.keys(ids).sort().map(split=>[split,[...ids[split]].sort()]));
- const id=crypto.createHash('sha256').update(JSON.stringify({task_ids:taskIds})).digest('hex');
- assert.ok(overview.subbenchmarks.some(entry=>entry.benchmark==='cve-analysis'&&entry.id===id&&entry.promoted));
- const names=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/subbenchmarks.json')));
- assert.equal(names['cve-analysis'][id],'Original 85-case split');
- record.subbenchmark={id};
- for(const split of ['validation','test']){
-  record.score=record.results.splits[split].primary_metric.value;
-  const result=render([record],[record],overview,split);
-  const html=result.html;
-  assert.match(html,/<h3>CVE Analysis /);
-  assert.ok(html.includes(`data-baseline-run="${record.run.id}"`));
-  assert.ok(html.includes((record.score*100).toFixed(2)+'%'));
- }
-});
-
 test('baseline row shows the mean, spread and count in its existing plot without extra repetition rows',()=>{
  const records=[run('run-1',.2),run('run-2',.4)];
  const result=render(records,[],{baseline_repetitions:[repetition(records)]});

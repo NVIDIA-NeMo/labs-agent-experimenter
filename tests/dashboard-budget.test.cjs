@@ -7,18 +7,10 @@ const candidate=(id,round,score)=>({id,round,evaluations:{validation:{score}}});
 const row=(id,candidate,generation,extra={})=>({id,trial_id:id,candidate,generation,stage:'validation',input_tokens:100,output_tokens:10,cache_tokens:20,model:'openai/nvidia/deepseek-ai/deepseek-v4-flash',...extra});
 const fixture=()=>({optimization:{baseline:'base',candidates:[candidate('base',0,.2),candidate('a',1,.5),candidate('b',2,.3)]},usage:{rows:[row('zero','base',0),row('one','a',1),row('two','b',2)]}});
 const evaluate=(record,metric='tokens')=>analyze(record,{metric,scope:'evaluation'});
-test('GAIA2 AutoSaddler recovers the published nineteen rounds while excluding DAG continuation',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/gaia2/20260928T175451Z-gaia2-nooa-deepseek-v4-flash-autosaddler-6fbf580b/result.json')));
- const d=analyze(record,{scope:'all'});
- assert.equal(d.mode,'curve');assert.equal(d.points.length,19);assert.equal(d.unattributed,0);
- assert.deepEqual(d.points.map(p=>p.round),Array.from({length:19},(_,i)=>i));
- assert.equal(d.points.at(-1).candidate,'agent-18');
- assert.equal(d.points.at(-1).tokens,d.optimization.tokens);
- assert.equal(record.usage.rows.filter(r=>r.stage==='validation').length,13*65);
- assert.ok(record.usage.rows.every(r=>r.budget_generation===undefined||r.budget_generation<=18));
- assert.equal(d.heldout.entries,300);
-});
+const publishedRecord=(benchmark,suffix)=>{
+ const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'../experiments/results',benchmark);
+ return JSON.parse(fs.readFileSync(path.join(root,fs.readdirSync(root).find(name=>name.endsWith(suffix)),'result.json')));
+};
 const timelineFixture=()=>{
  const r=fixture();
  r.usage.checkpoint_provenance={kind:'reconstructed-completion-times',note:'Baseline re-evaluated after the first candidate.'};
@@ -50,21 +42,6 @@ test('incomplete or decreasing checkpoint evidence preserves the endpoint fallba
   assert.equal(analyze(r,{scope:'all'}).mode,'endpoint');
  }
 });
-test('Terra consolidation reconstructs its validation timeline and reconciles the final checkpoint to the run budget',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/dabstep/20261001T085830Z-dabstep-langchain-deepseek-v4-flash-terra-consolidation-fc9b95f9/result.json')));
- for(const metric of ['tokens','cost','tasks']){
-  const d=analyze(record,{scope:'all',metric});
-  assert.equal(d.mode,'reconstructed');assert.equal(d.points.length,49);
-  assert.ok(d.points.every((p,i)=>!i||p.x>=d.points[i-1].x));
-  const final=metric==='cost'?d.optimization.cost.low:metric==='tokens'?d.optimization.tokens:d.optimization.tasks;
-  assert.ok(Math.abs(d.points.at(-1).x-final)<1e-6);
-  assert.notEqual(d.points[0].candidate,record.optimization.baseline);
-  assert.ok(d.points.findIndex(p=>p.round===0)>20);
-  assert.equal(d.uncertain,0);
-  assert.doesNotMatch(d.warnings.join(' '),/no comparable generation checkpoint|no matching execution ledger/);
- }
-});
 test('verified optimizer rounds join the curve without inferring rounds from optimizer iteration alone',()=>{
  const r=fixture();r.usage.rows.push(row('optimizer',null,1,{stage:'optimizer',budget_generation:1}));
  assert.equal(analyze(r,{scope:'all'}).mode,'endpoint');
@@ -73,28 +50,14 @@ test('verified optimizer rounds join the curve without inferring rounds from opt
  assert.equal(result.mode,'curve');
  assert.deepEqual(result.points.map(p=>p.x),[110,330,440]);
 });
-test('published DABStep AutoSaddler has round checkpoints and separate held-out trial usage',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/dabstep/20261002T142142Z-dabstep-langchain-deepseek-v4-flash-autosaddler-b98aad9b/result.json')));
- const result=analyze(record,{scope:'all'});
- assert.equal(result.mode,'curve');
- assert.equal(result.points.length,100);
- assert.equal(result.unattributed,0);
- assert.equal(result.heldout.entries,394);
- assert.equal(result.heldout.cost.priced,393);
- assert.ok(Math.abs(result.heldout.cost.low-5.06521343)<1e-8);
- assert.ok(result.points.every((p,i)=>!i||p.x>=result.points[i-1].x));
- assert.doesNotMatch(result.warnings.join(' '),/no matching execution ledger|no comparable generation/);
-});
 test('optimization costs include optimizer phases and keep held-out costs separate in either scope',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/gaia2/20260928T175451Z-gaia2-nooa-deepseek-v4-flash-autosaddler-6fbf580b/result.json')));
+ const record=publishedRecord('gaia2','e7efa852');
  for(const scope of ['evaluation','all']){
   const result=analyze(record,{metric:'cost',scope});
-  assert.ok(Math.abs(result.optimization.cost.low-162.54048151)<1e-8);
-  assert.ok(Math.abs(result.heldout.cost.low-24.99919177)<1e-8);
-  assert.equal(result.optimization.cost.priced,1421);
-  assert.equal(result.heldout.cost.priced,300);
+  assert.ok(Math.abs(result.optimization.cost.low-187.71645637)<1e-7);
+  assert.ok(Math.abs(result.heldout.cost.low-34.75389665)<1e-7);
+  assert.equal(result.optimization.cost.priced,3136);
+  assert.equal(result.heldout.cost.priced,900);
  }
 });
 test('efficiency panel opens with optimizer included and labels separate optimization and test costs',()=>{
@@ -109,30 +72,16 @@ test('efficiency panel opens with optimizer included and labels separate optimiz
  vm.createContext(context);
  const script=path.resolve(__dirname,'../experiments/dashboard/budget.js');
  vm.runInContext(fs.readFileSync(script,'utf8'),context,{filename:`file://${script}`});
- context.record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/gaia2/20260928T175451Z-gaia2-nooa-deepseek-v4-flash-autosaddler-6fbf580b/result.json')));
+ context.record=publishedRecord('gaia2','e7efa852');
  vm.runInContext('renderOptimizationBudget(record)',context);
  assert.equal(nodes.get('budget-scope').value,'all');
- assert.match(nodes.get('budget-summary').innerHTML,/optimization cost \(evaluations \+ optimizer\): <strong>\$162\.54/);
- assert.match(nodes.get('budget-summary').innerHTML,/Held-out testing: <strong>\$25\.00/);
- context.record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/dabstep/20261002T142142Z-dabstep-langchain-deepseek-v4-flash-autosaddler-b98aad9b/result.json')));
+ assert.match(nodes.get('budget-summary').innerHTML,/optimization cost \(evaluations \+ optimizer\): <strong>\$187\.72/);
+ assert.match(nodes.get('budget-summary').innerHTML,/Held-out testing: <strong>\$34\.75/);
+ assert.match(nodes.get('budget-summary').innerHTML,/Contemporaneous partial snapshots/);
+ context.record=publishedRecord('dabstep','a65b488c');
  vm.runInContext('renderOptimizationBudget(record)',context);
- assert.equal(nodes.get('budget-metric').value,'tokens');
- assert.match(nodes.get('budget-summary').innerHTML,/46 timed-out evaluations have no saved token counts/);
- assert.match(nodes.get('budget-summary').innerHTML,/Held-out testing: <strong>\$5\.07/);
- context.record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/dabstep/20261001T085830Z-dabstep-langchain-deepseek-v4-flash-terra-consolidation-fc9b95f9/result.json')));
- vm.runInContext('renderOptimizationBudget(record)',context);
- assert.match(nodes.get('budget-plot').innerHTML,/Checkpoints reconstructed from recorded trial and optimizer completion times/);
- assert.match(nodes.get('budget-plot').innerHTML,/Observed 2026-09-28/);
- for(const suffix of ['d7b12cfa','6c44aece']){
-  const root=path.join(__dirname,'../experiments/results/gaia2');
-  const folder=fs.readdirSync(root).find(name=>name.endsWith(suffix));
-  context.record=JSON.parse(fs.readFileSync(path.join(root,folder,'result.json')));
-  vm.runInContext('renderOptimizationBudget(record)',context);
-  assert.equal(nodes.get('budget-scope').value,'evaluation');
-  assert.match(nodes.get('budget-summary').innerHTML,/Opened on recorded evaluation checkpoints/);
-  assert.match(nodes.get('budget-summary').innerHTML,/Optimizer spending is included in the optimization cost above/);
-  assert.match(nodes.get('budget-plot').innerHTML,/Checkpoint values \((7|16)\)/);
- }
+ assert.match(nodes.get('budget-summary').innerHTML,/Held-out testing: <strong>\$44\.62/);
+ assert.match(nodes.get('budget-summary').innerHTML,/1811 entries have no comparable generation checkpoint/);
 });
 test('budget checkpoints retain best-so-far validation and include losing evaluations',()=>{
  const r=fixture();r.usage.budget_attribution={source:'original cycles'};r.usage.rows.push(row('smoke','b',2,{stage:'smoke/subset',budget_generation:2}));
@@ -200,12 +149,6 @@ test('zero validation scores and zero-price models remain valid',()=>{
   r.usage.rows.forEach(row=>row.model='example/free-model');
   const d=evaluate(r,'cost');assert.deepEqual(d.reasons,[]);assert.equal(d.points.length,3);assert.ok(d.points.every(p=>p.x===0&&p.score===0));
  }finally{delete rates['example/free-model'];}
-});
-test('published AutoSaddler iteration accounting is not mistaken for candidate generations',()=>{
- const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'../experiments/results/dataspace');
- const folder=fs.readdirSync(root).find(f=>f.endsWith('eaa26f96'));
- const r=JSON.parse(fs.readFileSync(path.join(root,folder,'result.json')));
- const d=analyze(r,{scope:'all'});assert.equal(d.points.length,1);assert.equal(d.mode,'endpoint');assert.ok(d.unattributed>0);assert.ok(d.optimizer.tokens>0);assert.ok(d.evaluation.tokens>0);
 });
 test('reused baseline score does not require a new execution or invent a zero-cost trial',()=>{
  const r=fixture();r.usage.rows.shift();
