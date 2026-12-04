@@ -14,13 +14,19 @@ and one attempt; baseline and heldout evaluation use six concurrent tasks and
 three attempts. The nine-trial candidate concurrency matches the previous
 submitted Astra study; the canonical blog template on `main` still uses six.
 
-Reuse a completed compatible shared baseline. Reuse requires matching agent
-source and evaluation behavior, datasets, model settings, attempts, retries,
-and timeouts; an unchanged agent policy alone is insufficient. The published
-Terra study predates an agent-exit error classification fix used for the Astra
-study, so those baseline sources currently fail the strict compatibility check.
-Resolve that evaluation difference before selecting the Terra baseline; do not
-bypass the compatibility check.
+Reuse the recovered baseline from the published Terra study. Pin the AUT source
+including `harbor_wrapper.py` to that study's exact source; keep the strict
+baseline identity checks. Import the recovered per-trial verifier outputs as
+well as the summary, preserving attempts, trace evidence and failure statuses.
+Training mean progress is 21.95%, validation 14.40%, and held-out 36.31%.
+The original Terra optimization consumed the unrecovered 20.10% training mean;
+correcting its reported baseline cannot change its past search decisions.
+
+Search evaluations use the existing trusted bridge adapter, which already
+classifies nonzero agent exits so verification runs. Direct held-out evaluation
+retains the original baseline wrapper. Replay the frozen verifier on saved final
+states to verify every score and recover any missing scores, preserving final
+errors and all retries. This requires no additional model or game execution.
 
 Use a fresh submission and output directory. Do not resume the previous study
 or copy its rationale cache, because that would reuse references produced
