@@ -90,25 +90,16 @@ test('Platform references and native Codex model names resolve to their provider
   assert.deepEqual(usageCost([{...row,model:alias}]),usageCost([{...row,model:canonical}]),alias);
  }
 });
-test('GAIA2 recorded optimizer phases are included in the cost estimate',()=>{
- const fs=require('node:fs');
- const record=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../experiments/results/gaia2/20260928T175451Z-gaia2-nooa-deepseek-v4-flash-autosaddler-6fbf580b/result.json')));
- const rows=record.usage.rows.filter(row=>row.source==='AutoSaddler Codex phase JSON');
- const cost=usageCost(rows);
- assert.equal(rows.length,52);
- assert.equal(cost.priced,52);
- assert.deepEqual(cost.unpricedModels,[]);
- assert.ok(Math.abs(cost.low-30.9181668)<1e-8);
-});
 test('published DABStep Codex control includes the native app-server cumulative usage',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/dabstep/20261001T153753Z-dabstep-langchain-deepseek-codex-e61ecb92/result.json')));
- const rows=record.usage.rows.filter(row=>row.stage==='coding-agent');
+ const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'../experiments/results/dabstep');
+ const folder=fs.readdirSync(root).find(name=>name.endsWith('a65b488c'));
+ const record=JSON.parse(fs.readFileSync(path.join(root,folder,'result.json')));
+ const rows=record.usage.rows.filter(row=>row.stage==='optimizer');
  assert.equal(rows.length,1);
- assert.equal(rows[0].total_tokens,199396455);
- assert.equal(rows[0].cache_tokens,199049385);
+ assert.equal(rows[0].total_tokens,729947842);
+ assert.equal(rows[0].cache_tokens,728018047);
  assert.equal(usageCost(rows).priced,1);
- assert.ok(usageCost(rows).low>30);
+ assert.ok(Math.abs(usageCost(rows).low-152.1783)<1e-3);
  assert.ok(!record.usage.rows.some(row=>row.stage==='unattributed evaluation'));
 });
 test('OpenAI Sol and Astra use OpenAI list prices, which Azure Sol reuses',()=>{
@@ -164,13 +155,13 @@ test('Azure Sol uses listed rates and cached-input discounts for both route spel
   assert.equal(result.low,result.high);assert.equal(result.priced,1);assert.deepEqual(result.unpricedModels,[]);
  }
 });
-test('DataSpace selected run prices every recorded usage entry',()=>{
- const fs=require('node:fs'),path=require('node:path');
- const record=JSON.parse(fs.readFileSync(path.join(__dirname,'../experiments/results/dataspace/20260913T174827Z-dataspace-nooa-experimenter-qwen3-5-397b-a17b-v1-4f2afad7/result.json')));
+test('GAIA2 AutoSaddler run prices every recorded usage entry',()=>{
+ const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'../experiments/results/gaia2');
+ const folder=fs.readdirSync(root).find(name=>name.endsWith('e7efa852'));
+ const record=JSON.parse(fs.readFileSync(path.join(root,folder,'result.json')));
  const cost=usageCost(record.usage.rows);
- assert.equal(cost.priced,cost.observed);assert.deepEqual(cost.unpricedModels,[]);assert.ok(cost.low>7);
- const qwen=usageCost(record.usage.rows.filter(r=>r.model==='openai/nvidia/qwen/qwen3-5-397b-a17b'));
- assert.equal(qwen.priced,583);assert.ok(Math.abs(qwen.low-247.9482747)<1e-7);assert.equal(qwen.low,qwen.high);
+ assert.equal(cost.priced,cost.observed);assert.equal(cost.observed,4036);assert.deepEqual(cost.unpricedModels,[]);
+ assert.ok(Math.abs(cost.low-222.47035302)<1e-7);assert.equal(cost.low,cost.high);
 });
 test('unpriced providers and model versions are not silently mapped to other rates',()=>{
  for(const model of ['openai/azure/openai/gpt-5.6-luna','openai/deepseek-ai/DeepSeek-V4-Flash-0731']){
