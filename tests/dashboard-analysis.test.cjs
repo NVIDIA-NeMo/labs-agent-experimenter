@@ -84,7 +84,7 @@ test('measurement ranges keep distinct optimization approaches separate', () => 
  const group = {baseline:[],optimization:records.map(r=>r.run.id)};
  const series = analysis.measurementSeries(records,group,'validation');
  assert.deepEqual(series.map(s=>[s.kind,s.points.length,s.min,s.max]),[
-  ['baseline-only',0,null,null],['coding-agent-control',2,.3,.4],['experimenter',1,.5,.5],['autosaddler',1,.6,.6],
+  ['baseline-only',0,null,null],['experimenter',1,.5,.5],['autosaddler',1,.6,.6],['coding-agent-control',2,.3,.4],
  ]);
  assert.equal(analysis.measurementSeries(records,group,'test').every(s=>s.points.length===0),true);
 });
@@ -187,11 +187,11 @@ test('overview combines optimization approaches around one complete baseline', (
  assert.equal(comparisons[0].baseline.record.run.id, '2026-09-16');
  assert.equal(comparisons[0].baseline.evaluation.score, .271);
  assert.deepEqual(comparisons[0].approaches.map(result => [result.kind, result.evaluation.score, result.observed]), [
-  ['coding-agent-control', .332, false],
   ['experimenter', .687, true],
+  ['coding-agent-control', .332, false],
  ]);
- assert.ok(Math.abs(comparisons[0].approaches[0].delta - 6.1) < 1e-9);
- assert.ok(Math.abs(comparisons[0].approaches[1].delta - 46.9) < 1e-9);
+ assert.ok(Math.abs(comparisons[0].approaches[0].delta - 46.9) < 1e-9);
+ assert.ok(Math.abs(comparisons[0].approaches[1].delta - 6.1) < 1e-9);
  assert.equal(analysis.sharedOptimizationComparisons([experimenter, codex], 'test')[0].approaches.length, 0);
  assert.equal(analysis.sharedOptimizationComparisons([
   experimenter,
@@ -225,9 +225,9 @@ test('overview comparison overrides can select a shared baseline across run revi
  assert.equal(comparisons.length, 1);
  assert.equal(comparisons[0].baseline.record.run.id, 'local');
  assert.equal(comparisons[0].baseline.evaluation.score, .28);
- assert.deepEqual(comparisons[0].approaches.map(result => result.kind), ['coding-agent-control', 'experimenter', 'autosaddler']);
- assert.equal(comparisons[0].approaches[2].candidate.id, 'agent-0');
- assert.equal(comparisons[0].approaches[2].delta, 0);
+ assert.deepEqual(comparisons[0].approaches.map(result => result.kind), ['experimenter', 'autosaddler', 'coding-agent-control']);
+ assert.equal(comparisons[0].approaches[1].candidate.id, 'agent-0');
+ assert.equal(comparisons[0].approaches[1].delta, 0);
  assert.equal(analysis.sharedOptimizationComparisons([codex], 'validation', overrides)[0].baseline.record.run.id, 'hosted');
 
  experimenter.optimization.candidates[1].evaluations.test = {score: .4, tasks: []};
@@ -239,9 +239,9 @@ test('overview comparison overrides can select a shared baseline across run revi
  assert.equal(testComparison.baseline, null);
  assert.equal(testComparison.representative.run.id, 'local');
  assert.deepEqual(testComparison.approaches.map(result => [result.kind, result.delta]), [
-  ['coding-agent-control', (.18-.25)*100],
   ['experimenter', null],
   ['autosaddler', 0],
+  ['coding-agent-control', (.18-.25)*100],
  ]);
 });
 test('per-run comparison keeps the selected outcome baseline and never borrows missing split evidence', () => {

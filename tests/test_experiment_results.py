@@ -666,126 +666,10 @@ def test_dashboard_native_attempt_statistics_survive_compaction(tmp_path: Path) 
         assert summary["optimization"][role]["test"]["attempt_statistics"] == stats
 
 
-def baseline_repetition_record(identifier: str, score: float) -> dict[str, Any]:
-    return {
-        "run": {"id": identifier, "status": "completed", "benchmark": "demo@1", "baseline": "nooa@1", "model": "model"},
-        "source": {"baseline_commit": "baseline", "registry_commit": "registry", "experimenter_commit": "runner"},
-        "subbenchmark": {"id": "suite", "task_ids": {"test": ["x"]}},
-        "experiment": {
-            "resolved_config": {"profile": {"evaluation_attempts": 1}, "environment": {"reasoning": "high"}}
-        },
-        "artifacts": {"summary_sha256": identifier},
-        "results": {
-            "splits": {
-                "test": {
-                    "expected_trials": 1,
-                    "observed_trials": 1,
-                    "primary_metric": {"id": "reward", "value": score, "inputs_digest": identifier},
-                }
-            }
-        },
-    }
-
-
-def test_baseline_repetitions_preserve_latest_scores_and_deduplicate_evidence() -> None:
-    first, second = baseline_repetition_record("first", 0.2), baseline_repetition_record("second", 0.4)
-    duplicate = copy.deepcopy(first)
-    duplicate["run"]["id"] = "duplicate"
-    second["experiment"]["resolved_config"].update(
-        {"fingerprint": "other", "workspace": "other", "repeat_evaluation": {"repeat": 2}}
-    )
-    original = copy.deepcopy([first, second, duplicate])
-    summaries = experiment_results._baseline_repetitions(
-        [first, second, duplicate], [{"baseline": ["first", "second", "duplicate"]}]
-    )
-    assert len(summaries) == 1
-    assert summaries[0]["stats"] == pytest.approx({"n": 2, "mean": 0.3, "variance": 0.02, "sd": 0.02**0.5})
-    assert summaries[0]["runs"] == ["duplicate", "second"]
-    assert [first, second, duplicate] == original
-    del first["results"]["splits"]["test"]["primary_metric"]["inputs_digest"]
-    assert (
-        experiment_results._baseline_repetitions([first, second], [{"baseline": ["first", "second"]}])[0]["stats"]["n"]
-        == 2
-    )
-
-
-@pytest.mark.parametrize(
-    ("path", "value"),
-    [
-        pytest.param(("run", "status"), "partial", id="unfinished-run"),
-        pytest.param(("optimization",), {"kind": "experimenter"}, id="optimization-run"),
-        pytest.param(("run", "model"), "different-model", id="different-model"),
-        pytest.param(("run", "baseline"), "different-baseline", id="different-agent"),
-        pytest.param(("source", "baseline_commit"), "different", id="different-source-revision"),
-        pytest.param(("source", "registry_commit"), "different", id="different-registry"),
-        pytest.param(("source", "experimenter_commit"), "different", id="different-runner"),
-        pytest.param(("source", "baseline_commit"), None, id="unknown-source-revision"),
-        pytest.param(
-            ("experiment", "resolved_config", "environment", "reasoning"), "low", id="different-generation-settings"
-        ),
-        pytest.param(
-            ("experiment", "resolved_config", "repeat_evaluation"),
-            {"contract_sha256": "different"},
-            id="different-repeat-contract",
-        ),
-        pytest.param(("results", "splits", "test", "observed_trials"), 0, id="missing-trials"),
-        pytest.param(("results", "splits", "test", "expected_trials"), 2, id="different-task-coverage"),
-        pytest.param(("results", "splits", "test", "primary_metric", "value"), None, id="missing-score"),
-        pytest.param(("results", "splits", "test", "primary_metric", "value"), float("nan"), id="nonfinite-score"),
-        pytest.param(("subbenchmark", "task_ids", "test"), [], id="missing-manifest"),
-    ],
-)
-def test_baseline_repetitions_require_matching_complete_runs(path: tuple[str, ...], value: Any) -> None:
-    records = [baseline_repetition_record("first", 0.2), baseline_repetition_record("second", 0.4)]
-    target = records[1]
-    for key in path[:-1]:
-        target = target[key]
-    target[path[-1]] = value
-    assert experiment_results._baseline_repetitions(records, [{"baseline": ["first", "second"]}]) == []
-    assert experiment_results._baseline_repetitions(records, []) == []
-
-
-def test_published_baseline_repetitions_separate_source_revisions_and_task_splits(tmp_path: Path) -> None:
+def test_dashboard_payload_has_no_baseline_repetitions(tmp_path: Path) -> None:
     results_dir = Path(__file__).parents[1] / "experiments/results"
-    records = experiment_results.load_results(results_dir)
-    by_id = {record["run"]["id"]: record for record in records}
-    first, second = by_id["20261110T184148Z-47046b4a"], by_id["20261118T190314Z-39176354"]
-    assert first["source"]["baseline_commit"] != second["source"]["baseline_commit"]
-    group = {"anchor": "a", "baseline": [first["run"]["id"], second["run"]["id"]], "optimization": [], "note": "n"}
-    # Baselines from different source revisions are never pooled.
-    assert experiment_results._baseline_repetitions(records, [group]) == []
-
-    # The same measurement recorded under another run id is not a repetition.
-    repeat = copy.deepcopy(first)
-    repeat["run"]["id"] = "20261111T000000Z-0000aaaa"
-    group["baseline"].append(repeat["run"]["id"])
-    assert experiment_results._baseline_repetitions([*records, repeat], [group]) == []
-
-    # A distinct measurement with the same revisions and contract is pooled per split.
-    for split, evaluation in repeat["results"]["splits"].items():
-        evaluation["primary_metric"]["inputs_digest"] = hashlib.sha256(split.encode()).hexdigest()
-        evaluation["primary_metric"]["value"] = 0.5
-    summaries = experiment_results._baseline_repetitions([*records, repeat], [group])
-    assert {summary["split"] for summary in summaries} == set(first["results"]["splits"])
-    for summary in summaries:
-        scores = [first["results"]["splits"][summary["split"]]["primary_metric"]["value"], 0.5]
-        assert summary["benchmark"] == "digbench"
-        assert summary["stats"]["n"] == 2
-        assert summary["stats"]["mean"] == pytest.approx(sum(scores) / 2)
-        assert set(summary["runs"]) == {first["run"]["id"], repeat["run"]["id"]}
-    experiment_results._exclude_dashboard_splits([*records, repeat], [{"benchmark": "digbench", "split": "test"}])
-    assert all(
-        summary["split"] != "test" for summary in experiment_results._baseline_repetitions([*records, repeat], [group])
-    )
-
-    live = experiment_results._overview_config(results_dir, records)
     output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
-    # The dashboard omits the key when the live overview yields no repetition groups.
-    assert _dashboard_payload(output)["overview"].get(
-        "baseline_repetitions", []
-    ) == experiment_results._baseline_repetitions(
-        experiment_results.load_results(results_dir), live.get("measurement_groups", [])
-    )
+    assert "baseline_repetitions" not in _dashboard_payload(output)["overview"]
 
 
 def test_summary_evaluation_reads_runner_aggregate_reward() -> None:
@@ -1388,7 +1272,7 @@ def test_build_dashboard_publishes_lazy_data(tmp_path: Path) -> None:
     output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
     html = output.read_text(encoding="utf-8")
 
-    assert "Agent Benchmark Dashboard" in html
+    assert "<title>NeMo Agent Experimenter</title>" in html
     assert 'id="tab-budget"' in html
     assert "function renderOptimizationBudget(record)" in html
     assert 'id="sub-picker"' in html
@@ -1472,7 +1356,8 @@ def test_dashboard_embeds_explicit_overview_promotions(tmp_path: Path, monkeypat
     output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
     html = output.read_text(encoding="utf-8")
     assert _dashboard_payload(output)["overview"] == promotions
-    assert "sharedOptimizationComparisons(overviewRecords.filter" in html
+    assert "const optimizationRuns=overviewRecords.filter(r=>r.optimization)" in html
+    assert "sharedOptimizationComparisons(optimizationRuns," in html
     assert "promotedRuns.has(record.run.id)&&promotedSubbenchmarks.has" in html
 
 
@@ -2092,7 +1977,7 @@ def test_optimization_record_to_build_is_generic_and_idempotent(tmp_path: Path) 
     assert "gaia2-snapshot.json" not in html
     assert "createDashboardData" in html
     assert "fetch(`./${analysis.report_path}`)" in html
-    assert "Codex control" in html
+    assert "Codex Plain" in html
     assert "AutoSaddler" in html
 
 

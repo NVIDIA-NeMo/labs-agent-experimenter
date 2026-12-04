@@ -30,15 +30,13 @@ test('overview uses curated benchmark order with newest-first ties and unknown b
   const record={run:{id:benchmark+date,benchmark,recorded_at:date}};
   return {representative:record,members:[record]};
  };
- const comparisons=['dataspace','terminal-bench-ii','tau2-bench','digbench','gaia2','dabstep','future-benchmark'].map(id=>comparison(id));
+ const comparisons=['cve-analysis','digbench','gaia2','tau-banking','dabstep','future-benchmark'].map(id=>comparison(id));
  comparisons.push(comparison('gaia2','2026-10-02'));
  comparisons.sort(context.overviewComparisonOrder);
- assert.deepEqual(comparisons.map(c=>c.representative.run.benchmark),['dabstep','gaia2','gaia2','digbench','tau2-bench','terminal-bench-ii','dataspace','future-benchmark']);
- assert.equal(comparisons[1].representative.run.recorded_at,'2026-10-02');
- // Latest baseline evaluations use the same benchmark order, keeping newest-first ties.
- const group=(benchmark,id)=>[{run:{id,benchmark}}];
- const groups=[group('tau-banking','t'),group('gaia2','g-new'),group('future-benchmark','f'),group('dabstep','d'),group('gaia2','g-old'),group('digbench','dig')];
- assert.deepEqual(Array.from(context.overviewBaselineGroupOrder(groups),g=>g[0].run.id),['d','g-new','g-old','dig','t','f']);
+ assert.deepEqual(comparisons.map(c=>c.representative.run.benchmark),['dabstep','tau-banking','gaia2','gaia2','digbench','cve-analysis','future-benchmark']);
+ assert.equal(comparisons[2].representative.run.recorded_at,'2026-10-02');
+ // Tabs use the same order; benchmarks outside it follow alphabetically.
+ assert.deepEqual(Array.from(context.overviewFamilySort(['zeta','gaia2','cve-analysis','alpha','dabstep','tau-banking','digbench'])),['dabstep','tau-banking','gaia2','digbench','cve-analysis','alpha','zeta']);
 });
 const record = (id, kind, baseline, score, winner = 'result') => ({run:{id},optimization:{kind,baseline:'base',winner,candidates:[
  {id:'base',evaluations:{validation:{score:baseline}}}, {id:'result',evaluations:{validation:{score}}},
@@ -167,7 +165,7 @@ test('model labels accept current connection objects and historical provider ref
 });
 test('evolutionary kind retains the Experimenter dashboard label', () => {
  const source=script.slice(script.indexOf('const optimizationKind='),script.indexOf('const scoreSplit='));
- const context=vm.createContext({});
+ const context=vm.createContext({dashboardAnalysis:analysis});
  vm.runInContext(source+'; globalThis.label=optimizationLabel({optimization:{kind:"evolutionary"}});',context);
  assert.equal(context.label,'Experimenter');
 });
@@ -252,7 +250,7 @@ test('every plotted measurement links its result, baseline and connector to its 
  for(const split of ['test','validation']){
   const result=graph(records,config,split);
   const links=[...result.marks.matchAll(/<a class="progress-measurement" href="#run=([^"]+)" aria-label="([^"]+)">([\s\S]*?)<\/a>/g)];
-  assert.deepEqual(links.map(link=>link[1]),['first','second','third']);
+  assert.deepEqual(links.map(link=>link[1]),['third','first','second']);
   for(const link of links){
    assert.ok(link[2].includes(link[1]));assert.ok(link[2].includes(split));
    assert.match(link[3],/progress-connector/);assert.match(link[3],/attached-baseline/);
@@ -583,3 +581,22 @@ test('AutoSaddler best-observed validation keeps its purple marker and connector
  assert.equal(connector?.[1],color,'AutoSaddler connectors must match the legend color');
 });
 
+test('official references and benchmark tabs render in the curated benchmark order', () => {
+ const orderSource=script.slice(script.indexOf('function submissionDate('),script.indexOf('function approachMarker('));
+ const referenceSource=script.slice(script.indexOf('function renderOfficialFrontiers('),script.indexOf('function renderOverview('));
+ const navStart=script.indexOf("$('benchmark-nav').innerHTML=");
+ const navSource=script.slice(navStart,script.indexOf('\n',navStart));
+ const ids=['cve-analysis','digbench','gaia2','tau-banking','dabstep','unshown'];
+ const elements={};
+ const context=vm.createContext({
+  family:record=>record.run.benchmark,esc:String,pct:v=>`${v}`,name:id=>`tab:${id}`,
+  $:id=>(elements[id]??={innerHTML:''}),
+  initialData:{benchmarks:Object.fromEntries(ids.filter(id=>id!=='unshown').map(id=>[id,{}]))},
+  officialResults:ids.map(id=>({benchmark:id,benchmark_label:`ref:${id}`,score:.5,leader:'l',metric:'m',scope:'s',version:'v',snapshot:'d',source_url:'u',source_label:'u'})),
+ });
+ vm.runInContext(orderSource+referenceSource+'renderOfficialFrontiers();'+navSource,context);
+ const order=(html,prefix)=>[...html.matchAll(new RegExp(`${prefix}:([a-z0-9-]+)`,'g'))].map(match=>match[1]);
+ const expected=['dabstep','tau-banking','gaia2','digbench','cve-analysis'];
+ assert.deepEqual(order(elements['official-frontiers'].innerHTML,'ref'),expected);
+ assert.deepEqual(order(elements['benchmark-nav'].innerHTML,'tab'),expected);
+});
