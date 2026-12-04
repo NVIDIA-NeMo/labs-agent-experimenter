@@ -2421,81 +2421,6 @@ def _attach_attempt_statistics(records: list[dict[str, Any]], results_dir: Path)
         record["repeat_evaluations"] = {"test": repeats}
 
 
-def _baseline_repetitions(records: list[dict[str, Any]], measurements: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Summarize curated complete baseline evaluations with matching runtime contracts."""
-    selected = {identifier for group in measurements for identifier in group["baseline"]}
-    groups: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
-    for record in records:
-        run = record["run"]
-        if run["id"] not in selected or record.get("optimization") or run["status"] != "completed":
-            continue
-        config = record["experiment"]["resolved_config"]
-        source = record["source"]
-        revisions = [source.get(key) for key in ("baseline_commit", "registry_commit", "experimenter_commit")]
-        if not all(revisions):
-            continue
-        contract = {
-            key: value
-            for key, value in config.items()
-            if key not in ("fingerprint", "profile_name", "workspace", "repeat_evaluation")
-        }
-        for split, evaluation in record["results"]["splits"].items():
-            metric = evaluation.get("primary_metric", {})
-            score = metric.get("value")
-            expected = evaluation.get("expected_trials", metric.get("expected_trials"))
-            observed = evaluation.get("observed_trials", metric.get("measured_trials"))
-            task_ids = record["subbenchmark"]["task_ids"].get(split, [])
-            attempts = config.get("profile", {}).get("evaluation_attempts", 1)
-            if (
-                type(score) not in (int, float)
-                or not math.isfinite(score)
-                or not task_ids
-                or expected != len(task_ids) * attempts
-                or observed != expected
-            ):
-                continue
-            key = _json_digest(
-                [
-                    run["benchmark"],
-                    run["baseline"],
-                    run["model"],
-                    record["subbenchmark"]["id"],
-                    revisions,
-                    contract,
-                    split,
-                    metric.get("id"),
-                    config.get("repeat_evaluation", {}).get("contract_sha256"),
-                ]
-            )
-            identity = metric.get("inputs_digest") or record["artifacts"]["summary_sha256"]
-            groups.setdefault((key, split), {})[identity] = record
-    summaries = []
-    for (_, split), members in groups.items():
-        if len(members) < 2:
-            continue
-        runs = list(members.values())
-        first = runs[0]
-        scores = [record["results"]["splits"][split]["primary_metric"]["value"] for record in runs]
-        sample_variance = variance(scores)
-        summaries.append(
-            {
-                "benchmark": first["run"]["benchmark"].partition("@")[0],
-                "subbenchmark": first["subbenchmark"]["id"],
-                "model": first["run"]["model"],
-                "baseline": first["run"]["baseline"],
-                "split": split,
-                "stats": {
-                    "n": len(scores),
-                    "mean": mean(scores),
-                    "variance": sample_variance,
-                    "sd": math.sqrt(sample_variance),
-                },
-                "runs": [record["run"]["id"] for record in runs],
-            }
-        )
-    return summaries
-
-
 def _compact_evaluation(evaluation: dict[str, Any]) -> dict[str, Any]:
     """Keep evaluation scores and coverage without embedding trial details."""
     keys = (
@@ -2659,9 +2584,6 @@ def build_dashboard(results_dir: Path, output_dir: Path) -> Path:
     _attach_attempt_statistics(results, results_dir)
     overview_config = _overview_config(results_dir, results)
     _exclude_dashboard_splits(results, overview_config.get("excluded_splits", []))
-    repetitions = _baseline_repetitions(results, overview_config.get("measurement_groups", []))
-    if repetitions:
-        overview_config["baseline_repetitions"] = repetitions
     output_dir.mkdir(parents=True, exist_ok=True)
     _publish_trace_analysis_reports(results, results_dir, output_dir)
     overview_path = _publish_dashboard_data(results, overview_config, output_dir)
