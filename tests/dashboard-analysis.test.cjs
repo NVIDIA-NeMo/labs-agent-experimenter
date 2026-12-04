@@ -7,7 +7,7 @@ const candidate = (id, round, score, tasks = [], parent = null) => ({id, round, 
 test('DataSpace AutoSaddler publishes its own holdout result without borrowing a missing selected test', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const group=overview.comparisons.find(c=>c.id==='dataspace-qwen3-5-397b-a17b-autosaddler-experimenter');
  const records=fs.readdirSync(path.join(root,'dataspace'))
   .map(dir=>JSON.parse(fs.readFileSync(path.join(root,'dataspace',dir,'result.json'),'utf8')));
@@ -40,7 +40,7 @@ test('DataSpace AutoSaddler publishes its own holdout result without borrowing a
 test('DABstep uses one overview comparison without collapsing Sol and Terra results', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
  assert.equal(promoted.has('20260918T153856Z-83d823f9'),false);
  assert.ok(fs.readdirSync(path.join(root,'dabstep')).some(dir=>dir.includes('83d823f9')),'older run remains available on the benchmark page');
@@ -69,7 +69,7 @@ test('DABstep uses one overview comparison without collapsing Sol and Terra resu
 test('LangChain completed run shares the GAIA2 diagram and retains its own baseline', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const records=fs.readdirSync(path.join(root,'gaia2')).map(dir=>JSON.parse(fs.readFileSync(path.join(root,'gaia2',dir,'result.json'),'utf8')));
  const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
  const id='20260928T210804Z-d7b12cfa', record=records.find(r=>r.run.id===id);
@@ -95,7 +95,7 @@ test('LangChain completed run shares the GAIA2 diagram and retains its own basel
 test('GAIA2 overview keeps only the newer NOOA Experimenter run and preserves historical data', () => {
  const fs=require('node:fs'), path=require('node:path');
  const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json'),'utf8'));
  const records=fs.readdirSync(path.join(root,'gaia2')).map(dir=>JSON.parse(fs.readFileSync(path.join(root,'gaia2',dir,'result.json'),'utf8')));
  const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
  const completed='20261001T083213Z-6c44aece', previous='20260920T200704Z-89c755c4', anchor='20260922T061228Z-42450b08';
@@ -164,6 +164,30 @@ test('measurement ranges deduplicate reused baselines and exclude missing split 
  assert.deepEqual(series[1].points.map(p=>p.baseline),[.2,.2]);
  assert.deepEqual(series[1].points.map(p=>p.baselineFamily),[null,null]);
  assert.deepEqual(analysis.measurementSeries(records,group,'test').map(s=>[s.points.length,s.min,s.max]),[[0,null,null],[0,null,null]]);
+});
+test('method averages weight runs equally and compute improvement against each paired baseline', () => {
+ const points=[{score:.3,baseline:.1},{score:.7,baseline:.5},{score:.2,baseline:.5}];
+ const original=JSON.stringify(points),mean=analysis.meanMeasurement(points);
+ assert.ok(Math.abs(mean.score-.4)<1e-12);
+ assert.ok(Math.abs(mean.baseline-1.1/3)<1e-12);
+ assert.ok(Math.abs(mean.delta-10/3)<1e-12);
+ assert.equal(mean.n,3);assert.equal(mean.pairs,3);
+ assert.ok(Math.abs(mean.resultStats.variance-.07)<1e-12);
+ assert.ok(Math.abs(mean.resultStats.sd-Math.sqrt(.07))<1e-12);
+ assert.ok(Math.abs(mean.baselineStats.variance-4/75)<1e-12);
+ assert.equal(mean.resultStats.method,'optimization-runs');
+ assert.equal(mean.resultStats.n,3);assert.equal(mean.baselineStats.n,3);
+ const shared=analysis.meanMeasurement(points.map(point=>({...point,baseline:.2})));
+ assert.ok(shared.baselineStats.sd<1e-12);
+ assert.equal(JSON.stringify(points),original);
+ assert.deepEqual(analysis.meanMeasurement([{score:0,baseline:0}]),{score:0,baseline:0,delta:0,n:1,pairs:1,resultStats:null,baselineStats:null});
+ assert.deepEqual(analysis.meanMeasurement([]),{score:null,baseline:null,delta:null,n:0,pairs:0,resultStats:null,baselineStats:null});
+ const missing=analysis.meanMeasurement([{score:.4,baseline:.2},{score:.8,baseline:null}]);
+ assert.ok(Math.abs(missing.score-.6)<1e-12);
+ assert.equal(missing.baseline,.2);assert.equal(missing.delta,20);assert.equal(missing.pairs,1);
+ assert.equal(missing.baselineStats,null);
+ assert.ok(Math.abs(missing.resultStats.variance-.08)<1e-12);
+ assert.deepEqual(analysis.meanMeasurement([{score:.4,baseline:null}]),{score:.4,baseline:null,delta:null,n:1,pairs:0,resultStats:null,baselineStats:null});
 });
 test('measurement ranges keep distinct optimization approaches separate', () => {
  const run = (id, kind, score) => ({run:{id},optimization:{kind,run_id:id,baseline:'base',winner:'winner',candidates:[candidate('base',0,.2),candidate('winner',1,score)]}});

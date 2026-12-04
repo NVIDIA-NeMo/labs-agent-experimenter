@@ -108,7 +108,25 @@ Use the test view for final comparisons. Runs with different task sets, models,
 judges, or evaluation settings may not be directly comparable. The overview shows
 curated runs; other saved runs remain available in benchmark detail pages.
 
-In the optimization overview, a lighter capped line around a point shows the
+The optimization overview shows one mean starting baseline and mean result per
+method, with equal weight per optimization run. Improvement is the mean of each
+run's result minus its own baseline, in percentage points. Reused baselines count
+once per paired run. Missing baselines are excluded from baseline and improvement
+means; the number of available pairs is shown when incomplete. Method, baseline
+family, and Rationalizer study groups remain separate. Expand **Show runs and
+evaluation variance** beneath a benchmark to reveal each run with its evaluation
+spread, on the same score axis as the averages. Hover over bars for SD, variance,
+and sample counts. Click an individual run's point to inspect its full results.
+
+Bars around method averages show mean ± one sample standard deviation across
+optimization runs, using denominator `n - 1`. Baseline bars use the starting
+scores paired with those runs, including reused baselines. A single run cannot
+estimate variation across optimization runs. This observed spread includes
+evaluation noise; it is not an isolated estimate of optimizer variance or a
+confidence interval. Within-run evaluation variability is shown separately and
+is not added to the across-run variance.
+
+In the individual-run plots, a lighter capped line around a point shows the
 mean ± one sample standard deviation of complete attempts over the same task
 manifest. Variance uses the attempt means with denominator `n - 1`; individual
 attempts are not plotted. Hover over a bar for the count, standard deviation,

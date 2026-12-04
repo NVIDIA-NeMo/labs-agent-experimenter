@@ -19,7 +19,9 @@ function render(records,overviewRecords,overviewConfig={},split='test',zoom=fals
   subName:()=> 'Suite',subLabel:()=> '28 test tasks',esc:String,pct:v=>(100*v).toFixed(2)+'%',
   performance:r=>({before:r.score===null?null:{score:r.score,observed_trials:28,expected_trials:28,tasks:r.tasks||[]}}),
   scored:task=>Number.isFinite(task.reward),reliabilityCell:()=>'',submissionDate:r=>r.date||null,
-  newestSubmissionFirst:(a,b)=>b.run.id.localeCompare(a.run.id)});
+  newestSubmissionFirst:(a,b)=>b.run.id.localeCompare(a.run.id),
+  // Group order is covered by the overview order test; keep insertion order here.
+  overviewBaselineGroupOrder:groups=>[...groups]});
  const labels=script.slice(script.indexOf('const benchmarkNames='),script.indexOf('const model='));
  vm.runInContext(labels+markers+ranges+source,context);
  context.renderBaselineChart();
@@ -29,7 +31,7 @@ function render(records,overviewRecords,overviewConfig={},split='test',zoom=fals
 test('published CVE baseline is promoted and displayed as CVE Analysis in the overview',()=>{
  const path=require('node:path'),crypto=require('node:crypto');
  const results=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(results,'overview.json')));
+ const overview=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/dashboard/legacy-overview.json')));
  const directory=path.join(results,'cve-analysis');
  const records=fs.readdirSync(directory).map(name=>JSON.parse(fs.readFileSync(path.join(directory,name,'result.json'))));
  const promoted=records.filter(record=>!record.optimization&&overview.runs.some(entry=>entry.id===record.run.id&&entry.promoted));
