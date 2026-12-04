@@ -30,7 +30,7 @@
     },
     {
       "id": "20261103T105217Z-5a092706",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261029T172814Z-cdf6868c",
@@ -50,7 +50,7 @@
     },
     {
       "id": "20261110T184413Z-359bb860",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261029T120650Z-c8be36dc",
@@ -258,11 +258,11 @@
     },
     {
       "id": "20261110T184148Z-47046b4a",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261110T184412Z-09a4681a",
-      "promoted": false
+      "promoted": true
     },
     {
       "id": "20261113T152541Z-5de7f684",
@@ -392,6 +392,8 @@
       "id": "tau-banking-blog-methods",
       "runs": [
         "20261030T091808Z-d325ad76",
+        "20261103T105217Z-5a092706",
+        "20261110T184413Z-359bb860",
         "20261118T130341Z-509ccf0a"
       ],
       "baseline": "20261030T091808Z-d325ad76",
@@ -411,6 +413,15 @@
         "20261106T085400Z-cfbbe7c0"
       ],
       "baseline": "20261118T093244Z-654fbfba"
+    },
+    {
+      "id": "digbench-rationalizer-studies",
+      "runs": [
+        "20261110T184412Z-09a4681a",
+        "20261125T103910Z-61a63baa"
+      ],
+      "baseline": "20261110T184412Z-09a4681a",
+      "baseline_mode": "per-run"
     }
   ],
   "measurement_groups": [
@@ -431,6 +442,30 @@
         "20261106T085400Z-cfbbe7c0"
       ],
       "note": "Three runs each of Experimenter, AutoSaddler and Codex Plain against one shared three-attempt baseline. The first Experimenter and AutoSaddler runs used an earlier Experimenter revision than their repeats. Points show each run; spread reflects run-to-run variation, not confidence intervals."
+    },
+    {
+      "anchor": "20261030T091808Z-d325ad76",
+      "baseline": [
+        "20261110T164021Z-daa0cef8"
+      ],
+      "optimization": [
+        "20261030T091808Z-d325ad76",
+        "20261103T105217Z-5a092706",
+        "20261110T184413Z-359bb860",
+        "20261118T130341Z-509ccf0a"
+      ],
+      "note": "Observed spread across three AutoSaddler optimization runs; Experimenter has one run. Each result is paired with its own baseline. Runs 2 and 3 reuse the same baseline evaluation. Repository revisions differ across runs, and the third AutoSaddler winner used a 600-step conversation limit versus 200 for its baseline. These differences do not isolate optimizer variance. Bars show variation across evaluation attempts, not across optimization runs."
+    },
+    {
+      "anchor": "20261110T184412Z-09a4681a",
+      "baseline": [
+        "20261110T184148Z-47046b4a"
+      ],
+      "optimization": [
+        "20261110T184412Z-09a4681a",
+        "20261125T103910Z-61a63baa"
+      ],
+      "note": "Two separate Experimenter studies: Terra Rationalizer and Astra Rationalizer, one run each. Both use Terra as the improver and DeepSeek V4 Flash as the evaluated agent. Each result is paired with its own fresh baseline. Different baselines, revisions and recovery conditions mean this is not a controlled comparison of Rationalizer models. Scores show held-out mean per-game progress; the standalone baseline chart uses weighted levels solved."
     }
   ],
   "publication_normalization": {

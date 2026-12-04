@@ -43,13 +43,13 @@ test('overview uses curated benchmark order with newest-first ties and unknown b
 const record = (id, kind, baseline, score, winner = 'result') => ({run:{id},optimization:{kind,baseline:'base',winner,candidates:[
  {id:'base',evaluations:{validation:{score:baseline}}}, {id:'result',evaluations:{validation:{score}}},
 ]}});
-test('live overview plots the newest Tau AutoSaddler run and Experimenter with their own baselines', () => {
+test('live overview plots all three Tau AutoSaddler runs and Experimenter with their own baselines', () => {
  const path=require('node:path'),root=path.join(__dirname,'../experiments/results');
  const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json')));
  const records=fs.readdirSync(path.join(root,'tau-banking')).map(name=>JSON.parse(fs.readFileSync(path.join(root,'tau-banking',name,'result.json'))));
  const promoted=new Set(overview.runs.filter(entry=>entry.promoted).map(entry=>entry.id));
  const selected=records.filter(record=>record.optimization&&promoted.has(record.run.id));
- const expected=['20261030T091808Z-d325ad76','20261118T130341Z-509ccf0a'];
+ const expected=['20261030T091808Z-d325ad76','20261103T105217Z-5a092706','20261110T184413Z-359bb860','20261118T130341Z-509ccf0a'];
  assert.deepEqual(selected.map(record=>record.run.id).sort(),expected);
  for(const record of selected)assert.ok(overview.subbenchmarks.some(entry=>entry.promoted&&entry.benchmark===record.run.benchmark&&entry.id===record.subbenchmark.id));
  const overrides=new Map(overview.comparisons.flatMap(group=>group.runs.map(id=>[id,{id:group.id,baseline:group.baseline,baselineMode:group.baseline_mode}])));
@@ -62,7 +62,7 @@ test('live overview plots the newest Tau AutoSaddler run and Experimenter with t
   const plot=context.overviewGraph(comparisons[0],value=>value*100);
   const points=plot.series.flatMap(series=>series.points);
   assert.deepEqual(Array.from(points,point=>point.id).sort(),expected);
-  assert.equal(plot.series.find(series=>series.kind==='autosaddler').points.length,1);
+  assert.equal(plot.series.find(series=>series.kind==='autosaddler').points.length,3);
   assert.equal(plot.series.find(series=>series.kind==='experimenter').points.length,1);
   for(const point of points){
    const record=records.find(record=>record.run.id===point.id);
@@ -70,28 +70,51 @@ test('live overview plots the newest Tau AutoSaddler run and Experimenter with t
    assert.equal(point.baseline,baseline.attempt_statistics?.mean??baseline.task_repeat_statistics?.mean??baseline.score);
    assert.ok(plot.marks.includes(`href="#run=${point.id}"`));
   }
-  assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,2);
+  assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,4);
+  const labels=context.compactOverviewLabels(plot);
+  assert.match(labels,/AutoSaddler · NOOA · n=3/);
+  assert.match(labels,/Experimenter · NOOA · n=1/);
+  if(split==='test')assert.match(labels,/20\.24%–36\.90%/);
+  assert.match(plot.note,/600-step conversation limit/);
  }
 });
-test('live overview shows the newest DiG Experimenter (Astra Rationalizer) regression and standalone baseline', () => {
+test('live overview keeps Terra and Astra Rationalizer studies distinct with their own baselines', () => {
  const path=require('node:path'),root=path.join(__dirname,'../experiments/results');
  const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json')));
  const records=fs.readdirSync(path.join(root,'digbench')).map(name=>JSON.parse(fs.readFileSync(path.join(root,'digbench',name,'result.json'))));
  const promoted=new Set(overview.runs.filter(entry=>entry.promoted).map(entry=>entry.id));
  const selected=records.filter(record=>promoted.has(record.run.id));
- assert.deepEqual(selected.map(record=>record.run.id).sort(),['20261118T190314Z-39176354','20261125T103910Z-61a63baa']);
- const optimization=selected.find(record=>record.optimization);
- assert.ok(overview.subbenchmarks.some(entry=>entry.promoted&&entry.benchmark==='digbench'&&entry.id===optimization.subbenchmark.id));
- const comparisons=analysis.sharedOptimizationComparisons(selected,'test');
- assert.equal(comparisons.length,1);
- const approach=comparisons[0].approaches[0];
- assert.equal(approach.record,optimization);
- assert.equal(approach.candidate.id,'agent-4');
- assert.ok(approach.delta<0);
- assert.equal(approach.evaluation.error_count,0);
- const plot=graph(selected,overview,'test');
- assert.ok(plot.marks.includes(`href="#run=${optimization.run.id}"`));
- assert.match(plot.marks,/attached-baseline/);
+ assert.deepEqual(selected.map(record=>record.run.id).sort(),['20261110T184148Z-47046b4a','20261110T184412Z-09a4681a','20261118T190314Z-39176354','20261125T103910Z-61a63baa']);
+ const overrides=new Map(overview.comparisons.flatMap(group=>group.runs.map(id=>[id,{id:group.id,baseline:group.baseline,baselineMode:group.baseline_mode}])));
+ for(const split of ['test','validation']){
+  const comparisons=analysis.sharedOptimizationComparisons(selected,split,overrides);
+  assert.equal(comparisons.length,1);
+  const comparison=comparisons[0];
+  assert.equal(comparison.baselineMode,'per-run');
+  assert.equal(comparison.approaches.length,2,'same improver must not collapse different Rationalizers');
+  const context=vm.createContext({records,overviewConfig:overview,dashboardAnalysis:analysis,scoreSplit:()=>split,esc:String,pct:value=>(value*100).toFixed(2)+'%',optimizationLabel:()=> 'Experimenter'});
+  vm.runInContext(performanceSource,context);vm.runInContext(graphSource,context);
+  const plot=context.overviewGraph(comparison,value=>value*100);
+  assert.equal(plot.series.length,2);
+  assert.ok(plot.series.every(series=>series.points.length===1));
+  assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,2);
+  for(const approach of comparison.approaches){
+   const point=plot.series.flatMap(series=>series.points).find(point=>point.id===approach.record.run.id);
+   const baseline=analysis.baselineEvidence(approach.record,split).evaluation;
+   assert.equal(point.baseline,baseline.attempt_statistics?.mean??baseline.task_repeat_statistics?.mean??baseline.score);
+   assert.ok(plot.marks.includes(`href="#run=${approach.record.run.id}"`));
+   assert.match(context.comparisonApproachLabel(comparison,approach),/Rationalizer/);
+   if(split==='test')assert.ok(approach.delta<0);
+  }
+  const labels=context.compactOverviewLabels(plot);
+  assert.match(labels,/Terra Rationalizer · n=1/);
+  assert.match(labels,/Astra Rationalizer · n=1/);
+  if(split==='test'){
+   assert.match(labels,/36\.31% → 19\.96%/);
+   assert.match(labels,/27\.78% → 24\.25%/);
+  }
+  assert.match(plot.note,/not a controlled comparison/);
+ }
 });
 test('published Tau baseline repeats stay recorded but are excluded from overview graphs', () => {
  const path=require('node:path'),crypto=require('node:crypto');

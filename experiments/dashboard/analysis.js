@@ -163,7 +163,8 @@ const dashboardAnalysis = (() => {
       for (const record of members) {
         if (!baselineLocked || baselineMode === 'per-run') baseline = preferEvidence(baseline, baselineEvidence(record, split));
         const outcome = optimizationOutcome(record, split), kind = optimizationKind(record);
-        const approachKey = JSON.stringify([kind, record.run.baseline, record.optimization.models?.smart]);
+        const approachKey = JSON.stringify([kind, record.run.baseline, record.optimization.models?.smart,
+          record.optimization.models?.rationalizer]);
         const prior = byApproach.get(approachKey);
         const approachBaseline = preferEvidence(prior?.baseline, baselineEvidence(record, split));
         const preferredOutcome = outcome && (!prior?.outcome || outcome.evaluation.score > prior.outcome.evaluation.score)
@@ -189,7 +190,7 @@ const dashboardAnalysis = (() => {
       if (!record) continue;
       const kind = optimizationKind(record);
       const baselineFamily = record.run.baseline || null;
-      const key = JSON.stringify([kind, baselineFamily]);
+      const key = JSON.stringify([kind, baselineFamily, record.optimization?.models?.rationalizer]);
       if (!optimizationGroups.has(key)) optimizationGroups.set(key, {kind, baselineFamily, ids: []});
       optimizationGroups.get(key).ids.push(id);
     }

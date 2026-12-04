@@ -230,7 +230,15 @@ function overviewBaselineGroupOrder(groups){return [...groups].sort((a,b)=>overv
 function approachMarker(kind){return kind==='coding-agent-control'?'codex-marker':kind==='experimenter-codex'?'experimenter-codex-marker':kind==='experimenter'?'experimenter-marker':kind==='autosaddler'?'autosaddler-marker':'winner-marker';}
 function baselineMarker(family){return family?.includes('langchain')?'langchain-baseline-marker':family?.includes('nooa')?'nooa-baseline-marker':'baseline-marker';}
 function baselineFamilyLabel(family){return family?.includes('langchain')?'LangChain':family?.includes('nooa')?'NOOA':family||'baseline';}
+function rationalizerLabel(record){
+ const models=record.optimization?.models,reference=models?.rationalizer||models?.smart;
+ const model=typeof reference==='string'?reference:reference?.model;
+ const label=model?.split('/').at(-1)||'Unknown';
+ const short=label.match(/(?:^|-)(terra|astra)$/i)?.[1];
+ return (short?short[0].toUpperCase()+short.slice(1):label)+' Rationalizer';
+}
 function comparisonApproachLabel(comparison,approach){
+ if(comparison.members?.some(record=>record.optimization?.models?.rationalizer))return optimizationLabel(approach.record)+' · '+rationalizerLabel(approach.record);
  const record=approach.record,duplicate=comparison.approaches.filter(item=>item.kind===approach.kind).length>1;
  const smart=record.optimization?.models?.smart;
  return optimizationLabel(record)+(duplicate?' · '+baselineFamilyLabel(record.run.baseline):'')+(duplicate&&smart?' · '+modelLabel(smart):'');
@@ -244,8 +252,13 @@ function overviewMeasurements(comparison){
   ||null;
  const selection=group||{baseline:[],optimization:comparison.approaches.map(approach=>approach.record.run.id)};
  const optimization=[...new Set([...selection.optimization,...comparison.approaches.map(approach=>approach.record.run.id)])];
- const series=dashboardAnalysis.measurementSeries(records,{...selection,optimization},scoreSplit()).filter(s=>s.role==='optimization'&&s.points.length);
- return {series,grouped:!!group};
+ let series=dashboardAnalysis.measurementSeries(records,{...selection,optimization},scoreSplit()).filter(s=>s.role==='optimization'&&s.points.length);
+ const distinguishRationalizers=comparison.members?.some(record=>record.optimization?.models?.rationalizer);
+ if(distinguishRationalizers)series=series.map(series=>{
+  const record=records.find(record=>record.run.id===series.points[0].id);
+  return {...series,label:optimizationLabel(record)+' · '+rationalizerLabel(record)};
+ });
+ return {series,grouped:!!group,note:group?.note};
 }
 function attemptRange(stats,position,top,marker,label,height=10){
  if(!stats)return '';
@@ -262,7 +275,7 @@ function overviewGraph(comparison,position,measurements=overviewMeasurements(com
  const marks=series.map(series=>{
   rows.push({series,top:y+7*(series.points.length-1)});
   const marker=approachMarker(series.kind);
-  const label=(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):'');
+  const label=series.label||(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):'');
   const dots=series.points.map(point=>{
    const top=y;y+=14;
    if(series.role==='baseline')return `<i class="progress-point ${baselineMarker(records.find(record=>record.run.id===point.id)?.run.baseline)} independent-baseline" style="left:${position(point.score)}%;top:${top-5}px" title="${esc('Independent baseline evaluation '+pct(point.score)+' · '+point.id)}"></i>`;
@@ -278,7 +291,7 @@ function overviewGraph(comparison,position,measurements=overviewMeasurements(com
   y+=measurements.compact?Math.max(18,64-14*series.points.length):18;
   return dots;
  }).join('');
- const description=series.map(s=>`${labels[s.kind]||s.kind} · n=${s.points.length}${s.points.length?' · '+pct(s.min)+(s.points.length>1?'–'+pct(s.max):''):''}`).join('; ');
+ const description=series.map(s=>`${s.label||labels[s.kind]||s.kind} · n=${s.points.length}${s.points.length?' · '+pct(s.min)+(s.points.length>1?'–'+pct(s.max):''):''}`).join('; ');
  return {marks,height:y,description,rows,approachCount:series.filter(s=>s.role==='optimization').length,...measurements};
 }
 function variationLabels(points){
@@ -301,7 +314,7 @@ function compactOverviewLabels(graph){
   if(runs.some(run=>run.run.status!=='completed'))badges.push('partial');
   if(points.some(point=>point.manual))badges.push('validation-selected');
   if(series.role==='optimization'&&points.some(point=>point.baseline===null))badges.push('baseline missing');
-  const label=(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):'')+(repeated?' · n='+points.length:'');
+  const label=(series.label||(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):''))+(repeated||graph.grouped?' · n='+points.length:'');
   const variationLabel=variationLabels(points);
   const variation=variationLabel?`<small>${variationLabel.mean[0].toUpperCase()+variationLabel.mean.slice(1)} · bars ±1 ${variationLabel.spread}</small>`:'';
   return `<div class="compact-score" style="top:${top}px" title="${esc(points.map(point=>point.id).join('\n'))}"><div>${esc(label)}</div><strong>${score}</strong>${delta===null?'':` <span>${delta>0?'+':''}${delta.toFixed(2)} pp</span>`}${repeated?'<small>Observed min–max</small>':''}${variation}${badges.length?`<div class="compact-badges">${badges.map(badge=>`<span>${esc(badge)}</span>`).join('')}</div>`:''}</div>`;
@@ -356,7 +369,7 @@ function renderProgress(){
     const run=records.find(record=>record.run.id===point.id);
     return `<li><a href="#${encodeURIComponent(family(run))}/${run.subbenchmark.id}/${encodeURIComponent(run.run.id)}">${esc(run.run.id)}</a> · ${esc(run.run.baseline||'Baseline')} · ${esc(run.optimization?.models?.smart?modelName(run.optimization.models.smart):'')} ${esc(scoreSplit()==='test'?[run.source?.test_retry_protocol,run.source?.baseline_test_note].filter(Boolean).join(' '):'')}</li>`;
    }).join('');
-   return `<article class="progress-row compact-overview" data-progress-run="${esc(r.run.id)}"><div class="progress-label"><a href="${href}"><strong>${esc(name(family(r)))}</strong></a><span>${esc(subName(r))} · ${esc(subLabel(r))}</span><span>${esc(modelLabel(model(r)))}</span>${official?`<span title="${esc(official.scope+' · not directly comparable')}">External SOTA ${pct(official.score)} · reference only</span>`:''}</div><div class="progress-track" style="height:${graph.height}px" role="group" aria-label="${esc(graph.description+officialLabel)}">${graph.marks}${officialMarker}</div><div class="compact-labels" style="height:${graph.height}px">${compactOverviewLabels(graph)}</div><details class="compact-details"><summary>Details · runs, coverage and provenance</summary><div class="progress-scores">${overviewScoreCards({...graph,grouped:false},comparison)}</div><ul>${links}</ul>${official?`<p>External SOTA ${pct(official.score)} · ${esc(official.scope)} · not directly comparable. <a href="${esc(official.source_url)}" target="_blank" rel="noreferrer">Source</a></p>`:''}</details></article>`;
+   return `<article class="progress-row compact-overview" data-progress-run="${esc(r.run.id)}"><div class="progress-label"><a href="${href}"><strong>${esc(name(family(r)))}</strong></a><span>${esc(subName(r))} · ${esc(subLabel(r))}</span><span>${esc(modelLabel(model(r)))}</span>${official?`<span title="${esc(official.scope+' · not directly comparable')}">External SOTA ${pct(official.score)} · reference only</span>`:''}</div><div class="progress-track" style="height:${graph.height}px" role="group" aria-label="${esc(graph.description+officialLabel)}">${graph.marks}${officialMarker}</div><div class="compact-labels" style="height:${graph.height}px">${compactOverviewLabels(graph)}</div>${graph.note?`<p class="measurement-caption">${esc(graph.note)}</p>`:''}<details class="compact-details"><summary>Details · runs, coverage and provenance</summary><div class="progress-scores">${overviewScoreCards({...graph,grouped:false},comparison)}</div><ul>${links}</ul>${official?`<p>External SOTA ${pct(official.score)} · ${esc(official.scope)} · not directly comparable. <a href="${esc(official.source_url)}" target="_blank" rel="noreferrer">Source</a></p>`:''}</details></article>`;
  }).join('');
 }
 function renderOfficialFrontiers(){
