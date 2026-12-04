@@ -23,10 +23,11 @@ The preparer verifies the SHA-256 digest of every downloaded Harbor file. The
 filesystem revision is embedded in the generated sidecar Dockerfile and is
 downloaded only while Docker builds the generated task environment.
 
-The fetched Harbor template currently installs an unpinned standalone
-`fastmcp`. Preparation removes that install and uses the MCP version pinned by
-ARE 1.2.0, with the corresponding server startup API. This keeps generated
-sidecars reproducible and avoids an incompatible dependency upgrade.
+Preparation pins the template's standalone `fastmcp` to 4.1.4. The local
+`sidecar_runtime.py` uses ARE 1.2.0's native turn triggers and placeholder
+mapping so real agent deliveries unlock subsequent user messages and replies.
+Oracle agent actions remain disabled. Native turn transitions retain the
+sidecar's manually advanced, paused clock.
 
 Review the upstream terms before use. The two Hugging Face dataset cards label
 the data CC BY 4.0 and include additional notices for Llama-generated and
@@ -47,6 +48,13 @@ them to `benchmarks/gaia2/datasets/`. Expect approximately 810 MB of source
 downloads, 2.7 GB of working cache, 505 MB of compressed scenarios, and 259 MB
 for the filesystem downloaded during the first sidecar image build.
 
+Tasks prepared before the turn-trigger fix must be regenerated in a new output
+directory. `--resume` rejects tasks with a missing or outdated local runtime.
+Keep previous datasets and results intact, and use fresh experiment directories
+and baseline evaluations for the corrected harness. Frozen-agent retests measure
+the harness's impact; a new optimization run is needed to assess search behavior
+on the corrected training and validation environments.
+
 Preparation refuses to overwrite existing tasks. Use `--resume` after an
 interruption or `--clean` to deliberately recreate the output. To prepare only
 the tasks required by a smoke run, pass a JSON array or `{"task_ids": [...]}`
@@ -65,6 +73,19 @@ Run the offline contract tests before a live smoke:
 ```bash
 uv run --frozen pytest tests/test_gaia2_local_benchmark.py
 ```
+
+To check native multi-turn progression without model calls, use an already-built
+sidecar image and the checksum-pinned template cache created during preparation:
+
+```bash
+GAIA2_SIDECAR_IMAGE=<prepared-sidecar-image> \
+GAIA2_HARBOR_TEMPLATES=benchmarks/gaia2/.cache/harbor \
+uv run --frozen pytest tests/test_gaia2_local_benchmark.py -m integration -k sidecar_turns
+```
+
+The isolated check disables networking and verifies that follow-ups wait for
+their prerequisite delivery, successive turns progress, and the clock stays
+paused. It also executes every source statement in the local runtime.
 
 The generated task agent has an empty allowlist; the experiment contract's
 `allowed_hosts` adds the host of `INFERENCE_BASE_URL`. The verifier has public

@@ -7,6 +7,8 @@ import gzip
 import importlib.util
 import io
 import json
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -103,13 +105,16 @@ url = "http://are-sidecar:8000/mcp"
         "environment/are-sidecar/Dockerfile": (
             "RUN pip install --no-cache-dir fastmcp\n"
             'snapshot_download(\n    repo_id="example",\n    repo_type="dataset",\n)\n'
+            "COPY are_mcp_server.py .\n"
         ),
         "environment/are-sidecar/are_mcp_server.py": (
             "from __future__ import annotations\n"
             "from dataclasses import asdict, is_dataclass\n"
             "from fastmcp import FastMCP\n"
+            "from are.simulation.environment import Environment, EnvironmentConfig, EnvironmentType\n"
             'mcp = FastMCP("are-gaia2")\n'
             "scenario_json = SCENARIO_PATH.read_text()\n"
+            "scenario.initialize()\n"
             'mcp.run(transport="streamable-http", host="0.0.0.0", port=port)\n'
         ),
         "tests/test.sh": "#!/bin/bash\n",
@@ -178,11 +183,169 @@ def test_generated_task_is_valid_and_keeps_oracles_private(prepare: ModuleType, 
     assert "mcp.server.fastmcp" not in server
     assert 'mcp.run(transport="streamable-http", host="0.0.0.0", port=port)' in server
     assert 'gzip.open(SCENARIO_PATH, mode="rt", encoding="utf-8")' in server
+    assert "initialize_scenario(scenario)" in server
+    assert "from gaia2_runtime import ManualClockEnvironment as Environment" in server
+    assert "COPY are_mcp_server.py gaia2_runtime.py ./" in sidecar
+    assert (destination / "environment/are-sidecar/gaia2_runtime.py").read_bytes() == (
+        BENCHMARK / "sidecar_runtime.py"
+    ).read_bytes()
     assert gzip.open(destination / "environment/scenario.json.gz", "rt", encoding="utf-8").read().endswith("\n")
     assert (destination / "tests/oracle_answer.txt").read_text(encoding="utf-8") == "Done\n"
     assert not any("oracle" in path.name for path in (destination / "environment").rglob("*"))
     with pytest.raises(prepare.PreparationError, match="Refusing to overwrite"):
         prepare.write_task(destination, prepare.metadata(source_record(), "execution"), templates())
+
+
+@pytest.mark.parametrize(
+    ("relative", "missing", "message"),
+    [
+        pytest.param(
+            "environment/are-sidecar/Dockerfile",
+            "COPY are_mcp_server.py .",
+            "server COPY",
+            id="reject-changed-sidecar-copy",
+        ),
+        pytest.param(
+            "environment/are-sidecar/are_mcp_server.py",
+            "from are.simulation.environment import Environment, EnvironmentConfig, EnvironmentType",
+            "environment import",
+            id="reject-changed-environment-import",
+        ),
+        pytest.param(
+            "environment/are-sidecar/are_mcp_server.py",
+            "scenario.initialize()",
+            "scenario initialization",
+            id="reject-changed-scenario-initialization",
+        ),
+    ],
+)
+def test_sidecar_patch_requires_expected_template(
+    prepare: ModuleType, relative: str, missing: str, message: str
+) -> None:
+    template = templates()[relative].replace(missing, "")
+    with pytest.raises(prepare.PreparationError, match=message):
+        prepare.adapt_harbor_file(relative, template)
+
+
+@pytest.mark.parametrize(
+    "runtime_state", ["missing", "outdated", "current"], ids=["legacy-task", "stale-runtime", "current-runtime"]
+)
+def test_resume_requires_current_sidecar(
+    prepare: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, runtime_state: str
+) -> None:
+    monkeypatch.setattr(prepare, "CONFIGURATIONS", ("adaptability",))
+    monkeypatch.setattr(prepare, "EXPECTED_PER_CONFIGURATION", 1)
+    monkeypatch.setattr(prepare, "records", lambda _: [source_record()])
+    monkeypatch.setattr(prepare, "fetch_harbor_files", lambda _: templates())
+    destination = tmp_path / "tasks" / "gaia2-adaptability-example-1"
+    runtime = destination / "environment/are-sidecar/gaia2_runtime.py"
+    runtime.parent.mkdir(parents=True)
+    if runtime_state != "missing":
+        runtime.write_bytes((BENCHMARK / "sidecar_runtime.py").read_bytes() if runtime_state == "current" else b"old")
+    if runtime_state == "current":
+        assert prepare.prepare(tmp_path / "tasks", tmp_path / "cache", None, True) == (0, 1)
+    else:
+        with pytest.raises(prepare.PreparationError, match="prepare into a new output directory"):
+            prepare.prepare(tmp_path / "tasks", tmp_path / "cache", None, True)
+
+
+@pytest.mark.integration
+def test_sidecar_turns(prepare: ModuleType, tmp_path: Path) -> None:
+    image = os.environ["GAIA2_SIDECAR_IMAGE"]
+    cache = Path(os.environ["GAIA2_HARBOR_TEMPLATES"])
+    events = []
+    previous = None
+    for index in range(3):
+        identifier = f"user-{index}"
+        events.append(
+            {
+                "class_name": "Event",
+                "event_type": "USER",
+                "event_time": 1000 + index * 2,
+                "event_id": identifier,
+                "dependencies": [previous] if previous else [],
+                "event_relative_time": 1 if previous else 0,
+                "action": {
+                    "action_id": "",
+                    "app": "AgentUserInterface",
+                    "function": "send_message_to_agent",
+                    "args": [
+                        {
+                            "name": "content",
+                            "value": ["First", "Second", "Third"][index] + " request",
+                            "value_type": "str",
+                        }
+                    ],
+                },
+            }
+        )
+        previous = f"oracle-{index}"
+        events.append(
+            {
+                "class_name": "OracleEvent",
+                "event_type": "AGENT",
+                "event_time": 1001 + index * 2,
+                "event_id": previous,
+                "dependencies": [identifier],
+                "event_relative_time": 1,
+                "action": {
+                    "action_id": "",
+                    "app": "AgentUserInterface",
+                    "function": "send_message_to_user",
+                    "args": [{"name": "content", "value": "Complete", "value_type": "str"}],
+                },
+            }
+        )
+    scenario = {
+        "version": "are_simulation_v1",
+        "metadata": {"definition": {"scenario_id": "turn-regression", "start_time": 1000, "duration": None}},
+        "apps": [{"name": "AgentUserInterface", "class_name": "AgentUserInterface", "app_state": {"messages": []}}],
+        "events": events,
+    }
+    item = prepare.metadata(
+        {"id": "turns", "scenario_id": "turn-regression", "data": json.dumps(scenario)}, "adaptability"
+    )
+    task = tmp_path / "task"
+    prepare.write_task(task, item, prepare.fetch_harbor_files(cache))
+    task.chmod(0o755)
+    uv = shutil.which("uv")
+    assert uv is not None
+    uv_copy = tmp_path / "uv"
+    shutil.copy(uv, uv_copy)
+    result = subprocess.run(
+        [
+            "docker",
+            "run",
+            "--rm",
+            "--pull=never",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--tmpfs=/tmp:rw,size=256m",
+            "--mount",
+            f"type=bind,src={uv_copy},dst=/usr/local/bin/uv,readonly",
+            "--mount",
+            f"type=bind,src={task},dst=/task,readonly",
+            "--mount",
+            f"type=bind,src={ROOT / 'tests/gaia2_sidecar_checks.py'},dst=/checks.py,readonly",
+            "--env=SCENARIO_PATH=/task/environment/scenario.json.gz",
+            "--env=EVENT_LOG_PATH=/tmp/events.json",
+            "--env=UV_CACHE_DIR=/tmp/uv-cache",
+            "--entrypoint=/usr/local/bin/uv",
+            image,
+            "run",
+            "--no-project",
+            "--offline",
+            "--python=/usr/local/bin/python",
+            "/checks.py",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=90,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "GAIA2 runtime coverage: 100%" in result.stdout
 
 
 def test_failed_task_write_leaves_no_resumable_directory(
