@@ -61,7 +61,7 @@ class CodeEditBuilderConfig(BaseModel):
     max_fix_attempts: int = Field(
         default=2,
         ge=0,
-        description="Max repair passes after task-shell validation finds a concrete candidate defect.",
+        description="Max repair passes each for task-shell validation and mandatory code-quality failures.",
     )
     max_primary_change_units: int | None = Field(
         default=None,
@@ -1033,39 +1033,52 @@ class CodeEditBuilder(Agent, roles.Builder):
         *,
         original_sources: dict[str, bytes] | None = None,
     ) -> None:
-        """Run bounded task-shell validation and repair for one candidate change."""
+        """Validate task behavior and code quality with separate bounded repair budgets."""
         original_sources = original_sources or {}
+        validation_pass = 0
+        quality_repairs = 0
+        ready_for_promotion = False
 
-        for review_index in range(self._config.max_fix_attempts + 1):
-            can_repair = review_index < self._config.max_fix_attempts
+        while True:
             quality_feedback = await self._check_candidate_quality(workdir, original_sources)
-            if quality_feedback is not None and not can_repair:
-                raise RuntimeError(f"Candidate {workdir.name} failed mandatory code-quality checks: {quality_feedback}")
-            ready_for_promotion = await self._refine_subproblem_with_scripts(
-                workdir,
-                optimization,
-                change,
-                tasks,
-                validation_pass=review_index + 1,
-                can_repair=can_repair,
-                max_primary_change_units=self._config.max_primary_change_units,
-                quality_feedback=quality_feedback,
-            )
-            if ready_for_promotion or not can_repair:
-                final_feedback = await self._check_candidate_quality(workdir, original_sources)
-                if final_feedback is not None:
-                    if can_repair:
-                        continue
+            if quality_feedback is not None:
+                if quality_repairs >= self._config.max_fix_attempts:
                     raise RuntimeError(
-                        f"Candidate {workdir.name} failed mandatory code-quality checks: {final_feedback}"
+                        f"Candidate {workdir.name} failed mandatory code-quality checks: {quality_feedback}"
                     )
-                if ready_for_promotion:
-                    return
+                quality_repairs += 1
+                await self._refine_subproblem_with_scripts(
+                    workdir,
+                    optimization,
+                    change,
+                    tasks,
+                    validation_pass=max(1, validation_pass),
+                    can_repair=True,
+                    max_primary_change_units=self._config.max_primary_change_units,
+                    quality_feedback=quality_feedback,
+                )
+                ready_for_promotion = False
+                continue
+            if ready_for_promotion:
+                return
+            if validation_pass > self._config.max_fix_attempts:
                 logger.warning(
                     f"Promoting {workdir.name} after final task-shell validation remained inconclusive; "
                     "full candidate evaluation will determine acceptance"
                 )
                 return
+            can_repair = validation_pass < self._config.max_fix_attempts
+            validation_pass += 1
+            ready_for_promotion = await self._refine_subproblem_with_scripts(
+                workdir,
+                optimization,
+                change,
+                tasks,
+                validation_pass=validation_pass,
+                can_repair=can_repair,
+                max_primary_change_units=self._config.max_primary_change_units,
+                quality_feedback=None,
+            )
 
     def _verification_tasks_for_change(
         self,

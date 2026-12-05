@@ -13,6 +13,7 @@ having built one.
 import json
 import logging
 import shutil
+from contextlib import nullcontext
 from pathlib import Path
 
 import pytest
@@ -569,3 +570,88 @@ async def test_verify_change_warns_before_promoting_after_bounded_repair_passes(
 
     assert passes == [(1, True), (2, True), (3, False)]
     assert "full candidate evaluation will determine acceptance" in caplog.text
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("budget", "initial_failures", "validations", "expected_repairs", "expected_validations", "rejected"),
+    [
+        pytest.param(2, 0, [(True, 0)], 0, 1, False, id="clean-candidate-is-promoted"),
+        pytest.param(2, 2, [(True, 0)], 2, 1, False, id="quality-repairs-preserve-validation-budget"),
+        pytest.param(2, 0, [(False, 1), (True, 0)], 1, 2, False, id="quality-repair-does-not-skip-validation"),
+        pytest.param(2, 0, [(False, 0), (False, 0), (True, 2)], 2, 3, False, id="final-success-gets-quality-repairs"),
+        pytest.param(
+            2, 0, [(False, 0), (False, 0), (False, 2)], 2, 3, False, id="final-inconclusive-pass-gets-repairs"
+        ),
+        pytest.param(
+            2, 1, [(True, 1), (True, 0)], 2, 2, False, id="quality-repairs-are-shared-across-validation-passes"
+        ),
+        pytest.param(2, 3, [], 2, 0, True, id="persistent-quality-failure-blocks-promotion"),
+        pytest.param(
+            2, 0, [(False, 1), (False, 1), (True, 1)], 2, 3, True, id="later-failures-cannot-reset-repair-budget"
+        ),
+        pytest.param(0, 1, [], 0, 0, True, id="zero-budget-blocks-initial-failure"),
+        pytest.param(0, 0, [(True, 1)], 0, 1, True, id="zero-budget-blocks-final-failure"),
+        pytest.param(0, 0, [(False, 0)], 0, 1, False, id="zero-budget-preserves-inconclusive-promotion"),
+    ],
+)
+async def test_verify_change_keeps_quality_repairs_separate(
+    tmp_path: Path,
+    caplog: pytest.LogCaptureFixture,
+    budget: int,
+    initial_failures: int,
+    validations: list[tuple[bool, int]],
+    expected_repairs: int,
+    expected_validations: int,
+    rejected: bool,
+) -> None:
+    """A failed quality gate gets bounded repairs without consuming task validation."""
+    from experimenter.experimenter.components.coder import CodeEditBuilder, CodeEditBuilderConfig
+    from experimenter.experimenter.components.proposer import CodeChange
+
+    failures = initial_failures
+    validation_results = iter(validations)
+    validation_calls: list[tuple[int, bool]] = []
+    repair_calls: list[tuple[int, bool]] = []
+
+    class ScriptedEditor(CodeEditBuilder):
+        async def _check_candidate_quality(self, workdir: Path, original_sources: dict[str, bytes]) -> str | None:
+            return "candidate tests failed" if failures else None
+
+        async def _refine_subproblem_with_scripts(
+            self,
+            *args: object,
+            validation_pass: int,
+            can_repair: bool,
+            quality_feedback: str | None = None,
+            **kwargs: object,
+        ) -> bool:
+            nonlocal failures
+            if quality_feedback is not None:
+                assert quality_feedback == "candidate tests failed"
+                repair_calls.append((validation_pass, can_repair))
+                failures -= 1
+                # A quality-only repair cannot establish task-level readiness.
+                return True
+            validation_calls.append((validation_pass, can_repair))
+            ready, failures = next(validation_results)
+            return ready
+
+    builder = ScriptedEditor(workspace=tmp_path, config=CodeEditBuilderConfig(max_fix_attempts=budget))
+    expected_error = pytest.raises(RuntimeError, match="mandatory code-quality checks") if rejected else nullcontext()
+    with expected_error, caplog.at_level(logging.WARNING):
+        await builder.verify_change(
+            tmp_path,
+            "validate one change",
+            CodeChange(root_cause="missing behavior", optimization_type="edit_method", task_ids=["task-1"]),
+            [Task(id="task-1")],
+        )
+
+    assert len(repair_calls) == expected_repairs
+    assert all(can_repair for _, can_repair in repair_calls)
+    assert validation_calls == [(index + 1, index < budget) for index in range(expected_validations)]
+    if not rejected:
+        assert failures == 0
+        ready, failures_before_repair = validations[expected_validations - 1]
+        inconclusive = not ready or failures_before_repair > 0
+        assert ("full candidate evaluation will determine acceptance" in caplog.text) == inconclusive
