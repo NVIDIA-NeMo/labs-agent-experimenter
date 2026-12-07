@@ -25,10 +25,9 @@ def main() -> None:
     plt.rcParams.update({"font.size": 10, "svg.hashsalt": "experimenter-stacked"})
     figure, axes = plt.subplots(1, 3, figsize=(15, 5.5), sharey=True)
     colors = {
-        "Codex Plain": "#3076AD",
+        "Codex": "#3076AD",
         "AutoSaddler": "#9A5B9D",
-        "Experimenter": "#568C00",
-        "Experimenter Skill": "#D28732",
+        "Experimentalist": "#568C00",
     }
     names = {"dabstep": "DABstep", "tau-banking": "Tau Banking", "gaia2": "GAIA2"}
     baseline_color = "#DEE3E8"
@@ -65,7 +64,7 @@ def main() -> None:
         ],
         loc="lower center",
         bbox_to_anchor=(0.5, 0.055),
-        ncol=5,
+        ncol=4,
         frameon=False,
     )
     figure.text(
