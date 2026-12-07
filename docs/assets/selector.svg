@@ -2,8 +2,8 @@
 <!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="selector-desc" font-family="DejaVu Sans, Arial, sans-serif" fill="#505050">
-<desc id="selector-desc">An illustrative evolution tree colors every candidate by its score from zero to one. Slate rings mark the survivor pool. The selected subset keeps the highest-scoring candidate and a lower-scoring candidate from a different branch for topological diversity.</desc>
-<defs><marker id="selector-control" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="control-marker" d="M0 0 L12 5 L0 10 Z" fill="#505050"/></marker><marker id="selector-data" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="data-marker" d="M0 0 L12 5 L0 10 Z" fill="#3076AD"/></marker><linearGradient id="selector-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76B900" stop-opacity="0.025"/><stop offset="1" stop-color="#76B900" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7C8F" stop-opacity="0.025"/><stop offset="1" stop-color="#6B7C8F" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#505050" stop-opacity="0.025"/><stop offset="1" stop-color="#505050" stop-opacity="0.025"/></linearGradient></defs>
+<desc id="selector-desc">An illustrative evolution tree colors every candidate by its score from zero to one. Purple rings mark the survivor pool. The selected subset keeps the highest-scoring candidate and a lower-scoring candidate from a different branch for topological diversity.</desc>
+<defs><marker id="selector-control" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="control-marker" d="M0 0 L12 5 L0 10 Z" fill="#505050"/></marker><marker id="selector-data" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="data-marker" d="M0 0 L12 5 L0 10 Z" fill="#3076AD"/></marker><linearGradient id="selector-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76B900" stop-opacity="0.025"/><stop offset="1" stop-color="#76B900" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A5B9D" stop-opacity="0.025"/><stop offset="1" stop-color="#9A5B9D" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="selector-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#505050" stop-opacity="0.025"/><stop offset="1" stop-color="#505050" stop-opacity="0.025"/></linearGradient></defs>
 <style>
 .accent{fill:#76B900}
 @media (prefers-color-scheme: dark) {
@@ -11,8 +11,8 @@
   .accent { fill: #7FA64A; }
   [stroke="#76B900"] { stroke: #7FA64A; }
   [fill="#76B900"] { fill: #7FA64A; }
-  [stroke="#6B7C8F"] { stroke: #AAB9CA; }
-  [fill="#6B7C8F"] { fill: #AAB9CA; }
+  [stroke="#9A5B9D"] { stroke: #A98AAA; }
+  [fill="#9A5B9D"] { fill: #A98AAA; }
   [stroke="#3076AD"] { stroke: #76A2C8; }
   [fill="#3076AD"] { fill: #76A2C8; }
   [stroke="#3076AD"] { stroke: #76A2C8; }
@@ -40,29 +40,29 @@
 <polyline points="480,235 660,455" fill="none" stroke="#505050" stroke-width="3"/>
 <polyline points="1120,235 940,455" fill="none" stroke="#505050" stroke-width="3"/>
 <polyline points="1120,235 1300,455" fill="none" stroke="#505050" stroke-width="3"/>
-<path class="control" d="M 300 489 L 300.0 558.0 Q 300 570 312.0 570.0 L 613.0 570.0 Q 625 570 625.0 582.0 L 625 680" fill="none" stroke="#505050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#selector-control)"/>
+<path class="control" d="M 300 489 L 300.0 558.0 Q 300 570 312.0 570.0 L 688.0 570.0 Q 700 570 700.0 582.0 L 700 680" fill="none" stroke="#505050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#selector-control)"/>
 <path class="control" d="M 940 489 L 940.0 558.0 Q 940 570 952.0 570.0 L 963.0 570.0 Q 975 570 975.0 582.0 L 975 680" fill="none" stroke="#505050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#selector-control)"/>
 <circle class="score-node" style="--score-light:#879C6B;--score-dark:#728359" cx="800" cy="75" r="25"/>
 <circle class="score-node" style="--score-light:#75914E;--score-dark:#768E54" cx="480" cy="235" r="25"/>
 <circle class="score-node" style="--score-light:#7A9456;--score-dark:#748B56" cx="1120" cy="235" r="25"/>
-<circle cx="300" cy="455" r="34" fill="none" stroke="#6B7C8F" stroke-width="4"/>
+<circle cx="300" cy="455" r="34" fill="none" stroke="#9A5B9D" stroke-width="4"/>
 <circle class="score-node" style="--score-light:#6B8C3F;--score-dark:#789452" cx="300" cy="455" r="25"/>
-<circle cx="660" cy="455" r="34" fill="none" stroke="#6B7C8F" stroke-width="4"/>
+<circle cx="660" cy="455" r="34" fill="none" stroke="#9A5B9D" stroke-width="4"/>
 <circle class="score-node" style="--score-light:#60852E;--score-dark:#7A9A4F" cx="660" cy="455" r="25"/>
-<circle cx="940" cy="455" r="34" fill="none" stroke="#6B7C8F" stroke-width="4"/>
+<circle cx="940" cy="455" r="34" fill="none" stroke="#9A5B9D" stroke-width="4"/>
 <circle class="score-node" style="--score-light:#57801E;--score-dark:#7DA04D" cx="940" cy="455" r="25"/>
-<circle cx="1300" cy="455" r="34" fill="none" stroke="#6B7C8F" stroke-width="4"/>
+<circle cx="1300" cy="455" r="34" fill="none" stroke="#9A5B9D" stroke-width="4"/>
 <circle class="score-node" style="--score-light:#698A3B;--score-dark:#789551" cx="1300" cy="455" r="25"/>
-<rect x="500" y="680" width="250" height="115" rx="9" fill="url(#selector-state-fill)" stroke="#6B7C8F" stroke-width="1.8"/>
-<circle cx="555" cy="738" r="34" fill="none" stroke="#6B7C8F" stroke-width="4"/>
+<rect x="500" y="680" width="250" height="115" rx="9" fill="url(#selector-state-fill)" stroke="#9A5B9D" stroke-width="1.8"/>
+<circle cx="555" cy="738" r="34" fill="none" stroke="#9A5B9D" stroke-width="4"/>
 <circle class="score-node" style="--score-light:#6B8C3F;--score-dark:#789452" cx="555" cy="738" r="25"/>
-<rect x="850" y="680" width="250" height="115" rx="9" fill="url(#selector-state-fill)" stroke="#6B7C8F" stroke-width="1.8"/>
-<circle cx="905" cy="738" r="34" fill="none" stroke="#6B7C8F" stroke-width="4"/>
+<rect x="850" y="680" width="250" height="115" rx="9" fill="url(#selector-state-fill)" stroke="#9A5B9D" stroke-width="1.8"/>
+<circle cx="905" cy="738" r="34" fill="none" stroke="#9A5B9D" stroke-width="4"/>
 <circle class="score-node" style="--score-light:#57801E;--score-dark:#7DA04D" cx="905" cy="738" r="25"/>
 <rect x="60" y="910" width="420" height="18" rx="9" fill="url(#selector-score-fill)"/>
-<circle cx="1120" cy="930" r="20" fill="none" stroke="#6B7C8F" stroke-width="4"/>
-<text x="840" y="73" font-size="24.3" font-weight="400"><tspan x="840" dy="0">A₀</tspan></text>
-<text x="840" y="104" font-size="24.3" font-weight="400"><tspan x="840" dy="0">0.46</tspan></text>
+<circle cx="1120" cy="930" r="20" fill="none" stroke="#9A5B9D" stroke-width="4"/>
+<text x="660" y="73" font-size="24.3" font-weight="400"><tspan x="660" dy="0">A₀</tspan></text>
+<text x="660" y="104" font-size="24.3" font-weight="400"><tspan x="660" dy="0">0.46</tspan></text>
 <text x="520" y="233" font-size="24.3" font-weight="400"><tspan x="520" dy="0">A₁</tspan></text>
 <text x="520" y="264" font-size="24.3" font-weight="400"><tspan x="520" dy="0">0.63</tspan></text>
 <text x="1160" y="233" font-size="24.3" font-weight="400"><tspan x="1160" dy="0">A₂</tspan></text>
@@ -80,7 +80,7 @@
 <text x="945" y="736" font-size="24.3" font-weight="400"><tspan x="945" dy="0">A₅</tspan></text>
 <text x="945" y="767" font-size="24.3" font-weight="400"><tspan x="945" dy="0">0.91</tspan></text>
 <text x="355" y="555" font-size="24.3" font-weight="400"><tspan x="355" dy="0">diverse branch</tspan></text>
-<text x="800" y="555" font-size="24.3" font-weight="400"><tspan x="800" dy="0">highest score</tspan></text>
+<text x="700" y="555" font-size="24.3" font-weight="400"><tspan x="700" dy="0">highest score</tspan></text>
 <text x="60" y="965" font-size="24.3" font-weight="400"><tspan x="60" dy="0">0</tspan></text>
 <text x="255" y="965" font-size="24.3" font-weight="400"><tspan x="255" dy="0">score</tspan></text>
 <text x="465" y="965" font-size="24.3" font-weight="400"><tspan x="465" dy="0">1</tspan></text>
