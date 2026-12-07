@@ -11,16 +11,16 @@
     </marker>
     <style>
       text { font-family: DejaVu Sans, Arial, sans-serif; fill: #505050; }
-      .box { fill: url(#method-component-fill); stroke: #76B900; stroke-width: 1.8; }
-      .state { fill: url(#method-state-fill); stroke: #9A5B9D; stroke-width: 1.8; }
+      .box { fill: white; stroke: #505050; stroke-width: 1.8; }
+      .state { fill: white; stroke: #505050; stroke-width: 1.8; }
       .flow { fill: none; stroke: #505050; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
-      .heading { font-size: 21.6px; font-weight: 500; fill: #252525; }
+      .heading { font-size: 17px; font-weight: 700; fill: #252525; }
       .detail, .label { font-size: 18px; }
       .green { fill: #76B900; }
-      .blue { fill: #3076AD; }
-      .baseline { fill: #9A5B9D; }
-      .number { font-size: 16.2px; font-weight: 600; text-anchor: middle; fill: #76B900; }
-      .badge { fill: url(#method-component-fill); stroke: #76B900; stroke-width: 1.3; }
+      .blue { fill: #505050; }
+      .baseline { fill: #252525; }
+      .number { font-size: 16.2px; font-weight: 600; text-anchor: middle; fill: #252525; }
+      .badge { fill: #76B900; stroke: #76B900; stroke-width: 1.3; }
     </style>
   </defs>
 <rect width="100%" height="100%" fill="white"/>
@@ -53,7 +53,7 @@
   <text x="990" y="712" class="label">no proposals</text>
 
   <rect x="24" y="139" width="119" height="64" rx="32" class="state"/>
-  <text x="83" y="181" class="baseline" fill="#9A5B9D" font-size="26.1" text-anchor="middle">a<tspan baseline-shift="sub" font-size="16.2">0</tspan></text>
+  <text x="83" y="181" class="baseline" font-size="26.1" text-anchor="middle">a<tspan baseline-shift="sub" font-size="16.2">0</tspan></text>
   <rect x="190" y="112" width="300" height="118" rx="9" class="box"/>
   <text x="212" y="163" class="heading">Initialize</text>
   <text x="212" y="199" class="detail">Score baseline on validation</text>
@@ -94,19 +94,28 @@
   <text x="681" y="526" class="heading">Evaluate on validation</text>
   <text x="635" y="561" class="detail">Score the new candidates</text>
 
-  <path d="M 794 288 L 858 352 L 794 416 L 730 352 Z" fill="url(#method-component-fill)" stroke="#76B900" stroke-width="1.8"/>
+  <path d="M 794 288 L 858 352 L 794 416 L 730 352 Z" fill="white" stroke="#568C00" stroke-width="1.8"/>
   <text x="794" y="359" class="green" font-size="18" font-weight="700" text-anchor="middle">Stop?</text>
   <rect x="190" y="293" width="300" height="119" rx="9" fill="url(#method-component-fill)" stroke="#76B900" stroke-width="1.8"/>
-  <text x="212" y="333" class="heading green">Select winner</text>
+  <text x="212" y="333" class="heading">Select winner</text>
   <text x="212" y="368" class="detail"><tspan x="212">From measured candidates;</tspan><tspan x="212" dy="25">baseline stays eligible</tspan></text>
-  <rect x="24" y="320" width="119" height="65" rx="32" class="state"/>
+  <rect x="24" y="320" width="119" height="65" rx="32" fill="#76B900"/>
   <text x="83" y="363" font-size="26.1" font-weight="500" text-anchor="middle" class="baseline">a*</text>
 
-  <text x="1080" y="292" class="detail"><tspan font-weight="500" fill="#3076AD">Train tasks</tspan> find and diagnose failures</text>
-  <text x="1080" y="329" class="detail"><tspan font-weight="500" fill="#3076AD">Validation tasks</tspan> select survivors and winner</text>
-  <text x="1080" y="366" class="detail"><tspan font-weight="500" fill="#3076AD">Test split</tspan> used only after the search</text>
+  <text x="1080" y="292" class="detail"><tspan font-weight="500" fill="#505050">Train tasks</tspan> find and diagnose failures</text>
+  <text x="1080" y="329" class="detail"><tspan font-weight="500" fill="#505050">Validation tasks</tspan> select survivors and winner</text>
+  <text x="1080" y="366" class="detail"><tspan font-weight="500" fill="#505050">Test split</tspan> used only after the search</text>
   <path class="flow" d="M 1080 410 H 1130"/>
   <text x="1142" y="417" class="label">execution order</text>
   <path class="flow" d="M 1360 410 H 1410" stroke-dasharray="7 7"/>
   <text x="1422" y="417" class="label">early exit if no proposals</text>
+  <g><rect x="388" y="124" width="88" height="24" rx="12" fill="#76B900"/><text x="432" y="141" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
+  <g><rect x="869" y="124" width="91" height="24" rx="12" fill="#76B900"/><text x="914.5" y="141" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
+  <g><rect x="1364" y="124" width="94" height="24" rx="12" fill="#76B900"/><text x="1411" y="141" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
+  <g><rect x="1776" y="124" width="180" height="24" rx="12" fill="#76B900"/><text x="1866" y="141" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Analyzer + Rationalizer</text></g>
+  <g><rect x="1862" y="486" width="94" height="24" rx="12" fill="#76B900"/><text x="1909" y="503" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Proposer</text></g>
+  <g><rect x="1375" y="486" width="80" height="24" rx="12" fill="#76B900"/><text x="1415" y="503" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Builder</text></g>
+  <g><rect x="865" y="486" width="94" height="24" rx="12" fill="#76B900"/><text x="912" y="503" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
+  <g><rect x="387" y="305" width="90" height="24" rx="12" fill="#76B900"/><text x="432" y="322" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
+  <g><rect x="751" y="370" width="86" height="24" rx="12" fill="#76B900"/><text x="794" y="387" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Terminator</text></g>
 </svg>
