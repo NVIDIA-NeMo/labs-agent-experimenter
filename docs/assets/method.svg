@@ -60,37 +60,37 @@
 
   <rect x="613" y="112" width="361" height="140" rx="9" class="box"/>
   <circle cx="652" cy="145" r="17" class="badge"/>
-  <text x="652" y="145" class="number">1</text>
+  <text x="652" y="145" class="number" dy="1.5">1</text>
   <text x="681" y="151" class="heading">Select survivors</text>
   <text x="635" y="190" class="detail"><tspan x="635">Rank by validation objectives;</tspan><tspan x="635" dy="25">retain diverse parents</tspan></text>
 
   <rect x="1112" y="112" width="361" height="140" rx="9" class="box"/>
   <circle cx="1151" cy="145" r="17" class="badge"/>
-  <text x="1151" y="145" class="number">2</text>
+  <text x="1151" y="145" class="number" dy="1.5">2</text>
   <text x="1180" y="151" class="heading">Evaluate on train</text>
   <text x="1134" y="190" class="detail"><tspan x="1134">Run survivors; save traces and</tspan><tspan x="1134" dy="25">outcomes</tspan></text>
 
   <rect x="1611" y="112" width="361" height="140" rx="9" class="box"/>
   <circle cx="1650" cy="145" r="17" class="badge"/>
-  <text x="1650" y="145" class="number">3</text>
+  <text x="1650" y="145" class="number" dy="1.5">3</text>
   <text x="1679" y="151" class="heading">Diagnose</text>
   <text x="1633" y="190" class="detail"><tspan x="1633">Explain failures using traces</tspan><tspan x="1633" dy="25">and candidate history</tspan></text>
 
   <rect x="1611" y="474" width="361" height="140" rx="9" class="box"/>
   <circle cx="1650" cy="508" r="17" class="badge"/>
-  <text x="1650" y="508" class="number">4</text>
+  <text x="1650" y="508" class="number" dy="1.5">4</text>
   <text x="1679" y="514" class="heading">Propose</text>
   <text x="1633" y="549" class="detail"><tspan x="1633">Code changes, each naming its</tspan><tspan x="1633" dy="25">ancestor</tspan></text>
 
   <rect x="1112" y="474" width="361" height="140" rx="9" class="box"/>
   <circle cx="1151" cy="508" r="17" class="badge"/>
-  <text x="1151" y="508" class="number">5</text>
+  <text x="1151" y="508" class="number" dy="1.5">5</text>
   <text x="1180" y="514" class="heading">Build</text>
   <text x="1134" y="549" class="detail"><tspan x="1134">Edit separate copies;</tspan><tspan x="1134" dy="25">reject failed builds</tspan></text>
 
   <rect x="613" y="474" width="361" height="140" rx="9" class="box"/>
-  <circle cx="652" cy="520" r="17" class="badge"/>
-  <text x="652" y="520" class="number">6</text>
+  <circle cx="652" cy="522" r="17" class="badge"/>
+  <text x="652" y="522" class="number" dy="1.5">6</text>
   <text x="681" y="514" class="heading"><tspan x="681">Evaluate on</tspan><tspan x="681" dy="24">validation</tspan></text>
   <text x="635" y="575" class="detail">Score the new candidates</text>
 
