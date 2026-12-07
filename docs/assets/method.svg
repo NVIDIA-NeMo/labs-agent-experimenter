@@ -89,8 +89,8 @@
   <text x="1134" y="549" class="detail"><tspan x="1134">Edit separate copies;</tspan><tspan x="1134" dy="25">reject failed builds</tspan></text>
 
   <rect x="613" y="474" width="361" height="140" rx="9" class="box"/>
-  <circle cx="652" cy="508" r="17" class="badge"/>
-  <text x="652" y="508" class="number">6</text>
+  <circle cx="652" cy="520" r="17" class="badge"/>
+  <text x="652" y="520" class="number">6</text>
   <text x="681" y="514" class="heading"><tspan x="681">Evaluate on</tspan><tspan x="681" dy="24">validation</tspan></text>
   <text x="635" y="575" class="detail">Score the new candidates</text>
 
