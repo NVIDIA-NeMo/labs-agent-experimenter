@@ -7,7 +7,7 @@ The optional terminator decides whether further search is worthwhile before the 
 
 ## How it works
 
-![Objective targets and progress across rounds determine whether the search continues or proceeds to final selection.](../assets/terminator.svg)
+![Objective targets and progress across rounds determine whether the search continues or proceeds to final selection.](../assets/terminator.png)
 
 **Figure 1.** *Objective targets and progress across rounds determine whether the search continues or proceeds to final selection.*
 

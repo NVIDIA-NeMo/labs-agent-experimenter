@@ -7,7 +7,7 @@ A builder turns a proposal into a committed agent artifact.
 
 ## How it works
 
-![Proposals are implemented in separate source copies, checked on training tasks, and committed as candidates.](../assets/builder.svg)
+![Proposals are implemented in separate source copies, checked on training tasks, and committed as candidates.](../assets/builder.png)
 
 **Figure 1.** *Proposals are implemented in separate source copies, checked on training tasks, and committed as candidates.*
 
