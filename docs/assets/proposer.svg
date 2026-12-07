@@ -3,7 +3,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" role="img" aria-labelledby="proposer-desc" font-family="DejaVu Sans, Arial, sans-serif" fill="#505050">
 <desc id="proposer-desc">An illustrative evolution tree marks two survivors. Each survivor has its own trace-backed analysis, and each proposer output pairs that survivor pick with an ancestor-specific proposal.</desc>
-<defs><marker id="proposer-control" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="control-marker" d="M0 0 L12 5 L0 10 Z" fill="#505050"/></marker><marker id="proposer-data" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="data-marker" d="M0 0 L12 5 L0 10 Z" fill="#D17A00"/></marker><linearGradient id="proposer-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76B900" stop-opacity="0.025"/><stop offset="1" stop-color="#76B900" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A5B9D" stop-opacity="0.025"/><stop offset="1" stop-color="#9A5B9D" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D17A00" stop-opacity="0.025"/><stop offset="1" stop-color="#D17A00" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#505050" stop-opacity="0.025"/><stop offset="1" stop-color="#505050" stop-opacity="0.025"/></linearGradient></defs>
+<defs><marker id="proposer-control" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="control-marker" d="M0 0 L12 5 L0 10 Z" fill="#505050"/></marker><marker id="proposer-data" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="data-marker" d="M0 0 L12 5 L0 10 Z" fill="#3076AD"/></marker><linearGradient id="proposer-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76B900" stop-opacity="0.025"/><stop offset="1" stop-color="#76B900" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7C8F" stop-opacity="0.025"/><stop offset="1" stop-color="#6B7C8F" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="proposer-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#505050" stop-opacity="0.025"/><stop offset="1" stop-color="#505050" stop-opacity="0.025"/></linearGradient></defs>
 <style>
 .accent{fill:#76B900}
 @media (prefers-color-scheme: dark) {
@@ -11,12 +11,12 @@
   .accent { fill: #7FA64A; }
   [stroke="#76B900"] { stroke: #7FA64A; }
   [fill="#76B900"] { fill: #7FA64A; }
-  [stroke="#9A5B9D"] { stroke: #A98AAA; }
-  [fill="#9A5B9D"] { fill: #A98AAA; }
+  [stroke="#6B7C8F"] { stroke: #AAB9CA; }
+  [fill="#6B7C8F"] { fill: #AAB9CA; }
   [stroke="#3076AD"] { stroke: #76A2C8; }
   [fill="#3076AD"] { fill: #76A2C8; }
-  [stroke="#D17A00"] { stroke: #D8A04F; }
-  [fill="#D17A00"] { fill: #D8A04F; }
+  [stroke="#3076AD"] { stroke: #76A2C8; }
+  [fill="#3076AD"] { fill: #76A2C8; }
   .control-marker { fill: #969696 !important; }
 }
 </style>
@@ -30,8 +30,8 @@
 <polyline points="230,220 300,520" fill="none" stroke="#505050" stroke-width="3"/>
 <path class="control" d="M 493 220 L 650 220" fill="none" stroke="#505050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#proposer-control)"/>
 <path class="control" d="M 613 520 L 650 520" fill="none" stroke="#505050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#proposer-control)"/>
-<path class="data" d="M 1000 220 L 1060 220" fill="none" stroke="#D17A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#proposer-data)"/>
-<path class="data" d="M 1000 520 L 1060 520" fill="none" stroke="#D17A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#proposer-data)"/>
+<path class="data" d="M 1000 220 L 1060 220" fill="none" stroke="#3076AD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#proposer-data)"/>
+<path class="data" d="M 1000 520 L 1060 520" fill="none" stroke="#3076AD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#proposer-data)"/>
 <circle cx="350" cy="70" r="23" fill="#505050"/>
 <circle cx="470" cy="220" r="23" fill="#76B900"/>
 <circle cx="230" cy="220" r="23" fill="#505050"/>
@@ -39,12 +39,12 @@
 <circle cx="590" cy="520" r="23" fill="#76B900"/>
 <circle cx="160" cy="520" r="23" fill="#505050"/>
 <circle cx="300" cy="520" r="23" fill="#505050"/>
-<g id="analysis-one" class="node"><rect x="650" y="155" width="350" height="130" rx="9" fill="url(#proposer-state-fill)" stroke="#9A5B9D" stroke-width="1.8"/><text x="672" y="203" font-size="28.8" font-weight="500"><tspan x="672" dy="0">Analysis A₁</tspan></text><text x="672" y="243" font-size="21.6" font-weight="400"><tspan x="672" dy="0">Tool-selection failures</tspan></text></g>
-<g id="analysis-two" class="node"><rect x="650" y="455" width="350" height="130" rx="9" fill="url(#proposer-state-fill)" stroke="#9A5B9D" stroke-width="1.8"/><text x="672" y="503" font-size="28.8" font-weight="500"><tspan x="672" dy="0">Analysis A₄</tspan></text><text x="672" y="543" font-size="21.6" font-weight="400"><tspan x="672" dy="0">Missing answer checks</tspan></text></g>
+<g id="analysis-one" class="node"><rect x="650" y="155" width="350" height="130" rx="9" fill="url(#proposer-state-fill)" stroke="#6B7C8F" stroke-width="1.8"/><text x="672" y="203" font-size="28.8" font-weight="500"><tspan x="672" dy="0">Analysis A₁</tspan></text><text x="672" y="243" font-size="21.6" font-weight="400"><tspan x="672" dy="0">Tool-selection failures</tspan></text></g>
+<g id="analysis-two" class="node"><rect x="650" y="455" width="350" height="130" rx="9" fill="url(#proposer-state-fill)" stroke="#6B7C8F" stroke-width="1.8"/><text x="672" y="503" font-size="28.8" font-weight="500"><tspan x="672" dy="0">Analysis A₄</tspan></text><text x="672" y="543" font-size="21.6" font-weight="400"><tspan x="672" dy="0">Missing answer checks</tspan></text></g>
 <g id="survivor-1"><rect x="1080" y="160" width="200" height="120" rx="9" fill="url(#proposer-component-fill)" stroke="#76B900" stroke-width="1.8"/><text x="1098" y="205" font-size="22.5" font-weight="500"><tspan x="1098" dy="0">Survivor A₁</tspan></text><text x="1098" y="244" font-size="18.9" font-weight="400"><tspan x="1098" dy="0">pick</tspan></text></g>
-<g id="proposal-1"><rect x="1320" y="160" width="200" height="120" rx="9" fill="url(#proposer-data-fill)" stroke="#D17A00" stroke-width="1.8"/><text x="1338" y="205" font-size="22.5" font-weight="500"><tspan x="1338" dy="0">Proposal 1</tspan></text><text x="1338" y="244" font-size="18" font-weight="400"><tspan x="1338" dy="0">Tool routing</tspan></text></g>
+<g id="proposal-1"><rect x="1320" y="160" width="200" height="120" rx="9" fill="url(#proposer-data-fill)" stroke="#3076AD" stroke-width="1.8"/><text x="1338" y="205" font-size="22.5" font-weight="500"><tspan x="1338" dy="0">Proposal 1</tspan></text><text x="1338" y="244" font-size="18" font-weight="400"><tspan x="1338" dy="0">Tool routing</tspan></text></g>
 <g id="survivor-2"><rect x="1080" y="460" width="200" height="120" rx="9" fill="url(#proposer-component-fill)" stroke="#76B900" stroke-width="1.8"/><text x="1098" y="505" font-size="22.5" font-weight="500"><tspan x="1098" dy="0">Survivor A₄</tspan></text><text x="1098" y="544" font-size="18.9" font-weight="400"><tspan x="1098" dy="0">pick</tspan></text></g>
-<g id="proposal-2"><rect x="1320" y="460" width="200" height="120" rx="9" fill="url(#proposer-data-fill)" stroke="#D17A00" stroke-width="1.8"/><text x="1338" y="505" font-size="22.5" font-weight="500"><tspan x="1338" dy="0">Proposal 2</tspan></text><text x="1338" y="544" font-size="18" font-weight="400"><tspan x="1338" dy="0">Answer check</tspan></text></g>
+<g id="proposal-2"><rect x="1320" y="460" width="200" height="120" rx="9" fill="url(#proposer-data-fill)" stroke="#3076AD" stroke-width="1.8"/><text x="1338" y="505" font-size="22.5" font-weight="500"><tspan x="1338" dy="0">Proposal 2</tspan></text><text x="1338" y="544" font-size="18" font-weight="400"><tspan x="1338" dy="0">Answer check</tspan></text></g>
 <text x="382" y="79" font-size="24.3" font-weight="400"><tspan x="382" dy="0">A₀</tspan></text>
 <text x="502" y="190" font-size="24.3" font-weight="400"><tspan x="502" dy="0">A₁</tspan></text>
 <g class="accent"><text x="502" y="258" font-size="18" font-weight="600"><tspan x="502" dy="0">survivor</tspan></text></g>
@@ -56,5 +56,5 @@
 <text x="332" y="529" font-size="24.3" font-weight="400"><tspan x="332" dy="0">A₆</tspan></text>
 <text x="1288" y="232" font-size="30.6" font-weight="500"><tspan x="1288" dy="0">+</tspan></text>
 <text x="1288" y="532" font-size="30.6" font-weight="500"><tspan x="1288" dy="0">+</tspan></text>
-<text x="60" y="755" font-size="20.7" font-weight="400"><tspan x="60" dy="0">green = survivor · gray = other lineage member · orange = proposal</tspan></text>
+<text x="60" y="755" font-size="20.7" font-weight="400"><tspan x="60" dy="0">green = survivor · gray = other lineage member · blue = proposal</tspan></text>
 </svg>
