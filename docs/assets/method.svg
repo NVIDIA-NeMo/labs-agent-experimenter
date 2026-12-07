@@ -52,8 +52,8 @@
   <text x="591" y="338" class="label">stop</text>
   <text x="990" y="712" class="label">no proposals</text>
 
-  <rect x="24" y="139" width="119" height="64" rx="32" class="state"/>
-  <text x="83" y="181" class="baseline" font-size="26.1" text-anchor="middle">a<tspan baseline-shift="sub" font-size="16.2">0</tspan></text>
+  <rect x="24" y="139" width="119" height="64" rx="32" fill="white" stroke="#7A3E9D" stroke-width="1.8"/>
+  <text x="83" y="181" font-size="26.1" text-anchor="middle" style="fill: #7A3E9D">a<tspan baseline-shift="sub" font-size="16.2">0</tspan></text>
   <rect x="190" y="112" width="300" height="118" rx="9" class="box"/>
   <text x="212" y="151" class="heading">Initialize</text>
   <text x="212" y="199" class="detail">Score baseline on validation</text>
@@ -99,8 +99,8 @@
   <rect x="190" y="293" width="300" height="119" rx="9" fill="url(#method-component-fill)" stroke="#76B900" stroke-width="1.8"/>
   <text x="212" y="333" class="heading">Select winner</text>
   <text x="212" y="368" class="detail"><tspan x="212">From measured candidates;</tspan><tspan x="212" dy="25">baseline stays eligible</tspan></text>
-  <rect x="24" y="320" width="119" height="65" rx="32" fill="#76B900"/>
-  <text x="83" y="363" font-size="26.1" font-weight="500" text-anchor="middle" class="baseline">a*</text>
+  <rect x="24" y="320" width="119" height="65" rx="32" fill="#7A3E9D"/>
+  <text x="83" y="363" font-size="26.1" font-weight="500" text-anchor="middle" style="fill: white">a*</text>
 
   <text x="1080" y="292" class="detail"><tspan font-weight="500" fill="#505050">Train tasks</tspan> find and diagnose failures</text>
   <text x="1080" y="329" class="detail"><tspan font-weight="500" fill="#505050">Validation tasks</tspan> select survivors and winner</text>
