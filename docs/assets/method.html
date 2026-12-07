@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Failure-guided evolutionary search</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px Arial, sans-serif; color: #252525; background: white; }
+  .diagram { position: relative; width: 1600px; height: 650px; }
+  .round { position: absolute; left: 430px; top: 24px; width: 1140px; height: 555px; border: 1px dashed #76b900; border-radius: 14px; background: #f8f8f8; }
+  .round-label { margin: 16px 20px; color: #4d7900; font-size: 14px; font-weight: bold; letter-spacing: .4px; }
+  svg { position: absolute; inset: 0; pointer-events: none; }
+  .box { position: absolute; width: 330px; min-height: 126px; padding: 14px 16px; border: 1.5px solid #505050; border-radius: 8px; background: white; }
+  .small { width: 250px; }
+  .header { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+  .header strong { flex: 1; font-size: 16px; line-height: 1.2; }
+  .number { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #76b900; font-size: 14px; font-weight: bold; }
+  .role { flex: none; padding: 5px 9px; border-radius: 20px; background: #76b900; color: white; font-size: 11px; font-weight: bold; white-space: nowrap; }
+  .description { margin: 12px 0 0; line-height: 1.35; color: #505050; }
+  .agent { position: absolute; left: 15px; width: 100px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #7a3e9d; border-radius: 28px; color: #7a3e9d; font-size: 22px; background: white; }
+  .winner-agent { background: #7a3e9d; color: white; }
+  .decision { position: absolute; left: 533px; top: 247px; width: 144px; height: 144px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
+  .decision::before { content: ''; position: absolute; inset: 20px; transform: rotate(45deg); border: 1.5px solid #568c00; background: white; }
+  .decision > * { position: relative; }
+  .edge-label { position: absolute; font-size: 12px; color: #505050; background: #f8f8f8; padding: 1px 4px; }
+</style>
+</head>
+<body>
+<div class="diagram" role="img" aria-label="Initialize a baseline, then select survivors, evaluate on training tasks, diagnose failures, propose changes, build candidates, and evaluate on validation. Continue to another round or select a winner; no proposals also ends the search.">
+  <div class="round"><div class="round-label">EACH ROUND, UP TO THE ROUND BUDGET</div></div>
+  <svg width="1600" height="650" viewBox="0 0 1600 650" aria-hidden="true">
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10Z" fill="#505050"/></marker></defs>
+    <g fill="none" stroke="#505050" stroke-width="1.6" marker-end="url(#arrow)">
+      <path d="M115 150 H140"/><path d="M390 150 H440"/><path d="M770 150 H830"/><path d="M1160 150 H1220"/>
+      <path d="M1385 213 V423"/><path d="M1220 486 H1160"/><path d="M830 486 H770"/>
+      <path d="M605 423 V391"/><path d="M605 247 V213"/><path d="M533 319 H390"/><path d="M140 319 H115"/>
+      <path d="M1385 549 V610 H265 V382" stroke-dasharray="6 6"/>
+    </g>
+  </svg>
+  <span class="agent" style="top:126px"><span>a<sub>0</sub></span></span>
+  <div class="box small" style="left:140px;top:87px"><div class="header"><strong>Initialize</strong><span class="role">Evaluator</span></div><p class="description">Score the baseline on validation tasks</p></div>
+  <div class="box" style="left:440px;top:87px"><div class="header"><span class="number">1</span><strong>Select survivors</strong><span class="role">Selector</span></div><p class="description">Rank by validation objectives; retain diverse parents</p></div>
+  <div class="box" style="left:830px;top:87px"><div class="header"><span class="number">2</span><strong>Evaluate on train</strong><span class="role">Evaluator</span></div><p class="description">Run survivors; save traces and outcomes</p></div>
+  <div class="box" style="left:1220px;top:87px"><div class="header"><span class="number">3</span><strong>Diagnose</strong><span class="role">Analyzer + Rationalizer</span></div><p class="description">Explain failures using traces and candidate history</p></div>
+  <span class="agent winner-agent" style="top:295px">a*</span>
+  <div class="box small" style="left:140px;top:256px"><div class="header"><strong>Select winner</strong><span class="role">Selector</span></div><p class="description">Compare candidates; baseline remains eligible</p></div>
+  <div class="decision"><strong>Stop?</strong><span class="role">Terminator</span></div>
+  <div class="box" style="left:440px;top:423px"><div class="header"><span class="number">6</span><strong>Evaluate on validation</strong><span class="role">Evaluator</span></div><p class="description">Score the new candidates</p></div>
+  <div class="box" style="left:830px;top:423px"><div class="header"><span class="number">5</span><strong>Build</strong><span class="role">Builder</span></div><p class="description">Edit separate copies; reject failed builds</p></div>
+  <div class="box" style="left:1220px;top:423px"><div class="header"><span class="number">4</span><strong>Propose</strong><span class="role">Proposer</span></div><p class="description">Code changes, each naming its ancestor</p></div>
+  <span class="edge-label" style="left:770px;top:130px;width:60px;text-align:center">survivors</span>
+  <span class="edge-label" style="left:1160px;top:130px;width:60px;text-align:center">traces</span>
+  <span class="edge-label" style="left:1400px;top:310px">round<br>analysis</span>
+  <span class="edge-label" style="left:1160px;top:466px;width:60px;text-align:center">proposals</span>
+  <span class="edge-label" style="left:770px;top:466px;width:60px;text-align:center">candidates</span>
+  <span class="edge-label" style="left:617px;top:394px">survivors + candidates</span>
+  <span class="edge-label" style="left:617px;top:220px">continue</span>
+  <span class="edge-label" style="left:458px;top:297px">stop</span>
+  <span class="edge-label" style="left:800px;top:588px;background:white">no proposals</span>
+</div>
+</body>
+</html>

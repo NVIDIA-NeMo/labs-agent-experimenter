@@ -5,110 +5,108 @@
   <title id="method-title">Failure-guided evolutionary search</title>
   <desc id="method-desc">Initialize and score the unchanged baseline on validation. Each round selects survivors, evaluates them on training tasks, diagnoses failures, proposes source changes, builds separate candidates, and evaluates the candidates on validation. Survivors and scored candidates feed the next round. Stopping or receiving no proposals leads to final winner selection, where the baseline remains eligible. Test tasks are used only after the search.</desc>
   <defs>
-    <linearGradient id="method-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76B900" stop-opacity="0.025"/><stop offset="1" stop-color="#76B900" stop-opacity="0.025"/></linearGradient><linearGradient id="method-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A5B9D" stop-opacity="0.025"/><stop offset="1" stop-color="#9A5B9D" stop-opacity="0.025"/></linearGradient><linearGradient id="method-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3076AD" stop-opacity="0.025"/><stop offset="1" stop-color="#3076AD" stop-opacity="0.025"/></linearGradient><linearGradient id="method-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D17A00" stop-opacity="0.025"/><stop offset="1" stop-color="#D17A00" stop-opacity="0.025"/></linearGradient><linearGradient id="method-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#505050" stop-opacity="0.025"/><stop offset="1" stop-color="#505050" stop-opacity="0.025"/></linearGradient>
+    <linearGradient id="method-component-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D7A0F" stop-opacity="0.025"/><stop offset="1" stop-color="#4D7A0F" stop-opacity="0.18"/></linearGradient><linearGradient id="method-state-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3E9D" stop-opacity="0.025"/><stop offset="1" stop-color="#7A3E9D" stop-opacity="0.18"/></linearGradient><linearGradient id="method-process-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA5" stop-opacity="0.025"/><stop offset="1" stop-color="#2F6FA5" stop-opacity="0.18"/></linearGradient><linearGradient id="method-data-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D17A00" stop-opacity="0.025"/><stop offset="1" stop-color="#D17A00" stop-opacity="0.18"/></linearGradient><linearGradient id="method-external-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B5563" stop-opacity="0.025"/><stop offset="1" stop-color="#4B5563" stop-opacity="0.18"/></linearGradient>
     <marker id="arrow" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M 0 0 L 12 5 L 0 10 Z" class="control-marker" fill="#505050"/>
+      <path d="M 0 0 L 12 5 L 0 10 Z" class="control-marker" fill="#4B5563"/>
     </marker>
     <style>
-      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #505050; }
-      .box { fill: white; stroke: #505050; stroke-width: 1.8; }
-      .state { fill: white; stroke: #505050; stroke-width: 1.8; }
-      .flow { fill: none; stroke: #505050; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
-      .heading { font-size: 18px; font-weight: 700; fill: #252525; }
+      text { font-family: Georgia, "Times New Roman", serif; fill: #4B5563; }
+      .box { fill: url(#method-component-fill); stroke: #4D7A0F; stroke-width: 1.8; }
+      .state { fill: url(#method-state-fill); stroke: #7A3E9D; stroke-width: 1.8; }
+      .flow { fill: none; stroke: #4B5563; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .heading { font-size: 24px; font-weight: 500; fill: #4D7A0F; }
       .detail, .label { font-size: 20px; }
-      .green { fill: #76B900; }
-      .blue { fill: #505050; }
-      .baseline { fill: #252525; }
-      .number { font-size: 16.2px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: #252525; }
-      .badge { fill: #76B900; stroke: #76B900; stroke-width: 1.3; }
+      .green { fill: #4D7A0F; }
+      .blue { fill: #2F6FA5; }
+      .baseline { fill: #7A3E9D; }
+      .number { font-size: 18px; font-weight: 600; text-anchor: middle; fill: #4D7A0F; }
+      .badge { fill: url(#method-component-fill); stroke: #4D7A0F; stroke-width: 1.3; }
     </style>
   </defs>
 <rect width="100%" height="100%" fill="white"/>
 
-  <rect x="565" y="35" width="1455" height="635" rx="22" fill="url(#method-external-fill)" stroke="#76B900" stroke-opacity="0.42" stroke-width="1.2" stroke-dasharray="9 7"/>
-  <text x="595" y="76" class="green" font-size="18" font-weight="600" letter-spacing="1.4">EACH ROUND, UP TO THE ROUND BUDGET</text>
+  <rect x="565" y="35" width="1455" height="635" rx="22" fill="url(#method-external-fill)" stroke="#4B5563" stroke-opacity="0.42" stroke-width="1.2" stroke-dasharray="9 7"/>
+  <text x="595" y="76" class="green" font-size="20" font-weight="600" letter-spacing="1.4">EACH ROUND, UP TO THE ROUND BUDGET</text>
 
   <!-- Control flow, drawn behind the nodes. -->
-  <path class="flow" d="M 143 182 H 190"/>
-  <path class="flow" d="M 490 182 H 613"/>
-  <path class="flow" d="M 974 182 H 1112"/>
-  <path class="flow" d="M 1473 182 H 1611"/>
-  <path class="flow" d="M 1791 252 V 474"/>
-  <path class="flow" d="M 1611 544 H 1473"/>
-  <path class="flow" d="M 1112 544 H 974"/>
-  <path class="flow" d="M 794 474 V 426"/>
-  <path class="flow" d="M 794 278 V 252"/>
-  <path class="flow" d="M 710 352 H 492"/>
+  <path class="flow" d="M 143 171 H 190"/>
+  <path class="flow" d="M 490 171 H 613"/>
+  <path class="flow" d="M 974 171 H 1112"/>
+  <path class="flow" d="M 1473 171 H 1611"/>
+  <path class="flow" d="M 1791 230 V 474"/>
+  <path class="flow" d="M 1611 534 H 1473"/>
+  <path class="flow" d="M 1112 534 H 974"/>
+  <path class="flow" d="M 794 474 V 416"/>
+  <path class="flow" d="M 794 288 V 235"/>
+  <path class="flow" d="M 730 352 H 492"/>
   <path class="flow" d="M 190 352 H 145"/>
-  <path class="flow" d="M 1791 614 V 723 H 340 V 433" stroke-dasharray="7 7"/>
+  <path class="flow" d="M 1791 594 V 723 H 340 V 413" stroke-dasharray="7 7"/>
 
-  <text x="1001" y="168" class="label">survivors</text>
-  <text x="1512" y="168" class="label">traces</text>
+  <text x="1001" y="157" class="label">survivors</text>
+  <text x="1512" y="157" class="label">traces</text>
   <text x="1810" y="346" class="label"><tspan x="1810">round</tspan><tspan x="1810" dy="25">analysis</tspan></text>
-  <text x="1495" y="529" class="label">proposals</text>
-  <text x="992" y="529" class="label">candidates</text>
+  <text x="1495" y="519" class="label">proposals</text>
+  <text x="992" y="519" class="label">candidates</text>
   <text x="812" y="455" class="label">survivors + candidates</text>
   <text x="812" y="274" class="label">continue</text>
   <text x="591" y="338" class="label">stop</text>
   <text x="990" y="712" class="label">no proposals</text>
 
-  <rect x="24" y="150" width="119" height="64" rx="32" fill="white" stroke="#7A3E9D" stroke-width="1.8"/>
-  <text x="83" y="192" font-size="26.1" text-anchor="middle" style="fill: #7A3E9D">a<tspan baseline-shift="sub" font-size="16.2">0</tspan></text>
-  <rect x="190" y="112" width="300" height="140" rx="9" class="box"/>
-  <text x="212" y="151" class="heading">Initialize</text>
-  <text x="212" y="189" class="detail"><tspan x="212">Score baseline on</tspan><tspan x="212" dy="25">validation tasks</tspan></text>
+  <rect x="24" y="139" width="119" height="64" rx="32" class="state"/>
+  <text x="83" y="181" class="baseline" fill="#7A3E9D" font-size="29" text-anchor="middle">a<tspan baseline-shift="sub" font-size="18">0</tspan></text>
+  <rect x="190" y="112" width="300" height="118" rx="9" class="box"/>
+  <text x="212" y="163" class="heading">Initialize</text>
+  <text x="212" y="199" class="detail">Score baseline on validation</text>
 
-  <rect x="613" y="112" width="361" height="140" rx="9" class="box"/>
-  <circle cx="652" cy="145" r="17" class="badge"/>
-  <text x="652" y="145" class="number" dy="1.5">1</text>
+  <rect x="613" y="112" width="361" height="118" rx="9" class="box"/>
+  <circle cx="652" cy="143" r="17" class="badge"/>
+  <text x="652" y="149" class="number">1</text>
   <text x="681" y="151" class="heading">Select survivors</text>
-  <text x="635" y="190" class="detail"><tspan x="635">Rank by validation objectives;</tspan><tspan x="635" dy="25">retain diverse parents</tspan></text>
+  <text x="635" y="186" class="detail"><tspan x="635">Rank by validation objectives;</tspan><tspan x="635" dy="25">retain diverse parents</tspan></text>
 
-  <rect x="1112" y="112" width="361" height="140" rx="9" class="box"/>
-  <circle cx="1151" cy="145" r="17" class="badge"/>
-  <text x="1151" y="145" class="number" dy="1.5">2</text>
+  <rect x="1112" y="112" width="361" height="118" rx="9" class="box"/>
+  <circle cx="1151" cy="143" r="17" class="badge"/>
+  <text x="1151" y="149" class="number">2</text>
   <text x="1180" y="151" class="heading">Evaluate on train</text>
-  <text x="1134" y="190" class="detail"><tspan x="1134">Run survivors; save traces and</tspan><tspan x="1134" dy="25">outcomes</tspan></text>
+  <text x="1134" y="186" class="detail"><tspan x="1134">Run survivors; save traces and</tspan><tspan x="1134" dy="25">outcomes</tspan></text>
 
-  <rect x="1611" y="112" width="361" height="140" rx="9" class="box"/>
-  <circle cx="1650" cy="145" r="17" class="badge"/>
-  <text x="1650" y="145" class="number" dy="1.5">3</text>
-  <text x="1679" y="151" class="heading">Diagnose</text>
-  <text x="1633" y="190" class="detail"><tspan x="1633">Explain failures using traces</tspan><tspan x="1633" dy="25">and candidate history</tspan></text>
+  <rect x="1611" y="112" width="361" height="118" rx="9" class="box"/>
+  <circle cx="1650" cy="155" r="17" class="badge"/>
+  <text x="1650" y="161" class="number">3</text>
+  <text x="1679" y="163" class="heading">Diagnose</text>
+  <text x="1633" y="199" class="detail">Explain failures; consider lineage</text>
 
-  <rect x="1611" y="474" width="361" height="140" rx="9" class="box"/>
-  <circle cx="1650" cy="508" r="17" class="badge"/>
-  <text x="1650" y="508" class="number" dy="1.5">4</text>
+  <rect x="1611" y="474" width="361" height="120" rx="9" class="box"/>
+  <circle cx="1650" cy="506" r="17" class="badge"/>
+  <text x="1650" y="512" class="number">4</text>
   <text x="1679" y="514" class="heading">Propose</text>
   <text x="1633" y="549" class="detail"><tspan x="1633">Code changes, each naming its</tspan><tspan x="1633" dy="25">ancestor</tspan></text>
 
-  <rect x="1112" y="474" width="361" height="140" rx="9" class="box"/>
-  <circle cx="1151" cy="508" r="17" class="badge"/>
-  <text x="1151" y="508" class="number" dy="1.5">5</text>
+  <rect x="1112" y="474" width="361" height="120" rx="9" class="box"/>
+  <circle cx="1151" cy="506" r="17" class="badge"/>
+  <text x="1151" y="512" class="number">5</text>
   <text x="1180" y="514" class="heading">Build</text>
-  <text x="1134" y="549" class="detail"><tspan x="1134">Edit separate copies;</tspan><tspan x="1134" dy="25">reject failed builds</tspan></text>
+  <text x="1134" y="549" class="detail"><tspan x="1134">Edit separate copies; reject failed</tspan><tspan x="1134" dy="25">builds</tspan></text>
 
-  <rect x="613" y="474" width="361" height="140" rx="9" class="box"/>
-  <circle cx="652" cy="508" r="17" class="badge"/>
-  <text x="652" y="508" class="number" dy="1.5">6</text>
-  <text x="681" y="514" class="heading"><tspan x="681">Evaluate on</tspan><tspan x="681" dy="24">validation</tspan></text>
-  <text x="635" y="575" class="detail">Score the new candidates</text>
+  <rect x="613" y="474" width="361" height="120" rx="9" class="box"/>
+  <circle cx="652" cy="518" r="17" class="badge"/>
+  <text x="652" y="524" class="number">6</text>
+  <text x="681" y="526" class="heading">Evaluate on validation</text>
+  <text x="635" y="561" class="detail">Score the new candidates</text>
 
-  <path d="M 794 278 L 878 352 L 794 426 L 710 352 Z" fill="white" stroke="#568C00" stroke-width="1.8"/>
-  <text x="794" y="353" style="fill: #252525" font-size="18" font-weight="700" text-anchor="middle">Stop?</text>
-  <rect x="190" y="293" width="300" height="140" rx="9" fill="white" stroke="#505050" stroke-width="1.8"/>
-  <text x="212" y="333" class="heading">Select winner</text>
-  <text x="212" y="368" class="detail"><tspan x="212">Compare candidates;</tspan><tspan x="212" dy="25">baseline remains eligible</tspan></text>
-  <rect x="24" y="320" width="119" height="65" rx="32" fill="#7A3E9D"/>
-  <text x="83" y="363" font-size="26.1" font-weight="500" text-anchor="middle" style="fill: white">a*</text>
+  <path d="M 794 288 L 858 352 L 794 416 L 730 352 Z" fill="url(#method-component-fill)" stroke="#4D7A0F" stroke-width="1.8"/>
+  <text x="794" y="359" class="green" font-size="20" font-weight="700" text-anchor="middle">Stop?</text>
+  <rect x="190" y="293" width="300" height="119" rx="9" fill="url(#method-component-fill)" stroke="#4D7A0F" stroke-width="1.8"/>
+  <text x="212" y="333" class="heading green">Select winner</text>
+  <text x="212" y="368" class="detail"><tspan x="212">From measured candidates;</tspan><tspan x="212" dy="25">baseline stays eligible</tspan></text>
+  <rect x="24" y="320" width="119" height="65" rx="32" class="state"/>
+  <text x="83" y="363" font-size="29" font-weight="500" text-anchor="middle" class="baseline">a*</text>
 
-  <g><rect x="388" y="133" width="88" height="24" rx="12" fill="#76B900"/><text x="432" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
-  <g><rect x="869" y="133" width="91" height="24" rx="12" fill="#76B900"/><text x="914.5" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
-  <g><rect x="1364" y="133" width="94" height="24" rx="12" fill="#76B900"/><text x="1411" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
-  <g><rect x="1776" y="133" width="180" height="24" rx="12" fill="#76B900"/><text x="1866" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Analyzer + Rationalizer</text></g>
-  <g><rect x="1862" y="495" width="94" height="24" rx="12" fill="#76B900"/><text x="1909" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Proposer</text></g>
-  <g><rect x="1375" y="495" width="80" height="24" rx="12" fill="#76B900"/><text x="1415" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Builder</text></g>
-  <g><rect x="865" y="495" width="94" height="24" rx="12" fill="#76B900"/><text x="912" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
-  <g><rect x="387" y="316" width="90" height="24" rx="12" fill="#76B900"/><text x="432" y="333" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
-  <g><rect x="751" y="362" width="86" height="24" rx="12" fill="#76B900"/><text x="794" y="379" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Terminator</text></g>
+  <text x="1080" y="292" class="detail"><tspan font-weight="500" fill="#2F6FA5">Train tasks</tspan> find and diagnose failures</text>
+  <text x="1080" y="329" class="detail"><tspan font-weight="500" fill="#2F6FA5">Validation tasks</tspan> select survivors and winner</text>
+  <text x="1080" y="366" class="detail"><tspan font-weight="500" fill="#2F6FA5">Test split</tspan> used only after the search</text>
+  <path class="flow" d="M 1080 410 H 1130"/>
+  <text x="1142" y="417" class="label">execution order</text>
+  <path class="flow" d="M 1360 410 H 1410" stroke-dasharray="7 7"/>
+  <text x="1422" y="417" class="label">early exit if no proposals</text>
 </svg>
