@@ -91,7 +91,7 @@
   <rect x="613" y="474" width="361" height="120" rx="9" class="box"/>
   <circle cx="652" cy="506" r="17" class="badge"/>
   <text x="652" y="512" class="number">6</text>
-  <text x="681" y="514" class="heading" style="font-size: 13px">Evaluate on validation</text>
+  <text x="681" y="514" class="heading">Evaluate on validation</text>
   <text x="635" y="549" class="detail">Score the new candidates</text>
 
   <path d="M 794 288 L 858 352 L 794 416 L 730 352 Z" fill="white" stroke="#568C00" stroke-width="1.8"/>
@@ -110,12 +110,12 @@
   <path class="flow" d="M 1360 410 H 1410" stroke-dasharray="7 7"/>
   <text x="1422" y="417" class="label">early exit if no proposals</text>
   <g><rect x="388" y="133" width="88" height="24" rx="12" fill="#76B900"/><text x="432" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
-  <g><rect x="869" y="133" width="91" height="24" rx="12" fill="#7A3E9D"/><text x="914.5" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
+  <g><rect x="869" y="133" width="91" height="24" rx="12" fill="#76B900"/><text x="914.5" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
   <g><rect x="1364" y="133" width="94" height="24" rx="12" fill="#76B900"/><text x="1411" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
-  <g><rect x="1776" y="133" width="180" height="24" rx="12" fill="#7A3E9D"/><text x="1866" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Analyzer + Rationalizer</text></g>
-  <g><rect x="1862" y="495" width="94" height="24" rx="12" fill="#7A3E9D"/><text x="1909" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Proposer</text></g>
-  <g><rect x="1375" y="495" width="80" height="24" rx="12" fill="#7A3E9D"/><text x="1415" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Builder</text></g>
-  <g><rect x="865" y="495" width="94" height="24" rx="12" fill="#76B900"/><text x="912" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
-  <g><rect x="387" y="316" width="90" height="24" rx="12" fill="#7A3E9D"/><text x="432" y="333" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
-  <g><rect x="751" y="370" width="86" height="24" rx="12" fill="#7A3E9D"/><text x="794" y="387" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Terminator</text></g>
+  <g><rect x="1776" y="133" width="180" height="24" rx="12" fill="#76B900"/><text x="1866" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Analyzer + Rationalizer</text></g>
+  <g><rect x="1862" y="495" width="94" height="24" rx="12" fill="#76B900"/><text x="1909" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Proposer</text></g>
+  <g><rect x="1375" y="495" width="80" height="24" rx="12" fill="#76B900"/><text x="1415" y="512" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Builder</text></g>
+  <g><rect x="905" y="495" width="55" height="24" rx="12" fill="#76B900"/><text x="932.5" y="512" text-anchor="middle" style="font-size: 9px; font-weight: bold; fill: white">Evaluator</text></g>
+  <g><rect x="387" y="316" width="90" height="24" rx="12" fill="#76B900"/><text x="432" y="333" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
+  <g><rect x="751" y="370" width="86" height="24" rx="12" fill="#76B900"/><text x="794" y="387" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Terminator</text></g>
 </svg>
