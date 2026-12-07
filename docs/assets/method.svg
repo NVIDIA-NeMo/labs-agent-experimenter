@@ -102,10 +102,6 @@
   <rect x="24" y="320" width="119" height="65" rx="32" fill="#7A3E9D"/>
   <text x="83" y="363" font-size="26.1" font-weight="500" text-anchor="middle" style="fill: white">a*</text>
 
-  <path class="flow" d="M 1080 410 H 1130"/>
-  <text x="1142" y="417" class="label">execution order</text>
-  <path class="flow" d="M 1360 410 H 1410" stroke-dasharray="7 7"/>
-  <text x="1422" y="417" class="label">early exit if no proposals</text>
   <g><rect x="388" y="133" width="88" height="24" rx="12" fill="#76B900"/><text x="432" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
   <g><rect x="869" y="133" width="91" height="24" rx="12" fill="#76B900"/><text x="914.5" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Selector</text></g>
   <g><rect x="1364" y="133" width="94" height="24" rx="12" fill="#76B900"/><text x="1411" y="150" text-anchor="middle" style="font-size: 12px; font-weight: bold; fill: white">Evaluator</text></g>
