@@ -53,7 +53,7 @@ proposals branch from current survivors, each naming the ancestor whose source
 will be copied. A proposal, its implementation, and its measured results are
 recorded separately.
 
-![Initialize the baseline, then select survivors, evaluate on training tasks, diagnose failures, propose changes, build candidates, and evaluate on validation.](assets/method.png)
+![Initialize the baseline, then select survivors, evaluate on training tasks, diagnose failures, propose changes, build candidates, and evaluate on validation.](assets/method.svg)
 
 **Figure 1.** *Each round selects survivors, diagnoses training failures, and builds proposed
 improvements. Validation results guide the next round; final selection includes

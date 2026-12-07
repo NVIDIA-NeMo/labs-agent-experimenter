@@ -7,7 +7,7 @@ The trace analyzer investigates why a candidate failed on training tasks. Its di
 
 ## How it works
 
-![Task inputs, execution traces, reference reasoning, and observed outputs provide evidence for diagnosis.](../assets/trace-analyzer.png)
+![Task inputs, execution traces, reference reasoning, and observed outputs provide evidence for diagnosis.](../assets/trace-analyzer.svg)
 
 **Figure 1.** *Task inputs, execution traces, reference reasoning, and observed outputs provide evidence for diagnosis.*
 

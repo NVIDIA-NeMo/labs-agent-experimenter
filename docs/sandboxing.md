@@ -13,7 +13,7 @@ The optimizer needs enough access to inspect the agent, edit its source, and exe
 
 Experimenter runs the optimizer inside OpenShell. The trusted host runs task evaluations through Harbor and returns results and traces. The agent under test and the optimizer have separately configured model connections.
 
-![Experimenter and candidate copies in OpenShell communicate with the trusted host task bridge.](assets/sandboxing.png)
+![Experimenter and candidate copies in OpenShell communicate with the trusted host task bridge.](assets/sandboxing.svg)
 
 **Figure 1.** *Experimenter and candidate copies in OpenShell communicate with the trusted host task bridge.*
 

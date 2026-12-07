@@ -9,7 +9,7 @@ The optional trajectory scorer assesses progress visible in execution traces tha
 
 The scorer turns task requirements into a weighted goal tree, assesses validation traces against its leaf criteria, and combines those assessments into a process score. Diagnoses from later rounds can refine the criteria. The example below follows one such revision from a Terminal Bench run.
 
-![A goal tree defines intermediate capabilities; trace evidence supports scores that are combined by weight.](../assets/trajectory-scorer.png)
+![A goal tree defines intermediate capabilities; trace evidence supports scores that are combined by weight.](../assets/trajectory-scorer.svg)
 
 **Figure 1.** *Green circles inside the candidate boxes represent trace spans; purple lines connect cited spans to assessments. Scores are averaged across tasks for each criterion, then combined using criterion weights.*
 

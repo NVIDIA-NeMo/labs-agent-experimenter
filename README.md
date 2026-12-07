@@ -91,7 +91,7 @@ their own baseline. The search then proceeds in rounds:
 6. **Evaluate on validation.** Measure new candidates on validation tasks under the
    same evaluation protocol. These results guide selection in the next round.
 
-![Baseline evaluation followed by survivor selection, training evaluation, failure diagnosis, proposals, candidate builds, and validation.](docs/assets/method.png)
+![Baseline evaluation followed by survivor selection, training evaluation, failure diagnosis, proposals, candidate builds, and validation.](docs/assets/method.svg)
 
 **Figure 2.** *In each round, Experimenter selects survivors, diagnoses training
 failures, and builds proposed improvements. Validation results guide the next round; final selection includes

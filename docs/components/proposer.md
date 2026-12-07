@@ -7,7 +7,7 @@ The proposer turns failure diagnoses into hypotheses about changes that could im
 
 ## How it works
 
-![Failure diagnoses and search history inform proposals for changes to existing candidates.](../assets/proposer.png)
+![Failure diagnoses and search history inform proposals for changes to existing candidates.](../assets/proposer.svg)
 
 **Figure 1.** *Failure diagnoses and search history inform proposals for changes to existing candidates.*
 

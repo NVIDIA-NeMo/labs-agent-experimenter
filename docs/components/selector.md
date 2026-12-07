@@ -7,7 +7,7 @@ The selector chooses candidates to develop in the next round and the final agent
 
 ## How it works
 
-![Pareto ranking and diversity inform survivor selection; final selection also compares candidates with the baseline.](../assets/selector.png)
+![Pareto ranking and diversity inform survivor selection; final selection also compares candidates with the baseline.](../assets/selector.svg)
 
 **Figure 1.** *Pareto ranking and diversity inform survivor selection; final selection also compares candidates with the baseline.*
 
