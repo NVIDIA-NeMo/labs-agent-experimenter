@@ -31,11 +31,11 @@ These runs predate the standalone refactor and have not yet been revalidated on
 the refactored implementation. Each result links to its committed run record in
 [Experimental setup](docs/experimental-setup.md#run-records-and-reproduction).
 
-![Held-out test scores on DABstep, Tau Banking, and GAIA2, showing each method’s baseline and final score.](docs/assets/optimization-results.svg)
+![Held-out test scores on DABstep, Tau Banking, and GAIA2, with measured baselines in light gray and improvements in color.](docs/assets/optimization-results.svg)
 
-**Figure 1.** *Held-out test scores. Gray dots show mean paired baselines;
-colored dots show mean results. Changes are in percentage points (pp). Runs have
-equal weight; whiskers show ±1 sample standard deviation across runs when available.
+**Figure 1.** *Held-out test scores. Light gray shows the mean paired baseline;
+color shows the mean change in percentage points (pp). Runs have equal weight,
+and error bars show ±1 sample standard deviation across runs when available.
 Baselines are measured separately or reused where documented.*
 
 See [Experimental setup](docs/experimental-setup.md) for benchmark configurations,
