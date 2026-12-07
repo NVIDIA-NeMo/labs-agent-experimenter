@@ -102,9 +102,6 @@
   <rect x="24" y="320" width="119" height="65" rx="32" fill="#7A3E9D"/>
   <text x="83" y="363" font-size="26.1" font-weight="500" text-anchor="middle" style="fill: white">a*</text>
 
-  <text x="1080" y="292" class="detail"><tspan font-weight="500" fill="#505050">Train tasks</tspan> find and diagnose failures</text>
-  <text x="1080" y="329" class="detail"><tspan font-weight="500" fill="#505050">Validation tasks</tspan> select survivors and winner</text>
-  <text x="1080" y="366" class="detail"><tspan font-weight="500" fill="#505050">Test split</tspan> used only after the search</text>
   <path class="flow" d="M 1080 410 H 1130"/>
   <text x="1142" y="417" class="label">execution order</text>
   <path class="flow" d="M 1360 410 H 1410" stroke-dasharray="7 7"/>
