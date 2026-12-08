@@ -923,3 +923,55 @@ async def test_direct_training_without_shared_evidence(tmp_path: Path, profile_n
         )
         is None
     )
+
+
+async def test_optimizer_stages_validation_from_active_checkpoint(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, request, policy, candidate, dataset = _snapshot(tmp_path)
+    specification = tmp_path / "spec.md"
+    specification.write_text("# Agent contract\n")
+    prepared_runs: list[PreparedOpenShellRun] = []
+    monkeypatch.setattr(
+        benchmark_runner, "launch_openshell_run", lambda prepared, **kwargs: prepared_runs.append(prepared)
+    )
+    reference = DatasetRef(uri=(tmp_path / "dataset").as_uri(), metadata={"id": "validation"})
+    await benchmark_runner._run_optimizer(
+        baseline_dir=candidate,
+        agent_spec_path=specification,
+        train=reference,
+        validation=reference,
+        experiment_dir=tmp_path / "consumer",
+        allowed_hosts=[],
+        agent_env={},
+        profile=BenchmarkRunProfile(
+            schema_version=1,
+            evaluation_attempts=1,
+            evaluation_concurrency=1,
+            tasks={"allow_task_overlap": True, "train": ["task"], "validation": ["task"], "test": ["test-only"]},
+            optimizer=EvolutionaryOptimizerConfig(
+                outcome_evaluator_config={"n_attempts": 1, "n_concurrent_trials": 1, "force_build": False}
+            ),
+        ),
+        framework_skills=[],
+        runtime_image_source=None,
+        baseline_family=tmp_path / "old-experiment",
+        baseline_validation_only=True,
+        model_refs=ConfiguredModelRefs(
+            default=ModelConnection(model="optimizer", endpoint="https://models.example/v1")
+        ),
+    )
+    assert len(prepared_runs) == 1
+    prepared = prepared_runs[0]
+    result = await reuse_baseline_evaluation(
+        prepared.root / "host/bridge/baseline-reuse",
+        submission=request,
+        profile=policy,
+        candidate_dir=prepared.sandbox_input / "agent",
+        dataset=dataset,
+        work_dir=tmp_path / "verified",
+    )
+    assert result is not None
+    assert [trial.id for trial in result.trials] == ["task__attempt"]
+    assert result.trials[0].trace is not None
+    assert not (tmp_path / "old-experiment/optimizer.json").exists()

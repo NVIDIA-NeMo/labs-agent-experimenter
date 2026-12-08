@@ -54,8 +54,12 @@ from experimenter.experimenter.experimenter_backend import load_winner
 from experimenter.experimenter.runner import load_run_checkpoint
 from experimenter.harbor_bridge.baseline_reuse import (
     BASELINE_REUSE_WARNING,
+    optimizer_baseline_paths,
     recorded_force_build,
+    reusable_optimizer_iterations,
+    stage_baseline_evaluations,
     stage_prepared_baseline,
+    validate_optimizer_validation,
 )
 from experimenter.harbor_bridge.baseline_reuse import (
     agent_source_digest as _agent_digest,
@@ -157,6 +161,8 @@ def _baseline_contract(config: dict[str, Any]) -> dict[str, Any]:
     dataset = benchmark.get("dataset")
     if not isinstance(dataset, str):
         raise ValueError("baseline source resolved-config.yaml is missing benchmark.dataset")
+    if "local_dataset" in registry.get("digests", {}):
+        dataset = str(Path(dataset).resolve())
     source = baseline.get("source")
     if not isinstance(source, dict):
         raise ValueError("baseline source resolved-config.yaml is missing baseline source")
@@ -231,11 +237,7 @@ def _load_reusable_baseline(
     summary_path = source / "baseline" / "summary.json"
     optimizer_source: Path | None = None
     if not summary_path.is_file():
-        iterations = [
-            path.parent
-            for path in sorted((source / "iterations").glob("*/optimizer.json"))
-            if (path.parent / "baseline" / "summary.json").is_file()
-        ]
+        iterations = reusable_optimizer_iterations(source)
         if len(iterations) != 1:
             raise ValueError(
                 "Reusable optimization baseline requires exactly one iteration with a completed held-out baseline; wait for its baseline evaluation to finish"
@@ -294,6 +296,11 @@ def _load_reusable_baseline(
     if optimizer_source is not None:
         metadata["optimizer_source"] = str(optimizer_source)
         metadata["baseline_dir"] = str(summary_path.parent)
+        if optimizer_baseline_paths(optimizer_source):
+            evaluation = (config["profile"].get("optimizer") or {}).get("outcome_evaluator_config", {})
+            attempts = evaluation.get("n_attempts", config["profile"]["evaluation_attempts"])
+            validate_optimizer_validation(optimizer_source, task_ids=source_tasks["validation"], attempts=attempts)
+            metadata["validation_source"] = str(optimizer_source)
     if test_subset:
         metadata["selected_test_tasks"] = json.dumps(expected_tasks["test"])
     if local_subset:
@@ -852,6 +859,7 @@ async def _run_optimizer(
     coding_agent: CodingAgentConfig | None = None,
     runtime_image_source: RuntimeImageSource | None,
     baseline_family: Path | None = None,
+    baseline_validation_only: bool = False,
     registry_provenance: dict[str, object] | None = None,
 ) -> None:
     config = _resolved_optimizer_config(
@@ -875,14 +883,19 @@ async def _run_optimizer(
         model_refs=model_refs,
     )
     if baseline_family is not None:
-        stage_prepared_baseline(
-            baseline_family,
-            prepared.root / "host/bridge/baseline-reuse",
-            sandbox_input=prepared.sandbox_input,
-            catalog_root=prepared.catalog_root,
-            agent_env=prepared.agent_env,
-            registry_provenance=registry_provenance,
-        )
+        if baseline_validation_only:
+            stage_baseline_evaluations(
+                baseline_family, prepared.root / "host/bridge/baseline-reuse", validation_only=True
+            )
+        else:
+            stage_prepared_baseline(
+                baseline_family,
+                prepared.root / "host/bridge/baseline-reuse",
+                sandbox_input=prepared.sandbox_input,
+                catalog_root=prepared.catalog_root,
+                agent_env=prepared.agent_env,
+                registry_provenance=registry_provenance,
+            )
     runtime_env = dict(os.environ)
     if coding_agent is None:
         strategy_settings = profile.optimizer.strategy_config if profile.optimizer is not None else {}
@@ -1439,7 +1452,14 @@ async def run_pairing(
             expected_contract=_baseline_contract(family_config),
             expected_trials=baseline_expected_trials,
         )
-        if not baseline_only and not validate_only and "validation" not in reused_baseline["splits"]:
+        if baseline_only and "validation_source" in reuse_metadata:
+            raise ValueError("Baseline-only reuse requires completed train, validation and test baseline evidence")
+        if (
+            not baseline_only
+            and not validate_only
+            and "validation" not in reused_baseline["splits"]
+            and "validation_source" not in reuse_metadata
+        ):
             raise ValueError("Shared baseline must contain validation results; run a baseline-only configuration first")
         family_config["baseline_reuse"] = reuse_metadata
     fingerprint = _json_digest(family_config)
@@ -1626,12 +1646,15 @@ async def run_pairing(
             coding_agent=coding_agent,
             runtime_image_source=runtime_image_source,
             baseline_family=(
-                family
+                Path(reuse_metadata["validation_source"])
+                if reuse_metadata is not None and "validation_source" in reuse_metadata
+                else family
                 if reuse_metadata is not None and "selected_tasks" in reuse_metadata
                 else Path(reuse_metadata["source_family"])
                 if reuse_metadata is not None
                 else None
             ),
+            baseline_validation_only=reuse_metadata is not None and "validation_source" in reuse_metadata,
             registry_provenance=(
                 {
                     "dataset": benchmark.dataset,

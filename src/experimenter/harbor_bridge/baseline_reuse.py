@@ -6,6 +6,7 @@
 import hashlib
 import json
 import logging
+import math
 import re
 import shutil
 from collections import Counter
@@ -15,7 +16,7 @@ from typing import Literal
 import yaml
 from harbor.models.job.config import JobConfig
 
-from experimenter.entities import EvaluationResult, local_path_from_uri
+from experimenter.entities import EvaluationResult, RewardRecord, local_path_from_uri
 from experimenter.experimenter.components.evaluator.harbor import HarborDataset, trials_from_job_dir
 from experimenter.experimenter.components.evaluator.harbor_native import HarborNativeOutcomeEvaluator
 from experimenter.experimenter.components.evaluator.remote_harbor import RemoteHarborDatasetBinding
@@ -44,6 +45,45 @@ BASELINE_REUSE_WARNING = (
 BASELINE_REUSE_REQUIRED = (
     "This contract sets require_shared_baseline: true; pass --reuse-baseline-from <baseline-family>."
 )
+
+
+def optimizer_baseline_paths(source: Path) -> list[Path]:
+    """Locate published baseline candidate records in an optimizer experiment."""
+    return [
+        path
+        for root in (source, source / "openshell-live")
+        if (path := root / "eval-and-optimize/candidates/agent-0.json").is_file()
+    ]
+
+
+def reusable_optimizer_iterations(source: Path) -> list[Path]:
+    """Locate iterations with held-out evidence and an optimizer baseline."""
+    return [
+        path.parent.parent
+        for path in sorted((source / "iterations").glob("*/baseline/summary.json"))
+        if (path.parent.parent / "optimizer.json").is_file()
+        or optimizer_baseline_paths(path.parent.parent / "experiment")
+    ]
+
+
+def validate_optimizer_validation(source: Path, *, task_ids: list[str], attempts: int) -> None:
+    """Require a complete baseline validation record before reuse."""
+    paths = optimizer_baseline_paths(source)
+    if len(paths) != 1:
+        raise ValueError("Reusable optimizer validation requires exactly one baseline candidate record")
+    candidate = json.loads(paths[0].read_text())
+    if candidate["label"] != "agent-0" or candidate.get("ancestor") is not None:
+        raise ValueError("Reusable optimizer validation must belong to agent-0")
+    record = RewardRecord.model_validate(candidate.get("rewards", {}).get("validation"))
+    if (
+        Counter(trial.task_id for trial in record.trials) != Counter({task: attempts for task in task_ids})
+        or len({trial.id for trial in record.trials}) != len(record.trials)
+        or any(trial.status == "completed" and trial.trace is None for trial in record.trials)
+    ):
+        raise ValueError("Reusable optimizer validation has incomplete tasks, attempts, or traces")
+    reward = (record.metrics or {}).get("reward")
+    if reward is None or not math.isfinite(float(reward)):
+        raise ValueError("Reusable optimizer validation requires a finite reward")
 
 
 def agent_source_digest(agent_dir: Path) -> str:

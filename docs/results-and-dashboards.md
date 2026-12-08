@@ -216,6 +216,15 @@ distinct `profile_name`. Keep baseline evaluation settings unchanged. Submit thi
 baseline-only configuration once, then reuse its completed output family for
 every method. It does not run an optimizer or require a previous optimization run.
 
+Benchmark reuse can also point to an optimization family whose optimizer is still
+running. It must contain exactly one iteration with a completed held-out baseline
+and a complete `agent-0` validation checkpoint, including every task attempt and
+collected traces for completed trials. This shares validation and held-out
+evidence; training evaluations remain fresh. Source, task, model-environment and
+evaluation-policy checks still apply. Keep `require_shared_baseline: true` and
+pass the family through `--reuse-baseline-from`; no optimizer completion marker
+or invented training baseline is needed.
+
 Baseline-only scoring and static validation do not require a shared-baseline path.
 `experimenter run` accepts the same `--reuse-baseline-from` option when reuse is
 wanted. Without it, direct runs evaluate agent-0 themselves. Use the benchmark

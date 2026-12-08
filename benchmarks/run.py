@@ -112,7 +112,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--reuse-baseline-from",
         type=Path,
-        help="Reuse saved agent-0 train and validation results. Strongly recommended for method comparisons.",
+        help="Reuse a compatible baseline. Optimizer families share completed validation and held-out evidence.",
     )
     parser.add_argument("--resolved-experimenter-checkout", type=Path, help=argparse.SUPPRESS)
     return parser.parse_args(argv)

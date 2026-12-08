@@ -194,7 +194,7 @@ def register_commands(app: typer.Typer) -> None:
         reuse_baseline_from: Path | None = typer.Option(
             None,
             "--reuse-baseline-from",
-            help="Reuse saved agent-0 train and validation results. Strongly recommended for method comparisons.",
+            help="Reuse a compatible baseline. Optimizer families share completed validation and held-out evidence.",
         ),
     ) -> None:
         """Start a benchmark in the background and return its run ID."""

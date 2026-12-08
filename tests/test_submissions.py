@@ -236,6 +236,21 @@ def test_submit_snapshots_config_and_resume_reuses_directory(
     assert (directory / "output").parent == directory
 
 
+def test_submit_requires_complete_shared_evidence_before_creating_run(configured: Path, tmp_path: Path) -> None:
+    repository = Path(__file__).resolve().parents[1]
+    payload = yaml.safe_load((repository / "experiments/blog/gaia2-langchain-codex.yaml").read_text())
+    payload.update(
+        benchmark_path=str(repository / "benchmarks/gaia2"), environment={}, envs_from_host=["PATH"], allowed_hosts=[]
+    )
+    payload["coding_agent"]["inference_base_url"] = "https://inference.example.test/v1"
+    source = tmp_path / "benchmark.yaml"
+    source.write_text(yaml.safe_dump(payload))
+    assert payload["require_shared_baseline"] is True
+    with pytest.raises(submissions.SubmissionError, match="Completed reusable baseline is missing"):
+        submissions.submit(source, reuse_baseline_from=tmp_path / "incomplete-baseline")
+    assert not list((configured / "experimenter/submissions").glob("exp_*"))
+
+
 def test_resume_refuses_active_or_changed_or_completed(
     configured: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

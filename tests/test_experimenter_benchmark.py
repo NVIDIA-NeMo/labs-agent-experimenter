@@ -1407,6 +1407,43 @@ async def test_heldout_baseline_is_resumable_and_full_baseline_is_reusable(
     (heldout_only / "baseline").rmdir()
     with pytest.raises(ValueError, match="must contain validation results"):
         await runner.run_pairing(iteration=1, **{**arguments, "reuse_baseline_from": heldout_only})
+    # A running optimizer can publish its completed validation independently.
+    (legacy_iteration / "optimizer.json").unlink()
+    validation_record = legacy_iteration / "experiment/openshell-live/eval-and-optimize/candidates/agent-0.json"
+    validation_record.parent.mkdir(parents=True)
+    validation_record.write_text(
+        json.dumps(
+            {
+                "label": "agent-0",
+                "rewards": {
+                    "validation": {
+                        "metrics": {"reward": 1.0},
+                        "trials": [
+                            {
+                                "id": "validation__attempt",
+                                "task_id": arguments["profile"].tasks.validation[0],
+                                "status": "completed",
+                                "trace": {"uri": "file:///retained/trace.jsonl"},
+                            }
+                        ],
+                    }
+                },
+            }
+        )
+    )
+    active_result = await runner.run_pairing(
+        iteration=1,
+        **{**arguments, "reuse_baseline_from": heldout_only, "output_root": tmp_path / "active-baseline-consumer"},
+    )
+    assert optimizer_baseline_families[-1] == legacy_iteration / "experiment"
+    assert json.loads(active_result.read_text())["shared_baseline"]["splits"]["test"]["observed_trials"] == 1
+    assert not (legacy_iteration / "optimizer.json").exists()
+    with pytest.raises(ValueError, match="Baseline-only reuse requires completed train"):
+        await runner.run_pairing(
+            iteration=1,
+            baseline_only=True,
+            **{**arguments, "reuse_baseline_from": heldout_only, "output_root": tmp_path / "baseline-only-consumer"},
+        )
     assert "strongly recommended" not in caplog.text
     independent_arguments = {**arguments, "output_root": tmp_path / "independent", "reuse_baseline_from": None}
     result = await runner.run_pairing(iteration=1, **independent_arguments)

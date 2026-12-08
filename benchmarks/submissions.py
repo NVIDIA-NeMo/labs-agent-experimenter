@@ -24,7 +24,11 @@ from benchmarks.config import load_experiment_config
 from benchmarks.environment import ENVIRONMENT_PREPARED, load_environment_file, require_host_environment
 from benchmarks.settings import SettingsError, cache_root, output_root
 from benchmarks.settings import configure as configure_settings
-from experimenter.harbor_bridge.baseline_reuse import BASELINE_REUSE_REQUIRED, BASELINE_REUSE_WARNING
+from experimenter.harbor_bridge.baseline_reuse import (
+    BASELINE_REUSE_REQUIRED,
+    BASELINE_REUSE_WARNING,
+    reusable_optimizer_iterations,
+)
 from experimenter.processes import run_process
 
 logger = logging.getLogger(__name__)
@@ -127,11 +131,7 @@ def submit(
         logger.warning(BASELINE_REUSE_WARNING)
     if reuse_baseline_from is not None:
         reuse_baseline_from = reuse_baseline_from.expanduser().resolve()
-        completed_iterations = [
-            path
-            for path in (reuse_baseline_from / "iterations").glob("*/baseline/summary.json")
-            if (path.parent.parent / "optimizer.json").is_file()
-        ]
+        completed_iterations = reusable_optimizer_iterations(reuse_baseline_from)
         if not (reuse_baseline_from / "baseline" / "summary.json").is_file() and len(completed_iterations) != 1:
             raise SubmissionError(f"Completed reusable baseline is missing: {reuse_baseline_from}")
     payload = yaml.safe_load(source.read_text(encoding="utf-8"))
