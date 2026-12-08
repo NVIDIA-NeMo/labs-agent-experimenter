@@ -397,7 +397,7 @@ async def reuse_baseline_evaluation(
     if not matches:
         raise ValueError("Reusable baseline task envelope differs from the requested evaluation")
     recorded_profile = RunProfile.model_validate(metadata["profile"])
-    if not standalone and recorded_profile != profile:
+    if not standalone and recorded_profile.model_copy(update={"concurrency": profile.concurrency}) != profile:
         raise ValueError("Reusable baseline evaluation policy differs from the requested evaluation")
     if metadata["agent_digest"] != tree_digest(candidate_dir, exclude={"architecture.md"}):
         raise ValueError("Reusable baseline agent source differs from agent-0")
@@ -435,7 +435,11 @@ async def reuse_baseline_evaluation(
         aggregate_metrics=metrics,
         metadata={
             "baseline_reuse": metadata["source"],
-            **({"baseline_evaluation_policy": metadata["profile"]} if standalone else {}),
+            **(
+                {"baseline_evaluation_policy": metadata["profile"]}
+                if standalone or recorded_profile.concurrency != profile.concurrency
+                else {}
+            ),
             "trial_counts": {"total": len(trials), "completed": len(completed), "errors": len(trials) - len(completed)},
             "reward_metrics": {
                 "including_errors": metrics.get("reward"),

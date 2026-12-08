@@ -18,6 +18,7 @@ import shutil
 from collections import defaultdict
 from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
+from copy import copy, deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from types import MethodType, SimpleNamespace
@@ -37,6 +38,7 @@ from autosaddler.v1.core.callbacks import (
     IterationEndEvent,
 )
 from autosaddler.v1.core.state import GEPAState
+from autosaddler.v1.proposer.autosaddler.proposer import AutoSaddlerProposer
 from autosaddler.v1.sdk_session import SdkConfig
 from codex_cli_bin import bundled_codex_path
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -56,6 +58,7 @@ from experimenter.experimenter.seam import StrategyContext
 
 _WORKTREE_KEY = "__autosaddler_worktree__"
 _AUTOSADDLER_DIR = "autosaddler"
+_PROPOSER_CHECKPOINT_KEY = "_experimenter_autosaddler_proposer"
 
 
 def autosaddler_session_usage(run_dir: Path, default_model: str | None = None) -> list[TokenObservation]:
@@ -740,6 +743,7 @@ class _CandidateCheckpoint(CompositeCallback):
         valset: Sequence[AutoSaddlerDataInst],
         event_loop: asyncio.AbstractEventLoop,
         candidate_budget: _BuiltCandidateLimit | None = None,
+        proposer: AutoSaddlerProposer | None = None,
     ) -> None:
         super().__init__()
         self.strategy = strategy
@@ -749,6 +753,7 @@ class _CandidateCheckpoint(CompositeCallback):
         self.valset = valset
         self.event_loop = event_loop
         self.candidate_budget = candidate_budget
+        self.proposer = proposer
 
     def on_iteration_end(self, event: IterationEndEvent) -> None:
         future = asyncio.run_coroutine_threadsafe(
@@ -757,6 +762,18 @@ class _CandidateCheckpoint(CompositeCallback):
         future.result()
 
     async def _checkpoint(self, state: Any, *, accepted: bool) -> None:
+        if self.proposer is not None:
+            setattr(
+                state,
+                _PROPOSER_CHECKPOINT_KEY,
+                {
+                    "version": 1,
+                    "seed": self.strategy.settings.seed,
+                    "minibatch_size": self.strategy.settings.train_minibatch_size,
+                    "train_task_ids": [item.task_id for item in self.proposer.trainset],
+                    "batch_sampler": deepcopy(self.proposer._batch_sampler),
+                },
+            )
         await self.ctx.record_usage(self.strategy._observed_usage())
         if accepted:
             snapshot = SimpleNamespace(
@@ -834,7 +851,16 @@ class AutosaddlerStrategy(Strategy):
             if self.settings.max_candidate is not None
             else None
         )
-        checkpoint = _CandidateCheckpoint(self, ctx, baseline, adapter, valset, asyncio.get_running_loop(), budget)
+        checkpoint = _CandidateCheckpoint(
+            self,
+            ctx,
+            baseline,
+            adapter,
+            valset,
+            asyncio.get_running_loop(),
+            budget,
+            proposer=proposer if isinstance(proposer, AutoSaddlerProposer) else None,
+        )
         await ctx.report_progress(
             completed=budget.count if budget is not None else 0,
             total=self.settings.max_candidate,
@@ -912,7 +938,43 @@ class AutosaddlerStrategy(Strategy):
                 self.settings.sdk_effort or "medium",
                 self._framework_skills_dirs,
             )
+        self._restore_proposer(proposer, trainset)
         return proposer
+
+    def _restore_proposer(self, proposer: AutoSaddlerProposer, trainset: list[AutoSaddlerDataInst]) -> None:
+        """Restore the committed sampler and next proposer iteration."""
+        if not (self.run_dir / "state.bin").is_file():
+            return
+        state = GEPAState.load(str(self.run_dir))
+        saved = getattr(state, _PROPOSER_CHECKPOINT_KEY, None)
+        if saved is not None:
+            expected = {
+                "version": 1,
+                "seed": self.settings.seed,
+                "minibatch_size": self.settings.train_minibatch_size,
+                "train_task_ids": [item.task_id for item in trainset],
+            }
+            if not isinstance(saved, dict) or any(saved.get(key) != value for key, value in expected.items()):
+                raise ValueError("AutoSaddler proposer checkpoint does not match the training configuration")
+            sampler = saved["batch_sampler"]
+            if type(sampler) is not type(proposer._batch_sampler):
+                raise ValueError("AutoSaddler proposer checkpoint has a different sampler type")
+            proposer._batch_sampler = deepcopy(sampler)
+        elif proposer._batch_sampler is not None:
+            batches_per_epoch = (
+                len(trainset) + self.settings.train_minibatch_size - 1
+            ) // self.settings.train_minibatch_size
+            if state.i >= batches_per_epoch:
+                raise ValueError("Legacy AutoSaddler checkpoint lacks sampler state beyond its first training epoch")
+            # The first epoch uses one seeded shuffle, so replaying its indices is exact.
+            historical = copy(state)
+            for iteration in range(state.i + 1):
+                historical.i = iteration
+                proposer._sample_mini_batch(historical)
+        dag = proposer._ensure_dag(state)
+        if max(node.iteration for node in dag.nodes.values()) > state.i + 1:
+            raise ValueError("AutoSaddler DAG is ahead of its committed checkpoint; wait for an iteration boundary")
+        proposer._meta_iteration = state.i + 1
 
     @staticmethod
     def _dataset(ctx: StrategyContext, split: Literal["train", "validation"]) -> list[AutoSaddlerDataInst]:

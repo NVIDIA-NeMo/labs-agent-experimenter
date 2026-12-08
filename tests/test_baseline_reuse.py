@@ -975,3 +975,54 @@ async def test_optimizer_stages_validation_from_active_checkpoint(
     assert [trial.id for trial in result.trials] == ["task__attempt"]
     assert result.trials[0].trace is not None
     assert not (tmp_path / "old-experiment/optimizer.json").exists()
+
+
+@pytest.mark.parametrize("concurrency", [2, 32], ids=["small-resource-change", "resumed-run"])
+async def test_baseline_reuse_preserves_original_policy_when_concurrency_changes(
+    tmp_path: Path, concurrency: int
+) -> None:
+    root, request, profile, candidate, dataset = _snapshot(tmp_path, validation_only=True)
+    result = await reuse_baseline_evaluation(
+        root,
+        submission=request,
+        profile=profile.model_copy(update={"concurrency": concurrency}),
+        candidate_dir=candidate,
+        dataset=dataset,
+        work_dir=tmp_path / "continued-job",
+    )
+    assert result is not None
+    assert result.aggregate_metrics == {"reward": 0.0}
+    assert len(result.trials) == 1
+    assert (
+        result.metadata["baseline_evaluation_policy"]
+        == json.loads((root / request.request_id / "metadata.json").read_text())["profile"]
+    )
+    assert RunProfile.model_validate(result.metadata["baseline_evaluation_policy"]) == profile
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "attempts",
+        "agent_timeout_multiplier",
+        "verifier_timeout_multiplier",
+        "setup_timeout_multiplier",
+        "build_timeout_multiplier",
+        "force_build",
+        "allowed_hosts",
+    ],
+    ids=str,
+)
+async def test_concurrency_change_does_not_relax_other_baseline_guards(tmp_path: Path, field: str) -> None:
+    root, request, profile, candidate, dataset = _snapshot(tmp_path, validation_only=True)
+    replacement = {"force_build": True, "allowed_hosts": ("different.example",)}.get(field, 2)
+    changed = profile.model_copy(update={"concurrency": 32, field: replacement})
+    with pytest.raises(ValueError, match="policy differs"):
+        await reuse_baseline_evaluation(
+            root,
+            submission=request,
+            profile=changed,
+            candidate_dir=candidate,
+            dataset=dataset,
+            work_dir=tmp_path / "continued-job",
+        )

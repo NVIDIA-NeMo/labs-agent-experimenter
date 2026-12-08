@@ -20,8 +20,10 @@ from autosaddler.v1 import optimize
 from autosaddler.v1.adapters.meta_are_adapter.meta_are_adapter import WorktreePool
 from autosaddler.v1.core.adapter import EvaluationBatch
 from autosaddler.v1.core.callbacks import CompositeCallback, IterationEndEvent
+from autosaddler.v1.core.state import GEPAState, ValsetEvaluation
+from autosaddler.v1.proposer.autosaddler.dag import EvolutionDAG
 from autosaddler.v1.proposer.autosaddler.evaluator import parse_evaluation_results
-from autosaddler.v1.proposer.autosaddler.proposer import AutoSaddlerProposer
+from autosaddler.v1.proposer.autosaddler.proposer import AutoSaddlerProposer, EvolutionDAGConfig
 from autosaddler.v1.proposer.base import CandidateProposal
 from autosaddler.v1.utils.stop_condition import MaxCandidateProposalsStopper
 from codex_cli_bin import bundled_codex_path
@@ -32,11 +34,13 @@ from experimenter.config import EvolutionaryOptimizerConfig
 from experimenter.entities import Dataset, ExperimentRun, MetricResult, ResourceRef, Task, TrialResult
 from experimenter.experimenter.components.evaluator.base import Evaluator, EvaluatorConfig
 from experimenter.experimenter.strategies.autosaddler import (
+    _PROPOSER_CHECKPOINT_KEY,
     AutoSaddlerDataInst,
     AutosaddlerStrategy,
     AutoSaddlerStrategyConfig,
     ExperimenterAutoSaddlerAdapter,
     _BuiltCandidateLimit,
+    _CandidateCheckpoint,
     _parse_codex_events,
     _stage_codex_framework_skills,
     _with_autosaddler_project_instructions,
@@ -879,3 +883,167 @@ def test_candidate_budget_requires_its_checkpoint_for_existing_engine_state(tmp_
 
     with pytest.raises(ValueError, match="candidate-count checkpoint is missing"):
         _BuiltCandidateLimit(2, tmp_path / "built-candidate-count")
+
+
+class _IterationProbeProposer(AutoSaddlerProposer):
+    """Observe the next public proposal without calling a model backend."""
+
+    observed_iteration: int | None = None
+
+    def _run_iteration(self, state: Any) -> None:
+        self.observed_iteration = self._meta_iteration
+
+
+def _paper_resume_proposer(
+    strategy: AutosaddlerStrategy, trainset: list[AutoSaddlerDataInst]
+) -> _IterationProbeProposer:
+    return _IterationProbeProposer(
+        logger=SimpleNamespace(log=lambda _: None),
+        trainset=trainset,
+        adapter=SimpleNamespace(_session_root=strategy.run_dir),
+        config=EvolutionDAGConfig(
+            train_minibatch_size=strategy.settings.train_minibatch_size, seed=strategy.settings.seed
+        ),
+    )
+
+
+def _paper_resume_fixture(
+    tmp_path: Path, completed: int, minibatch: int = 15
+) -> tuple[AutosaddlerStrategy, _IterationProbeProposer, list[AutoSaddlerDataInst], Any]:
+    strategy = AutosaddlerStrategy(
+        tmp_path,
+        config=EvolutionaryOptimizerConfig(
+            strategy="autosaddler", strategy_config={"seed": 0, "train_minibatch_size": minibatch}
+        ),
+    )
+    strategy.run_dir.mkdir(parents=True)
+    seed = strategy.run_dir / "fixture-seed"
+    seed.mkdir()
+    trainset = [AutoSaddlerDataInst(f"train-{index}", "train") for index in range(75)]
+    proposer = _paper_resume_proposer(strategy, trainset)
+    state = GEPAState(
+        {_WORKTREE_KEY: str(seed)}, ValsetEvaluation(outputs_by_val_id={0: {}}, scores_by_val_id={0: 0.1})
+    )
+    state.total_num_evals = 1
+    state.num_full_ds_evals = 1
+    dag = EvolutionDAG(str(strategy.run_dir))
+    dag.add_seed_node(str(seed), 0.1)
+    for iteration in range(completed):
+        state.i = iteration
+        ids, _ = proposer._sample_mini_batch(state)
+        dag.add_node(iteration=iteration + 1, worktree_path=str(seed), base_parent_idx=0, mini_batch_ids=ids)
+    dag.save()
+    state.save(str(strategy.run_dir))
+    return strategy, proposer, trainset, state
+
+
+@pytest.mark.parametrize(
+    ("completed", "minibatch"),
+    [
+        pytest.param(0, 15, id="seed-only"),
+        pytest.param(3, 15, id="third-candidate"),
+        pytest.param(5, 15, id="epoch-boundary"),
+        pytest.param(0, 75, id="full-training-set"),
+    ],
+)
+def test_legacy_resume_preserves_next_batch_and_proposal(tmp_path: Path, completed: int, minibatch: int) -> None:
+    strategy, uninterrupted, trainset, state = _paper_resume_fixture(tmp_path, completed, minibatch)
+    expected = []
+    for iteration in range(completed, completed + 7):
+        state.i = iteration
+        expected.append(uninterrupted._sample_mini_batch(state)[0])
+    resumed = _paper_resume_proposer(strategy, trainset)
+    strategy._restore_proposer(resumed, trainset)
+    actual = []
+    for iteration in range(completed, completed + 7):
+        state.i = iteration
+        actual.append(resumed._sample_mini_batch(state)[0])
+    assert actual == expected
+    assert resumed.propose(state) is None
+    assert resumed.observed_iteration == completed + 1
+
+
+def test_legacy_resume_rejects_missing_sampler_state_after_first_epoch(tmp_path: Path) -> None:
+    strategy, _, trainset, _ = _paper_resume_fixture(tmp_path, 6)
+    with pytest.raises(ValueError, match="lacks sampler state"):
+        strategy._restore_proposer(_paper_resume_proposer(strategy, trainset), trainset)
+
+
+@pytest.mark.parametrize("minibatch", [15, 75], ids=["shuffled-training", "full-training"])
+async def test_checkpoint_preserves_sampling_across_multiple_epochs(tmp_path: Path, minibatch: int) -> None:
+    strategy, uninterrupted, trainset, state = _paper_resume_fixture(tmp_path, 8, minibatch)
+    context = make_context(
+        root=tmp_path,
+        evaluator=_ScoringEvaluator(tmp_path / "harbor"),
+        datasets={"train": _dataset("train"), "validation": _dataset("validation")},
+    )
+    (context.agent_dir / "quality.txt").write_text("seed\n")
+    baseline, seed_repo = await strategy._prepare_seed(context)
+    adapter = ExperimenterAutoSaddlerAdapter(
+        ctx=context,
+        event_loop=asyncio.get_running_loop(),
+        run_dir=strategy.run_dir,
+        seed_repo=seed_repo,
+        config=strategy.settings,
+    )
+    checkpoint = _CandidateCheckpoint(
+        strategy,
+        context,
+        baseline,
+        adapter,
+        strategy._dataset(context, "validation"),
+        asyncio.get_running_loop(),
+        proposer=uninterrupted,
+    )
+    await checkpoint._checkpoint(state, accepted=False)
+    expected = []
+    for iteration in range(8, 16):
+        state.i = iteration
+        expected.append(uninterrupted._sample_mini_batch(state)[0])
+    state.i = 7
+    state.save(str(strategy.run_dir))
+    resumed = _paper_resume_proposer(strategy, trainset)
+    strategy._restore_proposer(resumed, trainset)
+    actual = []
+    for iteration in range(8, 16):
+        state.i = iteration
+        actual.append(resumed._sample_mini_batch(state)[0])
+    assert actual == expected
+    assert resumed.propose(state) is None
+    assert resumed.observed_iteration == 9
+
+
+@pytest.mark.parametrize(
+    "change", ["version", "seed", "minibatch_size", "train_task_ids", "not-a-mapping", "sampler"], ids=str
+)
+def test_resume_rejects_changed_training_checkpoint(tmp_path: Path, change: str) -> None:
+    strategy, proposer, trainset, state = _paper_resume_fixture(tmp_path, 3)
+    saved = {
+        "version": 1,
+        "seed": 0,
+        "minibatch_size": 15,
+        "train_task_ids": [item.task_id for item in trainset],
+        "batch_sampler": proposer._batch_sampler,
+    }
+    if change == "sampler":
+        saved["batch_sampler"] = None
+    elif change == "not-a-mapping":
+        saved = "invalid"
+    elif change == "train_task_ids":
+        saved[change] = list(reversed(saved[change]))
+    else:
+        saved[change] = 99
+    setattr(state, _PROPOSER_CHECKPOINT_KEY, saved)
+    state.save(str(strategy.run_dir))
+    with pytest.raises(ValueError, match="checkpoint"):
+        strategy._restore_proposer(_paper_resume_proposer(strategy, trainset), trainset)
+
+
+def test_resume_rejects_uncommitted_dag_candidate(tmp_path: Path) -> None:
+    strategy, _, trainset, state = _paper_resume_fixture(tmp_path, 3)
+    dag = EvolutionDAG(str(strategy.run_dir))
+    dag.load()
+    dag.add_node(iteration=4, worktree_path=state.program_candidates[0][_WORKTREE_KEY], base_parent_idx=0)
+    dag.save()
+    with pytest.raises(ValueError, match="DAG is ahead"):
+        strategy._restore_proposer(_paper_resume_proposer(strategy, trainset), trainset)
