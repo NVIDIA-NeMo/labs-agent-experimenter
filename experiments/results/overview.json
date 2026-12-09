@@ -1,15 +1,27 @@
 {
   "runs": [
     {
-      "id": "20261103T105005Z-9b6a315b",
+      "id": "20261106T165300Z-8cf415aa",
+      "promoted": true
+    },
+    {
+      "id": "20261106T173356Z-e7efa852",
+      "promoted": true
+    },
+    {
+      "id": "20261106T173403Z-0b1d2b19",
+      "promoted": true
+    },
+    {
+      "id": "20261115T230158Z-c1b28c8d",
+      "promoted": true
+    },
+    {
+      "id": "20261123T160145Z-d874783b",
       "promoted": true
     },
     {
       "id": "20261103T105217Z-5a092706",
-      "promoted": true
-    },
-    {
-      "id": "20261029T172814Z-cdf6868c",
       "promoted": true
     },
     {
@@ -29,195 +41,7 @@
       "promoted": true
     },
     {
-      "id": "20261029T120650Z-c8be36dc",
-      "promoted": true
-    },
-    {
-      "id": "20260928T210804Z-d7b12cfa",
-      "promoted": true
-    },
-    {
-      "id": "20260928T175451Z-6fbf580b",
-      "promoted": true
-    },
-    {
-      "id": "20261001T083213Z-6c44aece",
-      "promoted": true
-    },
-    {
-      "id": "20260827T071927Z-c8984ff1",
-      "promoted": true
-    },
-    {
-      "id": "20260827T090313Z-41ae0a1f",
-      "promoted": true
-    },
-    {
-      "id": "20260827T142300Z-34871410",
-      "promoted": true
-    },
-    {
-      "id": "20260827T162905Z-7e42be65",
-      "promoted": true
-    },
-    {
-      "id": "20260827T171517Z-3c6ef079",
-      "promoted": true
-    },
-    {
-      "id": "20260827T232831Z-bb5f57f9",
-      "promoted": true
-    },
-    {
-      "id": "20260828T090032Z-e1030012",
-      "promoted": true
-    },
-    {
-      "id": "20260828T135329Z-adb3fbce",
-      "promoted": true
-    },
-    {
-      "id": "20260901T161100Z-13372d46",
-      "promoted": true
-    },
-    {
-      "id": "20260901T184531Z-1a437786",
-      "promoted": true
-    },
-    {
-      "id": "20260902T130716Z-ebde87d7",
-      "promoted": true
-    },
-    {
-      "id": "20260902T235630Z-0b3fea9d",
-      "promoted": true
-    },
-    {
-      "id": "20260903T002259Z-1f760da0",
-      "promoted": true
-    },
-    {
-      "id": "20260903T052355Z-3a9a4935",
-      "promoted": true
-    },
-    {
-      "id": "20260903T074928Z-567f50c2",
-      "promoted": true
-    },
-    {
-      "id": "20260908T200732Z-e5bb0e32",
-      "promoted": false
-    },
-    {
-      "id": "20260910T210718Z-8ada3237",
-      "promoted": false
-    },
-    {
-      "id": "20260911T065708Z-619f088f",
-      "promoted": false
-    },
-    {
-      "id": "20260911T145742Z-432a08c3",
-      "promoted": true
-    },
-    {
-      "id": "20260911T145742Z-51b93a3c",
-      "promoted": true
-    },
-    {
-      "id": "20260911T145742Z-f54f343f",
-      "promoted": true
-    },
-    {
-      "id": "20260912T105638Z-0cb90298",
-      "promoted": true
-    },
-    {
-      "id": "20260913T174827Z-4f2afad7",
-      "promoted": true
-    },
-    {
-      "id": "20260915T095221Z-824960e0",
-      "promoted": true
-    },
-    {
-      "id": "20260915T193224Z-12473497",
-      "promoted": false
-    },
-    {
-      "id": "20260916T121010Z-0179a1fd",
-      "promoted": false
-    },
-    {
-      "id": "20260916T141019Z-ae4b78c1",
-      "promoted": false
-    },
-    {
-      "id": "20260918T153856Z-83d823f9",
-      "promoted": false
-    },
-    {
-      "id": "20260918T184107Z-72a04f57",
-      "promoted": false
-    },
-    {
-      "id": "20260919T001308Z-c954fe99",
-      "promoted": true
-    },
-    {
-      "id": "20260920T133558Z-8b09be60",
-      "promoted": false
-    },
-    {
-      "id": "20260920T200704Z-89c755c4",
-      "promoted": false
-    },
-    {
-      "id": "20260921T150513Z-50fab8ca",
-      "promoted": false
-    },
-    {
-      "id": "20260921T221825Z-cc75c0d1",
-      "promoted": true
-    },
-    {
-      "id": "20260922T061228Z-42450b08",
-      "promoted": true
-    },
-    {
-      "id": "20260930T210251Z-26a540a0",
-      "promoted": true
-    },
-    {
-      "id": "20260922T190700Z-03ca518c",
-      "promoted": true
-    },
-    {
-      "id": "20260928T084258Z-f98c2126",
-      "promoted": true
-    },
-    {
-      "id": "20260928T113908Z-7abb6e30",
-      "promoted": true
-    },
-    {
-      "id": "20260929T075324Z-f8223285",
-      "promoted": true
-    },
-    {
-      "id": "20260922T202821Z-d211b5a8",
-      "promoted": true
-    },
-    {
-      "id": "20261001T085830Z-fc9b95f9",
-      "promoted": true
-    },
-    {
-      "id": "20261001T153753Z-e61ecb92",
-      "promoted": true
-    },
-    {
-      "id": "20261001T003332Z-6a8fe38b",
+      "id": "20261118T130341Z-509ccf0a",
       "promoted": true
     },
     {
@@ -229,24 +53,63 @@
       "promoted": true
     },
     {
-      "id": "20261002T142142Z-b98aad9b",
+      "id": "20261113T152541Z-5de7f684",
       "promoted": true
     },
     {
-      "id": "20261003T073842Z-eaa26f96",
+      "id": "20261116T163226Z-4b250497",
       "promoted": true
     },
     {
-      "id": "20261118T130341Z-509ccf0a",
+      "id": "20261118T093244Z-654fbfba",
+      "promoted": true
+    },
+    {
+      "id": "20261106T085400Z-cfbbe7c0",
+      "promoted": true
+    },
+    {
+      "id": "20261109T140133Z-567665d1",
+      "promoted": true
+    },
+    {
+      "id": "20261108T214422Z-68610fb5",
+      "promoted": true
+    },
+    {
+      "id": "20261111T091945Z-a65b488c",
+      "promoted": true
+    },
+    {
+      "id": "20261111T103432Z-a07fd4f9",
+      "promoted": true
+    },
+    {
+      "id": "20261112T110914Z-eaef2884",
+      "promoted": true
+    },
+    {
+      "id": "20261118T190314Z-39176354",
+      "promoted": true
+    },
+    {
+      "id": "20261125T103910Z-61a63baa",
+      "promoted": true
+    },
+    {
+      "id": "20261029T120650Z-c8be36dc",
+      "promoted": true
+    },
+    {
+      "id": "20261029T172814Z-cdf6868c",
+      "promoted": true
+    },
+    {
+      "id": "20261201T075132Z-1d95a055",
       "promoted": true
     }
   ],
   "subbenchmarks": [
-    {
-      "benchmark": "cve-analysis",
-      "id": "6a5c9594c8acc4fd03f6be7a0cff7eee5fc0ff80ac6810a11c7bd32b23126d2b",
-      "promoted": true
-    },
     {
       "benchmark": "dabstep",
       "id": "554ec06a50be94f0934a3bacb0a85f544782e3af4e7979de38b4bef907f149b9",
@@ -255,26 +118,6 @@
     {
       "benchmark": "tau-banking",
       "id": "17c5d8e67ef995f994573b238e695451c6e161e1a395dcc20e373264aa0e1bae",
-      "promoted": true
-    },
-    {
-      "benchmark": "cve-analysis",
-      "id": "6f7593a32017b3a22202f16c7d4cafe5d2df7dfb6a93febbc120681f7188b112",
-      "promoted": true
-    },
-    {
-      "benchmark": "dabstep",
-      "id": "edb8ace41ccca18bc7f8026accb97f05281f1ad7882952b9eb896bf8399f99ec",
-      "promoted": true
-    },
-    {
-      "benchmark": "dabstep",
-      "id": "fc59550e943fac00e9480b0845de3a2193e86ae227bd135943271aa10e4cd8b4",
-      "promoted": true
-    },
-    {
-      "benchmark": "dataspace",
-      "id": "6ac982a7578250c6086bc840652fe334f4818dbcf651d2ef8fdc261385baf8c7",
       "promoted": true
     },
     {
@@ -288,113 +131,108 @@
       "promoted": true
     },
     {
-      "benchmark": "gaia2",
-      "id": "91b6e6a915522a62a49d8bcdd9f8b4c74b2d9b1b8193d159bff9f2b9d937f5cb",
+      "benchmark": "cve-analysis",
+      "id": "6a5c9594c8acc4fd03f6be7a0cff7eee5fc0ff80ac6810a11c7bd32b23126d2b",
       "promoted": true
     },
     {
-      "benchmark": "gaia2",
-      "id": "e6994ab30e4fcd2b673b6171be16155b07828a892793a3c6d0999cd62b019056",
-      "promoted": true
-    },
-    {
-      "benchmark": "tau2-bench",
-      "id": "17c5d8e67ef995f994573b238e695451c6e161e1a395dcc20e373264aa0e1bae",
-      "promoted": true
-    },
-    {
-      "benchmark": "terminal-bench-ii",
-      "id": "0fe1c175dd3f32d178c654a1c8fabb6bdad165b9773d3406378055e4f08b845a",
+      "benchmark": "cve-analysis",
+      "id": "6f7593a32017b3a22202f16c7d4cafe5d2df7dfb6a93febbc120681f7188b112",
       "promoted": true
     }
   ],
   "comparisons": [
     {
-      "id": "tau2-deepseek-v4-flash-initial",
+      "id": "gaia2-langchain-blog-methods",
       "runs": [
-        "20260912T105638Z-0cb90298",
-        "20260915T095221Z-824960e0",
-        "20260930T210251Z-26a540a0"
+        "20261106T165300Z-8cf415aa",
+        "20261106T173356Z-e7efa852",
+        "20261106T173403Z-0b1d2b19",
+        "20261115T230158Z-c1b28c8d",
+        "20261123T160145Z-d874783b"
       ],
-      "baseline": "20260915T095221Z-824960e0",
+      "baseline": "20261106T165300Z-8cf415aa"
+    },
+    {
+      "id": "tau-banking-blog-methods",
+      "runs": [
+        "20261030T091808Z-d325ad76",
+        "20261103T105217Z-5a092706",
+        "20261110T184413Z-359bb860",
+        "20261118T130341Z-509ccf0a"
+      ],
+      "baseline": "20261030T091808Z-d325ad76",
       "baseline_mode": "per-run"
     },
     {
-      "id": "dabstep-deepseek-v4-flash-experimenter",
+      "id": "dabstep-langchain-blog-methods",
       "runs": [
-        "20260922T190700Z-03ca518c",
-        "20260928T113908Z-7abb6e30",
-        "20261001T085830Z-fc9b95f9",
-        "20261001T153753Z-e61ecb92",
-        "20261002T142142Z-b98aad9b"
+        "20261116T163226Z-4b250497",
+        "20261118T093244Z-654fbfba",
+        "20261109T140133Z-567665d1",
+        "20261108T214422Z-68610fb5",
+        "20261111T091945Z-a65b488c",
+        "20261111T103432Z-a07fd4f9",
+        "20261112T110914Z-eaef2884",
+        "20261113T152541Z-5de7f684",
+        "20261106T085400Z-cfbbe7c0"
       ],
-      "baseline": "20261001T085830Z-fc9b95f9"
+      "baseline": "20261118T093244Z-654fbfba"
     },
     {
-      "id": "gaia2-autosaddler-codex-control",
+      "id": "digbench-rationalizer-studies",
       "runs": [
-        "20260921T221825Z-cc75c0d1",
-        "20260922T061228Z-42450b08",
-        "20261001T083213Z-6c44aece",
-        "20260928T175451Z-6fbf580b",
-        "20260928T210804Z-d7b12cfa",
-        "20260929T075324Z-f8223285",
-        "20260922T202821Z-d211b5a8"
+        "20261110T184412Z-09a4681a",
+        "20261125T103910Z-61a63baa",
+        "20261201T075132Z-1d95a055"
       ],
-      "baseline": "20260922T061228Z-42450b08"
-    },
-    {
-      "id": "digbench-deepseek-v4-flash-autosaddler-experimenter",
-      "runs": [
-        "20260919T001308Z-c954fe99",
-        "20261001T003332Z-6a8fe38b"
-      ],
-      "baseline": "20260919T001308Z-c954fe99",
-      "baseline_mode": "per-run"
-    },
-    {
-      "id": "dataspace-qwen3-5-397b-a17b-autosaddler-experimenter",
-      "runs": [
-        "20260913T174827Z-4f2afad7",
-        "20261003T073842Z-eaa26f96"
-      ],
-      "baseline": "20260913T174827Z-4f2afad7",
+      "baseline": "20261110T184412Z-09a4681a",
       "baseline_mode": "per-run"
     }
   ],
   "measurement_groups": [
     {
-      "anchor": "20260922T061228Z-42450b08",
+      "anchor": "20261118T093244Z-654fbfba",
       "baseline": [
-        "20260918T184107Z-72a04f57",
-        "20260921T221825Z-cc75c0d1",
-        "20260922T120233Z-815e7e1a"
+        "20261030T110629Z-5523354d"
       ],
       "optimization": [
-        "20260921T150513Z-50fab8ca",
-        "20260922T061228Z-42450b08",
-        "20261001T083213Z-6c44aece",
-        "20260928T175451Z-6fbf580b",
-        "20260928T210804Z-d7b12cfa",
-        "20260929T075324Z-f8223285"
+        "20261116T163226Z-4b250497",
+        "20261118T093244Z-654fbfba",
+        "20261109T140133Z-567665d1",
+        "20261108T214422Z-68610fb5",
+        "20261111T091945Z-a65b488c",
+        "20261111T103432Z-a07fd4f9",
+        "20261112T110914Z-eaef2884",
+        "20261113T152541Z-5de7f684",
+        "20261106T085400Z-cfbbe7c0"
       ],
-      "note": "Observed min\u2013max across baseline evaluations and independent optimization runs, not confidence intervals. The oldest baseline uses an earlier runner and registry revision. The newest Codex result pairs original in-loop validation with a completed holdout test of validation-selected candidate 11; its baseline test is reused from a matching completed run. The Codex optimizer was interrupted and did not submit a final winner. Partial AutoSaddler records remain unfinished checkpoints with best-observed validation only and no selected winner. The completed LangChain run retains its own baseline-to-result comparison. Scores retain their recorded aggregation."
+      "note": "Three runs each of Experimenter, AutoSaddler and Codex Plain against one shared three-attempt baseline. Each method shows the mean across runs; individual evaluations are shown below. The first Experimenter and AutoSaddler runs used an earlier Experimenter revision than their repeats."
     },
     {
-      "anchor": "20260915T095221Z-824960e0",
+      "anchor": "20261030T091808Z-d325ad76",
       "baseline": [
-        "20261002T150046Z-d8fc5df0",
-        "20261002T155754Z-32d4cd71",
-        "20261002T162653Z-cbeb06b0",
-        "20261002T174148Z-9dd9d80a",
-        "20261002T181811Z-710110e2",
-        "20261002T185226Z-f8708d1d"
+        "20261110T164021Z-daa0cef8"
       ],
       "optimization": [
-        "20260915T095221Z-824960e0",
-        "20260930T210251Z-26a540a0"
+        "20261030T091808Z-d325ad76",
+        "20261103T105217Z-5a092706",
+        "20261110T184413Z-359bb860",
+        "20261118T130341Z-509ccf0a"
       ],
-      "note": "Six independent test-only repeats of MR !222\u2019s unchanged hosted high-reasoning NOOA baseline: 8/28, 9/28, 9/28, 8/28, 8/28, 7/28. Mean 29.17%; sample standard deviation 2.69 percentage points (n=6, preliminary). No train or validation measurements. Historical approaches retain their own starting baselines; their agent and runtime contracts differ. Repeat spread is not an optimization gain or a confidence interval."
+      "note": "Mean across three AutoSaddler runs; Experimenter has one run. Each result is paired with its own starting baseline. Baseline test scores are verified from saved rewards: 25.00% (21/84), 30.95% (26/84), and 20.24% (17/84). AutoSaddler runs 2 and 3 reuse the same 17/84 evaluation. Task IDs and model settings match, but dataset digests and endpoint-handling code differ; redacted endpoints prevent full serving verification. These baseline differences cannot be attributed to variance alone."
+    },
+    {
+      "anchor": "20261110T184412Z-09a4681a",
+      "baseline": [
+        "20261110T184148Z-47046b4a"
+      ],
+      "optimization": [
+        "20261110T184412Z-09a4681a",
+        "20261125T103910Z-61a63baa",
+        "20261201T075132Z-1d95a055"
+      ],
+      "note": "Three separate studies: Experimenter with Terra Rationalizer, Experimenter with Astra Rationalizer (50 solve iterations), and AutoSaddler with Terra; one run each. DeepSeek V4 Flash is the evaluated agent throughout. AutoSaddler and the Astra study reuse the same saved baseline; the Terra study has its own baseline. Different baseline sources, revisions and recovery conditions mean this is not a controlled comparison of optimizer or Rationalizer models. Each result is paired with its own baseline. Scores show held-out mean per-game progress; the standalone baseline chart uses weighted levels solved."
     }
   ],
   "publication_normalization": {

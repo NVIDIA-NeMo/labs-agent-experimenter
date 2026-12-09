@@ -28,14 +28,15 @@ const promotedRuns=new Set((overviewConfig.runs||[]).filter(entry=>entry.promote
 const promotedSubbenchmarks=new Set((overviewConfig.subbenchmarks||[]).filter(entry=>entry.promoted).map(entry=>entry.benchmark+'/'+entry.id));
 const comparisonOverrides=new Map((overviewConfig.comparisons||[]).flatMap(comparison=>comparison.runs.map(run=>[run,{id:comparison.id,baseline:comparison.baseline,baselineMode:comparison.baseline_mode}])));
 const overviewRecords=records.filter(record=>promotedRuns.has(record.run.id)&&promotedSubbenchmarks.has(family(record)+'/'+record.subbenchmark.id));
-const benchmarkNames={'gaia2':'GAIA2','digbench':'DiG-bench','tau2-bench':'Tau-bench','tau-banking':'Tau Banking','dabstep':'DABstep','dataspace':'Dataspace','terminal-bench-ii':'Terminal Bench II','cve-analysis':'CVE Analysis'};
+const benchmarkNames={'gaia2':'GAIA2','digbench':'DiG-bench','tau2-bench':'Tau-bench','tau-banking':'Tau Banking','dabstep':'DABStep','dataspace':'Dataspace','terminal-bench-ii':'Terminal Bench II','cve-analysis':'CVE Analysis'};
 const name=id=>benchmarkNames[id]||id;
 const model=record=>record.run.model||'Model not recorded';
 const modelName=value=>typeof value==='string'?value:typeof value?.model==='string'?value.model:'Model not recorded';
 const modelLabel=value=>modelName(value).split('/').filter(Boolean).at(-1)||modelName(value);
 const modelCell=value=>`<span class="model-label" title="${esc(modelName(value))}">${esc(modelLabel(value))}</span>`;
 const optimizationKind=record=>record.optimization?.kind==='evolutionary'?'experimenter':record.optimization?.kind||(record.optimization?'experimenter':'baseline-only');
-const optimizationLabel=record=>({'coding-agent-control':'Codex control','experimenter-codex':'Experimenter (Codex)',experimenter:'Experimenter',autosaddler:'AutoSaddler','baseline-only':'Baseline only'}[optimizationKind(record)]||optimizationKind(record));
+// Method display names come from analysis.js, next to the method order.
+const optimizationLabel=record=>({...dashboardAnalysis.methodLabels,'baseline-only':'Baseline only'}[optimizationKind(record)]||optimizationKind(record));
 const runLabel=record=>(family(record)==='tau2-bench'?'Tau':name(family(record)))+' '+optimizationLabel(record);
 const scoreSplit=()=>$('report-split').value;
 let activeBenchmark,activeSub,activeRecord,candidates=[],baselineId,best,selectedLineageCandidate;
@@ -200,10 +201,6 @@ function bestByModel(runs){
  const result=new Map();
  for(const record of runs){const key=model(record),prior=result.get(key);const p=performance(record),q=prior?performance(prior):null;const hasResult=typeof p.after?.score==='number',priorHasResult=typeof q?.after?.score==='number';if(!prior||(hasResult&&!priorHasResult)||(hasResult===priorHasResult&&p.ranking>q.ranking))result.set(key,record);}return result;
 }
-function bestByApproach(runs){
- const result=new Map();
- for(const record of runs){const key=model(record)+'\u0000'+optimizationKind(record),prior=result.get(key);const p=performance(record),q=prior?performance(prior):null;const hasResult=typeof p.after?.score==='number',priorHasResult=typeof q?.after?.score==='number';if(!prior||(hasResult&&!priorHasResult)||(hasResult===priorHasResult&&p.ranking>q.ranking))result.set(key,record);}return result;
-}
 function subLabel(record){const counts=record.subbenchmark.task_counts||Object.fromEntries(Object.entries(record.subbenchmark.task_ids).map(([k,v])=>[k,v.length]));return Object.entries(counts).map(([k,v])=>`${v} ${k}`).join(' / ')||'Task manifest not recorded';}
 function subName(record){return record.subbenchmark.name||`Task split ${record.subbenchmark.id.slice(0,8)}`;}
 function submissionDate(record){
@@ -219,63 +216,84 @@ function newestSubmissionFirst(a,b){
  return first===second?a.run.id.localeCompare(b.run.id):first>second?-1:1;
 }
 function comparisonRecord(comparison){return [...comparison.members].sort(newestSubmissionFirst)[0]||comparison.representative;}
+// Benchmark order for tabs, optimization comparisons and SOTA references; others follow alphabetically.
+const overviewFamilyOrder=['dabstep','tau-banking','gaia2','digbench','cve-analysis'];
+function overviewFamilySort(ids){return [...ids].sort((a,b)=>overviewFamilyRank(a)-overviewFamilyRank(b)||a.localeCompare(b));}
+function overviewFamilyRank(name){const index=overviewFamilyOrder.indexOf(name);return index<0?overviewFamilyOrder.length:index;}
 function overviewComparisonOrder(a,b){
- const order=['dabstep','gaia2','digbench','tau2-bench','tau-banking','terminal-bench-ii','dataspace'];
- const rank=comparison=>{const index=order.indexOf(family(comparison.representative));return index<0?order.length:index;};
- return rank(a)-rank(b)||newestSubmissionFirst(comparisonRecord(a),comparisonRecord(b));
+ return overviewFamilyRank(family(a.representative))-overviewFamilyRank(family(b.representative))||newestSubmissionFirst(comparisonRecord(a),comparisonRecord(b));
 }
 function approachMarker(kind){return kind==='coding-agent-control'?'codex-marker':kind==='experimenter-codex'?'experimenter-codex-marker':kind==='experimenter'?'experimenter-marker':kind==='autosaddler'?'autosaddler-marker':'winner-marker';}
 function baselineMarker(family){return family?.includes('langchain')?'langchain-baseline-marker':family?.includes('nooa')?'nooa-baseline-marker':'baseline-marker';}
 function baselineFamilyLabel(family){return family?.includes('langchain')?'LangChain':family?.includes('nooa')?'NOOA':family||'baseline';}
+function rationalizerLabel(record){
+ const models=record.optimization?.models,reference=models?.rationalizer||models?.smart;
+ const model=typeof reference==='string'?reference:reference?.model;
+ const label=model?.split('/').at(-1)||'Unknown';
+ const short=label.match(/(?:^|-)(terra|astra)$/i)?.[1];
+ return (short?short[0].toUpperCase()+short.slice(1):label)+' Rationalizer';
+}
 function comparisonApproachLabel(comparison,approach){
+ if(comparison.members?.some(record=>record.optimization?.models?.rationalizer))return optimizationLabel(approach.record)+' · '+rationalizerLabel(approach.record);
  const record=approach.record,duplicate=comparison.approaches.filter(item=>item.kind===approach.kind).length>1;
  const smart=record.optimization?.models?.smart;
  return optimizationLabel(record)+(duplicate?' · '+baselineFamilyLabel(record.run.baseline):'')+(duplicate&&smart?' · '+modelLabel(smart):'');
 }
-function comparisonBaselineCell(comparison,className='comparison-value'){
- if(comparison.baselineMode!=='per-run')return evaluationCell(comparison.baseline?.evaluation);
- return comparison.approaches.map(approach=>`<div class="${className}"><span class="muted">${esc(comparisonApproachLabel(comparison,approach))} · Baseline</span><strong>${evaluationCell(approach.baseline?.evaluation)}</strong></div>`).join('');
-}
 function overviewMeasurements(comparison){
  const group=(overviewConfig.measurement_groups||[]).find(group=>group.anchor===comparison.representative.run.id)
   ||null;
- const selection=group||{baseline:[],optimization:comparison.approaches.map(approach=>approach.record.run.id)};
+ const selection=group||{baseline:[],optimization:(comparison.members||comparison.approaches.map(approach=>approach.record)).map(record=>record.run.id)};
  const optimization=[...new Set([...selection.optimization,...comparison.approaches.map(approach=>approach.record.run.id)])];
- const series=dashboardAnalysis.measurementSeries(records,{...selection,optimization},scoreSplit()).filter(s=>s.role==='optimization'&&s.points.length);
- return {series,grouped:!!group};
+ let series=dashboardAnalysis.measurementSeries(records,{...selection,optimization},scoreSplit()).filter(s=>s.role==='optimization'&&s.points.length);
+ const distinguishRationalizers=comparison.members?.some(record=>record.optimization?.models?.rationalizer);
+ if(distinguishRationalizers)series=series.map(series=>{
+  const record=records.find(record=>record.run.id===series.points[0].id);
+  return {...series,label:optimizationLabel(record)+' · '+rationalizerLabel(record)};
+ });
+ return {series,grouped:!!group,note:group?.note};
 }
 function attemptRange(stats,position,top,marker,label,height=10){
  if(!stats)return '';
  const left=Math.max(0,Math.min(100,position(stats.mean-stats.sd))),right=Math.max(0,Math.min(100,position(stats.mean+stats.sd)));
  const estimated=stats.method==='independent-task-repeats';
- const description=estimated?`${label} mean ${pct(stats.mean)} ± ${(stats.sd*100).toFixed(2)} pp estimated repeat SD · ${stats.n} repeats/task · estimated variance ${(stats.variance*10000).toFixed(4)} pp² · assumes independent task repeats; not a confidence interval`:`${label} attempt mean ${pct(stats.mean)} ± ${(stats.sd*100).toFixed(2)} pp sample SD · n=${stats.n} · sample variance ${(stats.variance*10000).toFixed(4)} pp² · not a confidence interval`;
+ const description=stats.method==='optimization-runs'?`${label} run mean ${pct(stats.mean)} ± ${(stats.sd*100).toFixed(2)} pp sample SD across runs · n=${stats.n} · sample variance ${(stats.variance*10000).toFixed(4)} pp² · reused baselines count per paired run; descriptive spread, not a confidence interval`:estimated?`${label} mean ${pct(stats.mean)} ± ${(stats.sd*100).toFixed(2)} pp estimated repeat SD · ${stats.n} repeats/task · estimated variance ${(stats.variance*10000).toFixed(4)} pp² · assumes independent task repeats; not a confidence interval`:`${label} attempt mean ${pct(stats.mean)} ± ${(stats.sd*100).toFixed(2)} pp sample SD · n=${stats.n} · sample variance ${(stats.variance*10000).toFixed(4)} pp² · not a confidence interval`;
  return `<span class="attempt-range ${marker}" role="img" aria-label="${esc(description)}" title="${esc(description)}" style="left:${left}%;width:${right-left}%;top:${top-height/2}px;height:${height}px"></span>`;
 }
 function overviewGraph(comparison,position,measurements=overviewMeasurements(comparison)){
  const {series}=measurements;
- const labels={'baseline-only':'Baseline','coding-agent-control':'Codex optimization','experimenter-codex':'Experimenter (Codex)',experimenter:'Experimenter',autosaddler:'AutoSaddler'};
- let y=measurements.compact?32:14;
+ const labels={'baseline-only':'Baseline',...dashboardAnalysis.methodLabels};
+ const rowHeight=measurements.rowHeight||64;
+ let y=measurements.compact?rowHeight/2:14;
  const rows=[];
  const marks=series.map(series=>{
-  rows.push({series,top:y+7*(series.points.length-1)});
+  rows.push({series,top:y+(measurements.compact?0:7*(series.points.length-1))});
   const marker=approachMarker(series.kind);
-  const label=(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):'');
+  const label=series.label||(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):'');
+  if(measurements.compact&&series.points.length>1){
+   const mean=dashboardAnalysis.meanMeasurement(series.points),top=y;
+   y+=rowHeight;
+   const after=position(mean.score),before=mean.baseline===null?null:position(mean.baseline);
+   const description=`${label} · ${mean.n} runs · Mean result ${pct(mean.score)} · Mean baseline ${mean.baseline===null?'not recorded':pct(mean.baseline)} · ${mean.pairs}/${mean.n} baseline pairs · Equal weight per run; reused baselines count once per paired run. Individual runs are shown below.`;
+   const baseline=before===null?'':`<span class="progress-connector ${marker}-connector" style="top:${top-1}px;left:${Math.min(before,after)}%;width:${Math.abs(after-before)}%;opacity:.45"></span><i class="progress-point ${baselineMarker(series.baselineFamily)} attached-baseline" style="left:${before}%;top:${top-5}px"></i>`;
+   return `<span class="progress-measurement" role="img" aria-label="${esc(description)}" title="${esc(description)}">${baseline}${attemptRange(mean.baselineStats,position,top,baselineMarker(series.baselineFamily),label+' baseline')}${attemptRange(mean.resultStats,position,top,marker,label+' result')}<i class="progress-point ${marker}" style="left:${after}%;top:${top-5}px"></i></span>`;
+  }
   const dots=series.points.map(point=>{
    const top=y;y+=14;
    if(series.role==='baseline')return `<i class="progress-point ${baselineMarker(records.find(record=>record.run.id===point.id)?.run.baseline)} independent-baseline" style="left:${position(point.score)}%;top:${top-5}px" title="${esc('Independent baseline evaluation '+pct(point.score)+' · '+point.id)}"></i>`;
    const after=position(point.score),before=point.baseline===null?null:position(point.baseline);
+   const baselineStats=measurements.acrossRuns?null:point.baselineStats,resultStats=measurements.acrossRuns?null:point.resultStats;
    const baselineClass=baselineMarker(point.baselineFamily);
    const reused=scoreSplit()==='test'&&records.find(record=>record.run.id===point.id)?.source?.baseline_test_reused_from;
    const baselineLabel=(baselineClass==='langchain-baseline-marker'?'LangChain baseline':baselineClass==='nooa-baseline-marker'?'NOOA baseline':'Baseline')+(reused?' (reused from '+reused+')':'');
-   const baseline=before===null?'':`<span class="progress-connector ${marker}-connector" style="top:${top-1}px;left:${Math.min(before,after)}%;width:${Math.abs(after-before)}%;opacity:.45"></span>`+attemptRange(point.baselineStats,position,top,baselineClass,baselineLabel)+`<i class="progress-point ${baselineClass} attached-baseline" style="left:${before}%;top:${top-5}px" title="${esc(baselineLabel+' '+pct(point.baseline)+' · '+point.id)}"></i>`;
+   const baseline=before===null?'':`<span class="progress-connector ${marker}-connector" style="top:${top-1}px;left:${Math.min(before,after)}%;width:${Math.abs(after-before)}%;opacity:.45"></span>`+attemptRange(baselineStats,position,top,baselineClass,baselineLabel)+`<i class="progress-point ${baselineClass} attached-baseline" style="left:${before}%;top:${top-5}px" title="${esc(baselineLabel+' '+pct(point.baseline)+' · '+point.id)}"></i>`;
    const repeat=repeatedBaseline(records.find(record=>record.run.id===point.id),scoreSplit());
    const retry=scoreSplit()==='test'&&records.find(record=>record.run.id===point.id)?.source?.test_retry_protocol;
-   return `<a class="progress-measurement" href="#run=${encodeURIComponent(point.id)}" aria-label="${esc('Open '+label+' run '+point.id+' · '+scoreSplit()+' '+pct(point.score))}">`+baseline+attemptRange(point.resultStats,position,top,marker,label)+`<i class="progress-point ${marker}${point.observed?' observed-marker':''}" style="left:${after}%;top:${top-5}px" title="${esc(label+(repeat?' selected baseline repeat · unchanged code ':point.manual?' best observed (validation-selected) ':point.observed?' best observed ':' result ')+pct(point.score)+(point.resultStats?' · attempt mean':'')+' · '+point.id+(retry?' · '+retry:'')+(before===null?' · baseline not recorded':''))}"></i></a>`;
+   return `<a class="progress-measurement" href="#run=${encodeURIComponent(point.id)}" aria-label="${esc('Open '+label+' run '+point.id+' · '+scoreSplit()+' '+pct(point.score))}">`+baseline+attemptRange(resultStats,position,top,marker,label)+`<i class="progress-point ${marker}${point.observed?' observed-marker':''}" style="left:${after}%;top:${top-5}px" title="${esc(label+(repeat?' selected baseline repeat · unchanged code ':point.manual?' best observed (validation-selected) ':point.observed?' best observed ':' result ')+pct(point.score)+(point.resultStats?' · attempt mean':'')+' · '+point.id+(retry?' · '+retry:'')+(before===null?' · baseline not recorded':''))}"></i></a>`;
   }).join('');
-  y+=measurements.compact?Math.max(18,64-14*series.points.length):18;
+  y+=measurements.compact?Math.max(18,rowHeight-14*series.points.length):18;
   return dots;
  }).join('');
- const description=series.map(s=>`${labels[s.kind]||s.kind} · n=${s.points.length}${s.points.length?' · '+pct(s.min)+(s.points.length>1?'–'+pct(s.max):''):''}`).join('; ');
+ const description=series.map(s=>`${s.label||labels[s.kind]||s.kind} · n=${s.points.length} · ${measurements.compact?'Mean '+pct(dashboardAnalysis.meanMeasurement(s.points).score):pct(s.min)+(s.points.length>1?'–'+pct(s.max):'')}`).join('; ');
  return {marks,height:y,description,rows,approachCount:series.filter(s=>s.role==='optimization').length,...measurements};
 }
 function variationLabels(points){
@@ -285,23 +303,23 @@ function variationLabels(points){
  return estimated===stats.length?{mean:'task-repeat means',spread:'estimated SD'}:estimated?{mean:'mean rewards',spread:'SD (sample or estimated; see tooltips)'}:{mean:'attempt means',spread:'sample SD'};
 }
 function compactOverviewLabels(graph){
- const labels={'baseline-only':'Baseline','coding-agent-control':'Codex','experimenter-codex':'Experimenter (Codex)',experimenter:'Experimenter',autosaddler:'AutoSaddler'};
+ const labels={'baseline-only':'Baseline',...dashboardAnalysis.methodLabels};
  return graph.rows.map(({series,top})=>{
-  const points=series.points,first=points[0],runs=points.map(point=>records.find(record=>record.run.id===point.id));
+  const points=series.points,runs=points.map(point=>records.find(record=>record.run.id===point.id));
   const repeated=points.length>1;
-  const low=pct(Math.min(...points.map(point=>point.score))),high=pct(Math.max(...points.map(point=>point.score)));
-  const score=repeated?low+(low!==high?'–'+high:''):((Number.isFinite(first.baseline)?pct(first.baseline)+' → ':'')+pct(first.score));
-  const delta=!repeated&&Number.isFinite(first.baseline)?100*(first.score-first.baseline):null;
+  const mean=dashboardAnalysis.meanMeasurement(points);
+  const score=(Number.isFinite(mean.baseline)?pct(mean.baseline)+' → ':'')+pct(mean.score);
+  const delta=mean.delta;
   const badges=[];
   if(scoreSplit()==='test'&&runs.some(run=>run.source?.test_retry_protocol))badges.push('retried');
   if(scoreSplit()==='test'&&runs.some(run=>run.source?.baseline_test_reused_from))badges.push('reused baseline');
   if(runs.some(run=>run.run.status!=='completed'))badges.push('partial');
   if(points.some(point=>point.manual))badges.push('validation-selected');
   if(series.role==='optimization'&&points.some(point=>point.baseline===null))badges.push('baseline missing');
-  const label=(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):'')+(repeated?' · n='+points.length:'');
-  const variationLabel=variationLabels(points);
-  const variation=variationLabel?`<small>${variationLabel.mean[0].toUpperCase()+variationLabel.mean.slice(1)} · bars ±1 ${variationLabel.spread}</small>`:'';
-  return `<div class="compact-score" style="top:${top}px" title="${esc(points.map(point=>point.id).join('\n'))}"><div>${esc(label)}</div><strong>${score}</strong>${delta===null?'':` <span>${delta>0?'+':''}${delta.toFixed(2)} pp</span>`}${repeated?'<small>Observed min–max</small>':''}${variation}${badges.length?`<div class="compact-badges">${badges.map(badge=>`<span>${esc(badge)}</span>`).join('')}</div>`:''}</div>`;
+  const label=(series.label||(labels[series.kind]||series.kind)+(series.baselineFamily?' · '+baselineFamilyLabel(series.baselineFamily):''))+(repeated||graph.grouped?' · n='+points.length:'');
+  const variationLabel=repeated?{mean:'run means',spread:'sample SD across runs'}:graph.acrossRuns?null:variationLabels(points);
+  const variation=repeated?'<small>bars ±1 sample SD across runs</small>':variationLabel?`<small>${variationLabel.mean[0].toUpperCase()+variationLabel.mean.slice(1)} · bars ±1 ${variationLabel.spread}</small>`:graph.acrossRuns?'<small>Across-run SD unavailable · n=1</small>':'<small>Evaluation SD unavailable</small>';
+  return `<div class="compact-score" style="top:${top}px" title="${esc(points.map(point=>point.id).join('\n'))}"><div>${esc(label)}</div><strong>${score}</strong>${delta===null?'':` <span title="Mean paired change">${delta>0?'+':''}${delta.toFixed(2)} pp</span>`}${mean.pairs<mean.n?`<small>${mean.pairs}/${mean.n} pairs</small>`:''}${variation}${badges.length?`<div class="compact-badges">${badges.map(badge=>`<span>${esc(badge)}</span>`).join('')}</div>`:''}</div>`;
  }).join('');
 }
 function overviewScoreCards(graph,comparison){
@@ -327,6 +345,9 @@ function overviewScoreCards(graph,comparison){
   return `<div class="progress-score" title="${esc(record.run.id)}"><span class="muted">${esc(comparisonApproachLabel(comparison,approach))} · ${result}</span><span class="muted">Run baseline ${evaluationCell(ownBaseline?.evaluation)}</span><strong>${evaluationCell(approach.evaluation)}</strong><span class="${approach.delta<0?'negative':'positive'}">${comparisonChange(approach)}</span>${variation}<span class="muted">${esc(approach.candidate.id)}${record.run.status==='completed'?'':' · '+esc(record.run.status)}</span></div>`;
  }).join('');
 }
+function varianceView(graph,title,reference=''){
+ return `<section class="variance-view" aria-label="${esc(title)}"><h4>${esc(title)}</h4><div class="progress-track" style="height:${graph.height}px" role="group" aria-label="${esc(graph.description)}">${graph.marks}${reference}</div><div class="compact-labels" style="height:${graph.height}px">${compactOverviewLabels(graph)}</div></section>`;
+}
 function renderProgress(){
  const optimizationRuns=overviewRecords.filter(r=>r.optimization);
  const stats=[[new Set(overviewRecords.map(family)).size,'Benchmarks represented'],[optimizationRuns.length,'Submitted optimization runs'],[new Set(optimizationRuns.map(r=>family(r)+'/'+r.subbenchmark.id)).size,'Task splits with optimization results']];
@@ -334,7 +355,7 @@ function renderProgress(){
  const selected=dashboardAnalysis.sharedOptimizationComparisons(optimizationRuns,scoreSplit(),comparisonOverrides);
  const comparisons=selected.filter(comparison=>comparison.baseline&&comparison.approaches.length).sort(overviewComparisonOrder);
  const missing=selected.length-comparisons.length;
- $('progress-note').textContent=`${scoreSplit()==='validation'?'Validation':'Test'} scores · Lines connect each baseline to its result. Lighter capped bars show attempt mean ±1 sample SD where comparable repeated evaluations exist; other points retain submitted aggregates. Bar overlap is not a significance test. Hover for scores, sample counts and run IDs.`+(missing?` ${missing} comparison ${missing===1?'group lacks':'groups lack'} a baseline or approach result on this split.`:'');
+ $('progress-note').textContent=`${scoreSplit()==='validation'?'Validation':'Test'} scores · Averages use equal weight per run. Bars show ±1 sample SD across runs. Expand a benchmark to see its individual runs and evaluation-variance bars. Each result uses its own baseline; reused baselines count per paired run. Missing baselines are excluded from baseline and improvement means. The two spreads are never added and are not confidence intervals.`+(missing?` ${missing} comparison ${missing===1?'group lacks':'groups lack'} a baseline or approach result on this split.`:'');
  if(!comparisons.length){$('overview-progress').innerHTML=`<p class="progress-empty">No ${esc(scoreSplit())} baseline-to-result comparisons recorded.</p>`;return;}
  const measurements=new Map(comparisons.map(comparison=>[comparison,overviewMeasurements(comparison)]));
  const values=comparisons.flatMap(comparison=>measurements.get(comparison).series.flatMap(series=>series.points.flatMap(point=>[point.score,point.baseline]).filter(Number.isFinite)));
@@ -346,19 +367,17 @@ function renderProgress(){
   const officialMarker=official?`<i class="official-progress-marker" style="left:${position(official.score)}%" title="${esc('External SOTA reference '+pct(official.score)+' · '+official.scope+' · not directly comparable')}"></i>`:'';
   const href=`#${encodeURIComponent(family(r))}/${r.subbenchmark.id}/${encodeURIComponent(r.run.id)}`;
   const selectedMeasurements=measurements.get(comparison);
-  const series=selectedMeasurements.grouped?selectedMeasurements.series:selectedMeasurements.series.flatMap(series=>series.points.map(point=>({...series,points:[point],min:point.score,max:point.score})));
-  const graph=overviewGraph(comparison,position,{...selectedMeasurements,series,compact:true});
-  const officialLabel=official?`; external SOTA reference ${pct(official.score)}; not directly comparable`:'';
-   const links=graph.series.flatMap(series=>series.points).map(point=>{
-    const run=records.find(record=>record.run.id===point.id);
-    return `<li><a href="#${encodeURIComponent(family(run))}/${run.subbenchmark.id}/${encodeURIComponent(run.run.id)}">${esc(run.run.id)}</a> · ${esc(run.run.baseline||'Baseline')} · ${esc(run.optimization?.models?.smart?modelName(run.optimization.models.smart):'')} ${esc(scoreSplit()==='test'?[run.source?.test_retry_protocol,run.source?.baseline_test_note].filter(Boolean).join(' '):'')}</li>`;
-   }).join('');
-   return `<article class="progress-row compact-overview" data-progress-run="${esc(r.run.id)}"><div class="progress-label"><a href="${href}"><strong>${esc(name(family(r)))}</strong></a><span>${esc(subName(r))} · ${esc(subLabel(r))}</span><span>${esc(modelLabel(model(r)))}</span>${official?`<span title="${esc(official.scope+' · not directly comparable')}">External SOTA ${pct(official.score)} · reference only</span>`:''}</div><div class="progress-track" style="height:${graph.height}px" role="group" aria-label="${esc(graph.description+officialLabel)}">${graph.marks}${officialMarker}</div><div class="compact-labels" style="height:${graph.height}px">${compactOverviewLabels(graph)}</div><details class="compact-details"><summary>Details · runs, coverage and provenance</summary><div class="progress-scores">${overviewScoreCards({...graph,grouped:false},comparison)}</div><ul>${links}</ul>${official?`<p>External SOTA ${pct(official.score)} · ${esc(official.scope)} · not directly comparable. <a href="${esc(official.source_url)}" target="_blank" rel="noreferrer">Source</a></p>`:''}</details></article>`;
+  const series=selectedMeasurements.series;
+  const rowHeight=window.innerWidth<=800?112:72;
+  const individualSeries=series.flatMap(series=>series.points.map((point,index)=>({...series,label:(series.label||optimizationLabel(records.find(record=>record.run.id===point.id))+' · '+baselineFamilyLabel(series.baselineFamily))+' · Run '+(index+1),points:[point],min:point.score,max:point.score})));
+  const graph=overviewGraph(comparison,position,{...selectedMeasurements,series,compact:true,acrossRuns:true,rowHeight});
+  const individual=overviewGraph(comparison,position,{...selectedMeasurements,series:individualSeries,compact:true,grouped:false,rowHeight});
+   return `<article class="progress-row compact-overview" data-progress-run="${esc(r.run.id)}"><div class="progress-label"><a href="${href}"><strong>${esc(name(family(r)))}</strong></a><span>${esc(subName(r))} · ${esc(subLabel(r))}</span><span>${esc(modelLabel(model(r)))}</span>${official?`<span title="${esc(official.scope+' · not directly comparable')}">External SOTA ${pct(official.score)} · reference only</span>`:''}</div>${varianceView(graph,"Across optimization runs · method averages",officialMarker)}<details class="compact-details"><summary>Show runs and evaluation variance</summary>${varianceView(individual,"Within-run evaluations · individual runs",officialMarker)}</details></article>`;
  }).join('');
 }
 function renderOfficialFrontiers(){
  const represented=new Set(Object.keys(initialData.benchmarks));
- const references=officialResults.filter(reference=>represented.has(reference.benchmark));
+ const references=officialResults.filter(reference=>represented.has(reference.benchmark)).sort((a,b)=>overviewFamilyRank(a.benchmark)-overviewFamilyRank(b.benchmark));
  $('official-frontiers').innerHTML=references.map(reference=>{
   const known=typeof reference.score==='number',score=known?pct(reference.score):'Reference pending';
   const position=known?Math.max(0,Math.min(100,reference.score*100)):0;
@@ -367,72 +386,9 @@ function renderOfficialFrontiers(){
   return `<article class="official-row"><div class="official-heading"><div><strong>${esc(reference.benchmark_label)}</strong><span>Official version ${esc(reference.version)}</span></div><b>${esc(score)}</b></div>${visual}<p>${esc(description)}</p><div class="official-source"><span>${esc(reference.snapshot)}</span><a href="${esc(reference.source_url)}" target="_blank" rel="noreferrer">${esc(reference.source_label)} ↗</a></div></article>`;
  }).join('')||'<p class="chartcaption">No curated official benchmark references are recorded.</p>';
 }
-function baselineRepetitionDetails(group,latestScore){
- const links=group.runs.map(id=>`<li><a href="#${encodeURIComponent(group.benchmark)}/${group.subbenchmark}/${encodeURIComponent(id)}">${esc(id)}</a></li>`).join('');
- return `<details class="baseline-details"><summary>Details · ${group.stats.n} runs</summary><p>Latest evaluation ${pct(latestScore)}. Same baseline configuration · ${esc(group.baseline)}. Mean ±1 sample SD; not a confidence interval or an optimization gain.</p><ul>${links}</ul></details>`;
-}
-function baselinePlotDomain(values,zoom){
- if(!values.length)return {low:0,high:1};
- const minimum=Math.min(...values),maximum=Math.max(...values);
- if(!zoom)return {low:Math.min(0,minimum),high:Math.max(1,maximum)};
- const padding=Math.max((maximum-minimum)*.08,.01);
- return {low:minimum-padding,high:maximum+padding};
-}
-function renderBaselineChart(){
- const repetitions=(overviewConfig.baseline_repetitions||[]).filter(group=>group.split===scoreSplit());
- const repeatedIds=new Set(repetitions.flatMap(group=>group.runs));
- const baselineRecords=[...new Map([...overviewRecords,...records.filter(r=>repeatedIds.has(r.run.id))].map(r=>[r.run.id,r])).values()];
- const latest=new Map();
- for(const r of baselineRecords.filter(r=>!r.optimization).sort(newestSubmissionFirst)){
-  const key=family(r)+'/'+r.subbenchmark.id+'/'+model(r);
-  if(!latest.has(key))latest.set(key,r);
- }
- const grouped=new Map();
- for(const r of latest.values()){
-  const key=family(r)+'/'+r.subbenchmark.id;
-  if(!grouped.has(key))grouped.set(key,[]);
-  grouped.get(key).push(r);
- }
- const zoom=$('baseline-zoom')?.checked||false;
- const values=[...latest.values()].flatMap(r=>{
-  const stats=repetitions.find(group=>group.runs.includes(r.run.id))?.stats??r.results?.splits?.[scoreSplit()]?.attempt_statistics??r.results?.splits?.[scoreSplit()]?.task_repeat_statistics;
-  const score=stats?.mean??performance(r).before?.score;
-  return stats&&zoom?[score-stats.sd,score+stats.sd]:[score];
- }).filter(Number.isFinite);
- const {low,high}=baselinePlotDomain(values,zoom);
- const position=value=>(value-low)/(high-low)*100;
- const axis=Array.from({length:5},(_,index)=>`<span style="left:${index*25}%">${pct(low+(high-low)*index/4).replace(/\.00%$/,'%')}</span>`).join('');
- $('baseline-chart-note').textContent=`${scoreSplit()==='validation'?'Validation':'Test'} · ${zoom?'Zoomed · ':''}${pct(low)}–${pct(high)} · recorded / expected trials`;
- $('overview-baselines').innerHTML=[...grouped.values()].map(runs=>{
-  const first=runs[0];
-  return `<section class="baseline-group"><h3>${esc(name(family(first)))} <span>${esc(subName(first))}</span></h3><p>${esc(subLabel(first))} · ${esc(first.subbenchmark.id.slice(0,8))}</p><div class="baseline-axis" aria-hidden="true"><span>Model</span><span class="baseline-axis-track">${axis}</span><span>Score</span><span>Trials</span></div>`+runs.map(r=>{
-   const e=performance(r).before,score=e?.score,date=submissionDate(r),tasks=e?.tasks||[];
-   const repetition=repetitions.find(group=>group.runs.includes(r.run.id)),stats=repetition?.stats??r.results?.splits?.[scoreSplit()]?.attempt_statistics??r.results?.splits?.[scoreSplit()]?.task_repeat_statistics;
-   const estimated=stats?.method==='independent-task-repeats';
-   const coverage=tasks.length?`${tasks.filter(scored).length}/${tasks.length}`:e?.observed_trials!=null?`${e.observed_trials}/${e.expected_trials??'?'}`:'—';
-   const displayedScore=stats?.mean??score,known=Number.isFinite(displayedScore);
-   const title=`${model(r)} · ${date?date.label+' '+date.text+' UTC':'Date unavailable'} · Baseline revision ${r.source.baseline_commit||'not recorded'}`+(stats?` · Mean ${pct(stats.mean)} ±${(stats.sd*100).toFixed(2)} pp ${estimated?'estimated repeat':'sample'} SD · n=${stats.n}${estimated?'/task':''} · latest ${pct(score)}`:known?' · n=1 · Sample SD unavailable':'');
-   const plot=known?attemptRange(stats,position,10,'baseline-marker',model(r),16)+`<span class="progress-point baseline-marker" style="left:${position(displayedScore)}%;top:8px" aria-hidden="true"></span>`:'';
-   const value=known?pct(displayedScore)+(stats?`<span class="baseline-sd"> ±${(stats.sd*100).toFixed(2)} pp${estimated?' est.':''}</span>`:'')+`<span class="baseline-count"> · n=${stats?.n??1}${estimated?'/task':''}</span>`:'—';
-   return `<div class="baseline-entry"><a class="baseline-row" data-baseline-run="${esc(r.run.id)}" href="#${encodeURIComponent(family(r))}/${r.subbenchmark.id}/${encodeURIComponent(r.run.id)}" title="${esc(title)}"><span class="baseline-model">${esc(modelLabel(model(r)))}</span><span class="baseline-track">${plot}</span><span class="baseline-score">${value}</span><span class="baseline-coverage" aria-label="${esc((repetition?'Latest run: ':'')+coverage+' recorded / expected trials')}">${coverage}</span><span class="baseline-reliability">${reliabilityCell(r)}</span></a>${repetition?baselineRepetitionDetails(repetition,score):''}</div>`;
-  }).join('')+'</section>';
- }).join('')||'<p class="chartcaption">No baseline-only submissions recorded.</p>';
-}
 function renderOverview(){
  renderOfficialFrontiers();
  renderProgress();
- renderBaselineChart();
- const optimizationEntries=dashboardAnalysis.sharedOptimizationComparisons(overviewRecords.filter(r=>r.optimization),scoreSplit(),comparisonOverrides).map(comparison=>({comparison,record:comparisonRecord(comparison)}));
- const baselineEntries=[...groups(overviewRecords.filter(r=>!r.optimization)).values()].flatMap(runs=>[...bestByApproach(runs).values()]).map(record=>({record}));
- const entries=[...optimizationEntries,...baselineEntries].sort((a,b)=>newestSubmissionFirst(a.record,b.record));
- $('overview-rows').innerHTML=entries.map(entry=>{
-  const r=entry.record,date=submissionDate(r);
-  if(!entry.comparison){const p=performance(r);return `<tr data-date="${date?.time??''}"><td><a href="#${encodeURIComponent(family(r))}/${r.subbenchmark.id}">${esc(name(family(r)))} / ${esc(subName(r))}<div class="run-date">${esc(subLabel(r))} · ${r.subbenchmark.id.slice(0,8)}</div></a></td><td>${modelCell(model(r))}</td><td>${evaluationCell(p.before)}${reliabilityCell(r)}</td><td>${resultCell(p)}</td><td>${changeCell(p)}</td><td>${esc(optimizationLabel(r))} · ${esc(r.run.status)}</td><td>${date?`<time>${date.text}</time><div class="run-date">${date.label}</div>`:unavailable}</td></tr>`;}
-  const comparison=entry.comparison,baseline=comparison.baseline?.evaluation,results=comparison.approaches.map(approach=>`<div class="comparison-value"><span>${esc(comparisonApproachLabel(comparison,approach))} · ${repeatedBaseline(approach.record,scoreSplit())?'Selected baseline repeat':approach.manual?'Best observed (validation-selected)':approach.observed?'Best observed':'Selected winner'}</span><div class="run-date">Run baseline ${pct(approach.ownBaseline?.evaluation.score)}</div>${evaluationCell(approach.evaluation)}</div>`).join('')||unavailable;
-  const changes=comparison.approaches.map(approach=>`<div class="comparison-value"><span>${esc(comparisonApproachLabel(comparison,approach))} · vs run baseline</span>${comparisonChange(approach)}</div>`).join('')||unavailable;
-  const methods=comparison.approaches.map(approach=>`<div>${esc(comparisonApproachLabel(comparison,approach))} · ${esc(approach.record.run.status)}</div>`).join('')||unavailable;
-  return `<tr data-date="${date?.time??''}"><td><a href="#${encodeURIComponent(family(r))}/${r.subbenchmark.id}">${esc(name(family(r)))} / ${esc(subName(r))}<div class="run-date">${esc(subLabel(r))} · ${r.subbenchmark.id.slice(0,8)}</div></a></td><td>${modelCell(model(r))}</td><td>${comparison.baselineMode==='per-run'?comparisonBaselineCell(comparison):`<div class="run-date">Shared reference</div>${evaluationCell(baseline)}`}</td><td>${results}</td><td>${changes}</td><td>${methods}</td><td>${date?`<time>${date.text}</time><div class="run-date">${date.label}</div>`:unavailable}</td></tr>`;
- }).join('');
 }
 function currentRuns(){return records.filter(r=>family(r)===activeBenchmark&&r.subbenchmark.id===activeSub);}
 function renderBenchmark(){
@@ -770,9 +726,9 @@ async function navigate(){
   console.error('Benchmark loading failed',error);
  }
 }
-$('benchmark-nav').innerHTML='<a href="#overview" data-page="overview">Overview</a>'+Object.keys(initialData.benchmarks).sort().map(id=>`<a href="#${encodeURIComponent(id)}" data-page="${esc(id)}">${esc(name(id))}</a>`).join('');
+$('benchmark-nav').innerHTML='<a href="#overview" data-page="overview">Overview</a>'+overviewFamilySort(Object.keys(initialData.benchmarks)).map(id=>`<a href="#${encodeURIComponent(id)}" data-page="${esc(id)}">${esc(name(id))}</a>`).join('');
 $('empty').hidden=Object.keys(initialData.benchmarks).length>0;
-$('baseline-zoom').onchange=renderBaselineChart;
+
 $('report-split').onchange=()=>{if(activeRecord)$('run-score-note').textContent=runScoreNote(activeRecord);$('report-note').textContent=scoreSplit()==='validation'?'Validation: selection-set performance':'Test: held-out performance';renderOverview();if(!$('benchmark').hidden)renderBenchmark();};
 $('model-filter').onchange=()=>renderRuns();
 const tabs=[...document.querySelectorAll('[data-tab]')];tabs.forEach(b=>{b.onclick=()=>openTab(b.dataset.tab);b.onkeydown=e=>{const available=tabs.filter(tab=>!tab.hidden),i=available.indexOf(b),next=e.key==='ArrowRight'?(i+1)%available.length:e.key==='ArrowLeft'?(i+available.length-1)%available.length:e.key==='Home'?0:e.key==='End'?available.length-1:null;if(next!==null){e.preventDefault();openTab(available[next].dataset.tab,true);}};});

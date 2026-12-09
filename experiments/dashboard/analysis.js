@@ -88,6 +88,10 @@ const dashboardAnalysis = (() => {
     visible.push('usage');
     return {historyLabel: optimization ? 'Optimization history' : 'Baseline evaluation', visible};
   }
+  // Method order within a benchmark: Experimenter, AutoSaddler, Experimenter Codex, Codex only.
+  const methodOrder = ['experimenter', 'autosaddler', 'experimenter-codex', 'coding-agent-control'];
+  const methodLabels = {experimenter: 'Experimenter', autosaddler: 'AutoSaddler', 'experimenter-codex': 'Experimenter Skill', 'coding-agent-control': 'Codex Plain'};
+  const methodRank = kind => { const index = methodOrder.indexOf(kind); return index < 0 ? methodOrder.length : index; };
   const optimizationKind = record => record.optimization?.kind === 'evolutionary' ? 'experimenter' : record.optimization?.kind || (record.optimization ? 'experimenter' : 'baseline-only');
   const family = record => record.run.benchmark.split('@')[0];
   const model = record => record.run.model || 'Model not recorded';
@@ -163,20 +167,20 @@ const dashboardAnalysis = (() => {
       for (const record of members) {
         if (!baselineLocked || baselineMode === 'per-run') baseline = preferEvidence(baseline, baselineEvidence(record, split));
         const outcome = optimizationOutcome(record, split), kind = optimizationKind(record);
-        const approachKey = JSON.stringify([kind, record.run.baseline, record.optimization.models?.smart]);
+        const approachKey = JSON.stringify([kind, record.run.baseline, record.optimization.models?.smart,
+          record.optimization.models?.rationalizer]);
         const prior = byApproach.get(approachKey);
         const approachBaseline = preferEvidence(prior?.baseline, baselineEvidence(record, split));
         const preferredOutcome = outcome && (!prior?.outcome || outcome.evaluation.score > prior.outcome.evaluation.score)
           ? outcome : prior?.outcome;
         if (preferredOutcome) byApproach.set(approachKey, {kind, outcome: preferredOutcome, baseline: approachBaseline});
       }
-      const order = kind => ({'coding-agent-control': 0, experimenter: 1, 'experimenter-codex': 2, autosaddler: 3})[kind] ?? 3;
       const approaches = [...byApproach.values()].map(({kind, outcome}) => {
         const ownBaseline = baselineEvidence(outcome.record, split);
         return {kind, ...outcome, ownBaseline, baseline: ownBaseline,
           delta: ownBaseline ? (outcome.evaluation.score - ownBaseline.evaluation.score) * 100 : null};
       })
-        .sort((a, b) => order(a.kind) - order(b.kind) || a.kind.localeCompare(b.kind));
+        .sort((a, b) => methodRank(a.kind) - methodRank(b.kind) || a.kind.localeCompare(b.kind));
       return {key, members, baseline, baselineMode, approaches,
         representative: preferredBaselineRecord || baseline?.record || members[0]};
     });
@@ -189,12 +193,13 @@ const dashboardAnalysis = (() => {
       if (!record) continue;
       const kind = optimizationKind(record);
       const baselineFamily = record.run.baseline || null;
-      const key = JSON.stringify([kind, baselineFamily]);
+      const key = JSON.stringify([kind, baselineFamily, record.optimization?.models?.rationalizer]);
       if (!optimizationGroups.has(key)) optimizationGroups.set(key, {kind, baselineFamily, ids: []});
       optimizationGroups.get(key).ids.push(id);
     }
     const groups = [{role: 'baseline', kind: 'baseline-only', baselineFamily: null, ids: group.baseline},
-      ...[...optimizationGroups.values()].map(value => ({role: 'optimization', ...value}))];
+      ...[...optimizationGroups.values()].sort((a, b) => methodRank(a.kind) - methodRank(b.kind))
+        .map(value => ({role: 'optimization', ...value}))];
     return groups.map(({role, kind, baselineFamily, ids}) => {
       const seen = new Set(), points = [];
       for (const id of ids) {
@@ -220,6 +225,19 @@ const dashboardAnalysis = (() => {
         max: points.length ? Math.max(...points.map(p => p.score)) : null};
     });
   }
-  return {median, efficiency, generations, comparableAttemptMeans, taskCells, ancestry, heatmap, runTabs, optimizationOutcome, baselineEvidence, sharedOptimizationComparisons, measurementSeries};
+  function meanMeasurement(points) {
+    const mean = values => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+    const statistics = values => {
+      if (values.length < 2) return null;
+      const average = mean(values);
+      const variance = values.reduce((sum, value) => sum + (value - average) ** 2, 0) / (values.length - 1);
+      return {n: values.length, mean: average, variance, sd: Math.sqrt(variance), method: 'optimization-runs'};
+    };
+    const paired = points.filter(point => finite(point.baseline));
+    return {score: mean(points.map(point => point.score)), baseline: mean(paired.map(point => point.baseline)),
+      delta: mean(paired.map(point => (point.score - point.baseline) * 100)), n: points.length, pairs: paired.length,
+      resultStats: statistics(points.map(point => point.score)), baselineStats: statistics(paired.map(point => point.baseline))};
+  }
+  return {median, efficiency, generations, comparableAttemptMeans, taskCells, ancestry, heatmap, runTabs, optimizationOutcome, baselineEvidence, sharedOptimizationComparisons, measurementSeries, meanMeasurement, methodRank, methodLabels};
 })();
 if (typeof module !== 'undefined') module.exports = dashboardAnalysis;

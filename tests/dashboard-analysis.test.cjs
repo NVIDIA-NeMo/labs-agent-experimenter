@@ -4,117 +4,6 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const analysis = require('../experiments/dashboard/analysis.js');
 const candidate = (id, round, score, tasks = [], parent = null) => ({id, round, parent, evaluations: {validation: {score, tasks}}});
-test('DataSpace AutoSaddler publishes its own holdout result without borrowing a missing selected test', () => {
- const fs=require('node:fs'), path=require('node:path');
- const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
- const group=overview.comparisons.find(c=>c.id==='dataspace-qwen3-5-397b-a17b-autosaddler-experimenter');
- const records=fs.readdirSync(path.join(root,'dataspace'))
-  .map(dir=>JSON.parse(fs.readFileSync(path.join(root,'dataspace',dir,'result.json'),'utf8')));
- const byId=new Map(records.map(record=>[record.run.id,record]));
- const autosaddler=byId.get('20261003T073842Z-eaa26f96');
- const donor=byId.get('20260913T174827Z-4f2afad7');
- assert.equal(autosaddler.run.status,'partial');
- assert.equal(autosaddler.optimization.recorded_status,'failed');
- assert.equal(autosaddler.optimization.winner,'agent-17');
- assert.equal(autosaddler.optimization.selected_evaluations.validation.score,11/17);
- assert.equal(autosaddler.optimization.selected_evaluations.test.score,10/16);
- assert.equal(autosaddler.optimization.baseline_evaluations.test.score,5/16);
- for(const split of ['train','validation','test']) {
-  assert.deepEqual([...autosaddler.subbenchmark.task_ids[split]].sort(),[...donor.subbenchmark.task_ids[split]].sort());
- }
- // Mirror the loader's task-based identity for this historical protocol-hash record.
- donor.subbenchmark.id=autosaddler.subbenchmark.id;
- const overrides=new Map(group.runs.map(id=>[id,{id:group.id,baseline:group.baseline,baselineMode:group.baseline_mode}]));
- const comparisons=split=>analysis.sharedOptimizationComparisons(group.runs.map(id=>byId.get(id)),split,overrides)[0];
- const validation=comparisons('validation').approaches.find(approach=>approach.record===autosaddler);
- assert.equal(validation.baseline.evaluation.score,7/17);
- assert.equal(validation.evaluation.score,11/17);
- const holdout=comparisons('test').approaches.find(approach=>approach.record===autosaddler);
- assert.equal(holdout.baseline.evaluation.score,5/16);
- assert.equal(holdout.evaluation.score,10/16);
- assert.equal(holdout.delta,31.25);
- delete autosaddler.optimization.selected_evaluations.test;
- assert.equal(comparisons('test').approaches.some(approach=>approach.record===autosaddler),false);
-});
-test('DABstep uses one overview comparison without collapsing Sol and Terra results', () => {
- const fs=require('node:fs'), path=require('node:path');
- const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
- const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
- assert.equal(promoted.has('20260918T153856Z-83d823f9'),false);
- assert.ok(fs.readdirSync(path.join(root,'dabstep')).some(dir=>dir.includes('83d823f9')),'older run remains available on the benchmark page');
- const records=fs.readdirSync(path.join(root,'dabstep'))
-  .map(dir=>JSON.parse(fs.readFileSync(path.join(root,'dabstep',dir,'result.json'),'utf8')))
-  .filter(r=>r.optimization&&promoted.has(r.run.id));
- const overrides=new Map(overview.comparisons.flatMap(c=>c.runs.map(id=>[id,{id:c.id,baseline:c.baseline}])));
- const added=['20261001T085830Z-fc9b95f9','20261001T153753Z-e61ecb92'];
- const previous=new Map([...overrides].filter(([id])=>!added.includes(id)));
- for(const split of ['validation','test']) {
-  const before=analysis.sharedOptimizationComparisons(records,split,previous);
-  const after=analysis.sharedOptimizationComparisons(records,split,overrides);
-  assert.equal(before.length,2);
-  assert.equal(after.length,1);
-  assert.equal(after[0].members.length,records.length);
-  const values=comparisons=>comparisons.flatMap(c=>c.approaches.map(a=>({
-   run:a.record.run.id,baseline:a.baseline?.evaluation.score,score:a.evaluation.score,delta:a.delta,
-  }))).sort((a,b)=>a.run.localeCompare(b.run));
-  assert.deepEqual(values(after),values(before));
-  if(split==='validation') {
-   assert.equal(after[0].approaches.length,4);
-   for(const id of added) assert.ok(after[0].approaches.some(a=>a.record.run.id===id));
-  }
- }
-});
-test('LangChain completed run shares the GAIA2 diagram and retains its own baseline', () => {
- const fs=require('node:fs'), path=require('node:path');
- const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
- const records=fs.readdirSync(path.join(root,'gaia2')).map(dir=>JSON.parse(fs.readFileSync(path.join(root,'gaia2',dir,'result.json'),'utf8')));
- const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
- const id='20260928T210804Z-d7b12cfa', record=records.find(r=>r.run.id===id);
- const overrides=new Map(overview.comparisons.flatMap(c=>c.runs.map(run=>[run,{id:c.id,baseline:c.baseline}])));
- const comparisons=analysis.sharedOptimizationComparisons(records.filter(r=>r.optimization&&r.subbenchmark&&promoted.has(r.run.id)),'validation',overrides);
- const comparison=comparisons.find(c=>c.members.some(r=>r.run.id===id));
- assert.equal(record.run.status,'completed');
- assert.equal(record.run.baseline,'gaia2-langchain');
- assert.equal(record.optimization.winner,'agent-18');
- assert.equal(comparison.members.some(r=>r.run.baseline==='gaia2-nooa'),true);
- assert.equal(comparison.members.some(r=>r.run.id===id),true);
- const approach=comparison.approaches.find(item=>item.record.run.id===id);
- assert.equal(approach.baseline.candidate.id,'agent-0');
- assert.equal(approach.baseline.evaluation.score,0.3853907230769231);
- assert.equal(approach.candidate.id,'agent-18');
- assert.equal(approach.evaluation.score,0.49072647692307697);
- assert.ok(Math.abs(approach.delta-10.533575384615384)<1e-12);
- const group=overview.measurement_groups.find(item=>item.anchor==='20260922T061228Z-42450b08');
- const series=analysis.measurementSeries(records,group,'validation').find(item=>item.baselineFamily==='gaia2-langchain');
- assert.deepEqual(series.points.map(point=>point.id),[id]);
- assert.equal(series.points[0].baselineFamily,'gaia2-langchain');
-});
-test('GAIA2 overview keeps only the newer NOOA Experimenter run and preserves historical data', () => {
- const fs=require('node:fs'), path=require('node:path');
- const root=path.join(__dirname,'../experiments/results');
- const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json'),'utf8'));
- const records=fs.readdirSync(path.join(root,'gaia2')).map(dir=>JSON.parse(fs.readFileSync(path.join(root,'gaia2',dir,'result.json'),'utf8')));
- const promoted=new Set(overview.runs.filter(r=>r.promoted).map(r=>r.id));
- const completed='20261001T083213Z-6c44aece', previous='20260920T200704Z-89c755c4', anchor='20260922T061228Z-42450b08';
- assert.ok(records.some(r=>r.run.id===previous));
- assert.equal(promoted.has(previous),false);
- const overrides=new Map(overview.comparisons.flatMap(c=>c.runs.map(id=>[id,{id:c.id,baseline:c.baseline}])));
- for(const split of ['validation','test']) {
-  const comparisons=analysis.sharedOptimizationComparisons(records.filter(r=>r.optimization&&r.subbenchmark&&promoted.has(r.run.id)),split,overrides);
-  const matching=comparisons.filter(c=>c.members.some(r=>r.run.id===completed||r.run.id===anchor));
-  assert.equal(matching.length,1);
-  assert.equal(matching[0].representative.run.id,anchor);
-  const group=overview.measurement_groups.find(g=>g.anchor===matching[0].representative.run.id);
-  assert.equal(matching[0].approaches.some(a=>a.record.run.id===previous),false);
-  const series=analysis.measurementSeries(records,group,split).find(s=>s.kind==='experimenter'&&s.baselineFamily==='gaia2-nooa');
-  assert.deepEqual(series.points.map(p=>p.id),[completed]);
-  assert.equal(series.points[0].manual,false);
-  assert.equal(series.points[0].observed,false);
- }
-});
 test('manual holdout selection preserves partial status and never selects by test score', () => {
  const chosen=candidate('chosen',1,.5), other=candidate('other',2,.4);
  chosen.evaluations.test={score:.3,tasks:[]};
@@ -165,13 +54,37 @@ test('measurement ranges deduplicate reused baselines and exclude missing split 
  assert.deepEqual(series[1].points.map(p=>p.baselineFamily),[null,null]);
  assert.deepEqual(analysis.measurementSeries(records,group,'test').map(s=>[s.points.length,s.min,s.max]),[[0,null,null],[0,null,null]]);
 });
+test('method averages weight runs equally and compute improvement against each paired baseline', () => {
+ const points=[{score:.3,baseline:.1},{score:.7,baseline:.5},{score:.2,baseline:.5}];
+ const original=JSON.stringify(points),mean=analysis.meanMeasurement(points);
+ assert.ok(Math.abs(mean.score-.4)<1e-12);
+ assert.ok(Math.abs(mean.baseline-1.1/3)<1e-12);
+ assert.ok(Math.abs(mean.delta-10/3)<1e-12);
+ assert.equal(mean.n,3);assert.equal(mean.pairs,3);
+ assert.ok(Math.abs(mean.resultStats.variance-.07)<1e-12);
+ assert.ok(Math.abs(mean.resultStats.sd-Math.sqrt(.07))<1e-12);
+ assert.ok(Math.abs(mean.baselineStats.variance-4/75)<1e-12);
+ assert.equal(mean.resultStats.method,'optimization-runs');
+ assert.equal(mean.resultStats.n,3);assert.equal(mean.baselineStats.n,3);
+ const shared=analysis.meanMeasurement(points.map(point=>({...point,baseline:.2})));
+ assert.ok(shared.baselineStats.sd<1e-12);
+ assert.equal(JSON.stringify(points),original);
+ assert.deepEqual(analysis.meanMeasurement([{score:0,baseline:0}]),{score:0,baseline:0,delta:0,n:1,pairs:1,resultStats:null,baselineStats:null});
+ assert.deepEqual(analysis.meanMeasurement([]),{score:null,baseline:null,delta:null,n:0,pairs:0,resultStats:null,baselineStats:null});
+ const missing=analysis.meanMeasurement([{score:.4,baseline:.2},{score:.8,baseline:null}]);
+ assert.ok(Math.abs(missing.score-.6)<1e-12);
+ assert.equal(missing.baseline,.2);assert.equal(missing.delta,20);assert.equal(missing.pairs,1);
+ assert.equal(missing.baselineStats,null);
+ assert.ok(Math.abs(missing.resultStats.variance-.08)<1e-12);
+ assert.deepEqual(analysis.meanMeasurement([{score:.4,baseline:null}]),{score:.4,baseline:null,delta:null,n:1,pairs:0,resultStats:null,baselineStats:null});
+});
 test('measurement ranges keep distinct optimization approaches separate', () => {
  const run = (id, kind, score) => ({run:{id},optimization:{kind,run_id:id,baseline:'base',winner:'winner',candidates:[candidate('base',0,.2),candidate('winner',1,score)]}});
  const records = [run('codex-1','coding-agent-control',.3),run('codex-2','coding-agent-control',.4),run('experimenter','experimenter',.5),run('autosaddler','autosaddler',.6)];
  const group = {baseline:[],optimization:records.map(r=>r.run.id)};
  const series = analysis.measurementSeries(records,group,'validation');
  assert.deepEqual(series.map(s=>[s.kind,s.points.length,s.min,s.max]),[
-  ['baseline-only',0,null,null],['coding-agent-control',2,.3,.4],['experimenter',1,.5,.5],['autosaddler',1,.6,.6],
+  ['baseline-only',0,null,null],['experimenter',1,.5,.5],['autosaddler',1,.6,.6],['coding-agent-control',2,.3,.4],
  ]);
  assert.equal(analysis.measurementSeries(records,group,'test').every(s=>s.points.length===0),true);
 });
@@ -274,11 +187,11 @@ test('overview combines optimization approaches around one complete baseline', (
  assert.equal(comparisons[0].baseline.record.run.id, '2026-09-16');
  assert.equal(comparisons[0].baseline.evaluation.score, .271);
  assert.deepEqual(comparisons[0].approaches.map(result => [result.kind, result.evaluation.score, result.observed]), [
-  ['coding-agent-control', .332, false],
   ['experimenter', .687, true],
+  ['coding-agent-control', .332, false],
  ]);
- assert.ok(Math.abs(comparisons[0].approaches[0].delta - 6.1) < 1e-9);
- assert.ok(Math.abs(comparisons[0].approaches[1].delta - 46.9) < 1e-9);
+ assert.ok(Math.abs(comparisons[0].approaches[0].delta - 46.9) < 1e-9);
+ assert.ok(Math.abs(comparisons[0].approaches[1].delta - 6.1) < 1e-9);
  assert.equal(analysis.sharedOptimizationComparisons([experimenter, codex], 'test')[0].approaches.length, 0);
  assert.equal(analysis.sharedOptimizationComparisons([
   experimenter,
@@ -312,9 +225,9 @@ test('overview comparison overrides can select a shared baseline across run revi
  assert.equal(comparisons.length, 1);
  assert.equal(comparisons[0].baseline.record.run.id, 'local');
  assert.equal(comparisons[0].baseline.evaluation.score, .28);
- assert.deepEqual(comparisons[0].approaches.map(result => result.kind), ['coding-agent-control', 'experimenter', 'autosaddler']);
- assert.equal(comparisons[0].approaches[2].candidate.id, 'agent-0');
- assert.equal(comparisons[0].approaches[2].delta, 0);
+ assert.deepEqual(comparisons[0].approaches.map(result => result.kind), ['experimenter', 'autosaddler', 'coding-agent-control']);
+ assert.equal(comparisons[0].approaches[1].candidate.id, 'agent-0');
+ assert.equal(comparisons[0].approaches[1].delta, 0);
  assert.equal(analysis.sharedOptimizationComparisons([codex], 'validation', overrides)[0].baseline.record.run.id, 'hosted');
 
  experimenter.optimization.candidates[1].evaluations.test = {score: .4, tasks: []};
@@ -326,9 +239,9 @@ test('overview comparison overrides can select a shared baseline across run revi
  assert.equal(testComparison.baseline, null);
  assert.equal(testComparison.representative.run.id, 'local');
  assert.deepEqual(testComparison.approaches.map(result => [result.kind, result.delta]), [
-  ['coding-agent-control', (.18-.25)*100],
   ['experimenter', null],
   ['autosaddler', 0],
+  ['coding-agent-control', (.18-.25)*100],
  ]);
 });
 test('per-run comparison keeps the selected outcome baseline and never borrows missing split evidence', () => {

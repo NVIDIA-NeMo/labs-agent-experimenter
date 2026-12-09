@@ -23,21 +23,20 @@ See [known issues](KNOWN_ISSUES.md) for current limitations and practical guidan
 
 ## Results
 
-We report Experimenter results on five benchmarks, alongside available Codex
-coding-agent and AutoSaddler results. The Codex control iteratively edits the
+We report Experimenter results on DABstep, Tau Banking, and GAIA2, alongside
+available Codex coding-agent and AutoSaddler results. The Codex control iteratively edits the
 baseline agent using training-task evidence and validation feedback.
 
 These runs predate the standalone refactor and have not yet been revalidated on
 the refactored implementation. Each result links to its committed run record in
 [Experimental setup](docs/experimental-setup.md#run-records-and-reproduction).
 
-![Held-out test scores for Experimenter and available Codex and AutoSaddler runs across five benchmarks, with measured baselines in light gray and improvements in color.](docs/assets/optimization-results.svg)
+![Held-out test scores on DABStep, τ-Banking, and GAIA2, with measured baselines in light gray and improvements in color.](docs/assets/optimization-results.svg)
 
-**Figure 1.** *Held-out test scores. Light gray shows each run's measured baseline;
-color shows its improvement in percentage points (pp). Baselines are measured
-separately or reused where documented, so scores can differ between runs.
-\* DataSpace AutoSaddler: the search ended with an error; a validation-selected
-candidate was tested afterward.*
+**Figure 1.** *Held-out test scores. Light gray shows the mean paired baseline;
+color shows the mean change in percentage points (pp). Runs have equal weight,
+and error bars show ±1 sample standard deviation across runs when available.
+Baselines are measured separately or reused where documented.*
 
 See [Experimental setup](docs/experimental-setup.md) for benchmark configurations,
 evaluation methodology, and reproduction instructions.

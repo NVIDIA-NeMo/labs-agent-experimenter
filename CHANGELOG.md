@@ -6,7 +6,7 @@
 Notable changes to NeMo Experimenter are recorded here. Experimenter is a
 research preview: interfaces and workflows may change between releases.
 
-## 0.1.0 (2026-12-01)
+## 0.1.0 (2026-12-09)
 
 Initial research-preview release. Requires Python 3.12 or 3.13 and pins
 Harbor 0.20.0. To install exactly this version, clone the `v0.1.0` tag and

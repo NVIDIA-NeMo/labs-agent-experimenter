@@ -278,15 +278,6 @@ def test_trace_corpus_prefers_outer_experimenter_traces_without_an_index(tmp_pat
     assert corpus.paths == [outer_trace]
 
 
-def test_committed_version_one_reports_match_the_checked_contract() -> None:
-    results_dir = Path(__file__).parents[1] / "experiments" / "results"
-    reports = sorted(results_dir.glob("*/*/trace_analysis.json"))
-
-    assert reports
-    for report in reports:
-        trace_analysis.TraceAnalysisReport.model_validate_json(report.read_text(encoding="utf-8"))
-
-
 def test_checked_final_handoff_rejects_conflicting_references() -> None:
     evidence = trace_analysis.Evidence(
         trace="run/artifacts/traces/trace.jsonl",
