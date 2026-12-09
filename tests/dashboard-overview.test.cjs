@@ -33,10 +33,10 @@ test('overview uses curated benchmark order with newest-first ties and unknown b
  const comparisons=['cve-analysis','digbench','gaia2','tau-banking','dabstep','future-benchmark'].map(id=>comparison(id));
  comparisons.push(comparison('gaia2','2026-10-02'));
  comparisons.sort(context.overviewComparisonOrder);
- assert.deepEqual(comparisons.map(c=>c.representative.run.benchmark),['dabstep','tau-banking','gaia2','gaia2','digbench','cve-analysis','future-benchmark']);
+ assert.deepEqual(comparisons.map(c=>c.representative.run.benchmark),['dabstep','tau-banking','gaia2','gaia2','cve-analysis','digbench','future-benchmark']);
  assert.equal(comparisons[2].representative.run.recorded_at,'2026-10-02');
  // Tabs use the same order; benchmarks outside it follow alphabetically.
- assert.deepEqual(Array.from(context.overviewFamilySort(['zeta','gaia2','cve-analysis','alpha','dabstep','tau-banking','digbench'])),['dabstep','tau-banking','gaia2','digbench','cve-analysis','alpha','zeta']);
+ assert.deepEqual(Array.from(context.overviewFamilySort(['zeta','gaia2','cve-analysis','alpha','dabstep','tau-banking','digbench'])),['dabstep','tau-banking','gaia2','cve-analysis','digbench','alpha','zeta']);
 });
 const record = (id, kind, baseline, score, winner = 'result') => ({run:{id},optimization:{kind,baseline:'base',winner,candidates:[
  {id:'base',evaluations:{validation:{score:baseline}}}, {id:'result',evaluations:{validation:{score}}},
@@ -600,7 +600,7 @@ test('official references and benchmark tabs render in the curated benchmark ord
  });
  vm.runInContext(orderSource+referenceSource+'renderOfficialFrontiers();'+navSource,context);
  const order=(html,prefix)=>[...html.matchAll(new RegExp(`${prefix}:([a-z0-9-]+)`,'g'))].map(match=>match[1]);
- const expected=['dabstep','tau-banking','gaia2','digbench','cve-analysis'];
+ const expected=['dabstep','tau-banking','gaia2','cve-analysis','digbench'];
  assert.deepEqual(order(elements['official-frontiers'].innerHTML,'ref'),expected);
  assert.deepEqual(order(elements['benchmark-nav'].innerHTML,'tab'),expected);
 });

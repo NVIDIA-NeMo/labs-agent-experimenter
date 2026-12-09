@@ -222,7 +222,7 @@ function newestSubmissionFirst(a,b){
 }
 function comparisonRecord(comparison){return [...comparison.members].sort(newestSubmissionFirst)[0]||comparison.representative;}
 // Benchmark order for tabs, optimization comparisons and SOTA references; others follow alphabetically.
-const overviewFamilyOrder=['dabstep','tau-banking','gaia2','digbench','cve-analysis'];
+const overviewFamilyOrder=['dabstep','tau-banking','gaia2','cve-analysis','digbench'];
 function overviewFamilySort(ids){return [...ids].sort((a,b)=>overviewFamilyRank(a)-overviewFamilyRank(b)||a.localeCompare(b));}
 function overviewFamilyRank(name){const index=overviewFamilyOrder.indexOf(name);return index<0?overviewFamilyOrder.length:index;}
 function overviewComparisonOrder(a,b){
