@@ -11,15 +11,17 @@ tracker.
 ## Reported results have not been revalidated
 
 The results in the README predate the standalone refactor and have not yet been
-revalidated on the current implementation. Each figure reports one optimization
-run per method and benchmark, and methods are not matched for elapsed time or
-token usage. Some runs have documented evaluation differences, such as retried
-test tasks or baselines measured under different conditions.
+revalidated on the current implementation. Most methods have a single
+optimization run per benchmark; only DABstep has three runs per method, and Tau
+Banking three AutoSaddler runs. Methods are not matched for elapsed time or token
+usage. Some runs have documented evaluation differences, such as Tau Banking
+baselines measured under different conditions.
 
 The run records reflect the environment they were produced in, including its
-models, endpoints, and source revisions. The current GAIA2 and DataSpace
-recipes recreate the public data, but their baseline agents are not copies of
-the agents used for the recorded results.
+models, endpoints, and source revisions. The GAIA2 runs predate a fix for
+multi-turn scenarios, which affects 92 of the 300 test tasks, so the current
+GAIA2 recipe does not reproduce their conditions. DiG-bench results are
+preliminary.
 
 **What to do:** Treat the recorded scores as reference points, not
 reproducible guarantees. To reproduce a run, use its recorded revisions and
