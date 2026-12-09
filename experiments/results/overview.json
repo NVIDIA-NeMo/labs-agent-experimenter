@@ -103,6 +103,10 @@
     {
       "id": "20261029T172814Z-cdf6868c",
       "promoted": true
+    },
+    {
+      "id": "20261201T075132Z-1d95a055",
+      "promoted": true
     }
   ],
   "subbenchmarks": [
@@ -179,7 +183,8 @@
       "id": "digbench-rationalizer-studies",
       "runs": [
         "20261110T184412Z-09a4681a",
-        "20261125T103910Z-61a63baa"
+        "20261125T103910Z-61a63baa",
+        "20261201T075132Z-1d95a055"
       ],
       "baseline": "20261110T184412Z-09a4681a",
       "baseline_mode": "per-run"
@@ -224,9 +229,10 @@
       ],
       "optimization": [
         "20261110T184412Z-09a4681a",
-        "20261125T103910Z-61a63baa"
+        "20261125T103910Z-61a63baa",
+        "20261201T075132Z-1d95a055"
       ],
-      "note": "Two separate Experimenter studies: Terra Rationalizer and Astra Rationalizer, one run each. Both use Terra as the improver and DeepSeek V4 Flash as the evaluated agent. Each result is paired with its own fresh baseline. Different baselines, revisions and recovery conditions mean this is not a controlled comparison of Rationalizer models. Scores show held-out mean per-game progress; the standalone baseline chart uses weighted levels solved."
+      "note": "Three separate studies: Experimenter with Terra Rationalizer, Experimenter with Astra Rationalizer (50 solve iterations), and AutoSaddler with Terra; one run each. DeepSeek V4 Flash is the evaluated agent throughout. AutoSaddler and the Astra study reuse the same saved baseline; the Terra study has its own baseline. Different baseline sources, revisions and recovery conditions mean this is not a controlled comparison of optimizer or Rationalizer models. Each result is paired with its own baseline. Scores show held-out mean per-game progress; the standalone baseline chart uses weighted levels solved."
     }
   ],
   "publication_normalization": {
