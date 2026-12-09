@@ -112,40 +112,44 @@ test('Tau starting baselines retain correct task coverage, reward aggregates and
  assert.notEqual(runs[1].experiment.resolved_config.baseline.sha256,runs[2].experiment.resolved_config.baseline.sha256);
  assert.notEqual(runs[1].experiment.resolved_config.registry.digests.local_dataset,runs[2].experiment.resolved_config.registry.digests.local_dataset);
 });
-test('live overview keeps Terra and Astra Rationalizer studies distinct with their own baselines', () => {
+test('live overview keeps Terra, Astra and AutoSaddler studies distinct with paired baselines', () => {
  const path=require('node:path'),root=path.join(__dirname,'../experiments/results');
  const overview=JSON.parse(fs.readFileSync(path.join(root,'overview.json')));
  const records=fs.readdirSync(path.join(root,'digbench')).map(name=>JSON.parse(fs.readFileSync(path.join(root,'digbench',name,'result.json'))));
  const promoted=new Set(overview.runs.filter(entry=>entry.promoted).map(entry=>entry.id));
  const selected=records.filter(record=>promoted.has(record.run.id));
- assert.deepEqual(selected.map(record=>record.run.id).sort(),['20261110T184148Z-47046b4a','20261110T184412Z-09a4681a','20261118T190314Z-39176354','20261125T103910Z-61a63baa']);
+ assert.deepEqual(selected.map(record=>record.run.id).sort(),['20261110T184148Z-47046b4a','20261110T184412Z-09a4681a','20261118T190314Z-39176354','20261125T103910Z-61a63baa','20261201T075132Z-1d95a055']);
  const overrides=new Map(overview.comparisons.flatMap(group=>group.runs.map(id=>[id,{id:group.id,baseline:group.baseline,baselineMode:group.baseline_mode}])));
  for(const split of ['test','validation']){
   const comparisons=analysis.sharedOptimizationComparisons(selected,split,overrides);
   assert.equal(comparisons.length,1);
   const comparison=comparisons[0];
   assert.equal(comparison.baselineMode,'per-run');
-  assert.equal(comparison.approaches.length,2,'same improver must not collapse different Rationalizers');
-  const context=vm.createContext({records,overviewConfig:overview,dashboardAnalysis:analysis,scoreSplit:()=>split,esc:String,pct:value=>(value*100).toFixed(2)+'%',optimizationLabel:()=> 'Experimenter'});
+  assert.equal(comparison.approaches.length,3,'preserve both Rationalizers and the AutoSaddler method');
+  const context=vm.createContext({records,overviewConfig:overview,dashboardAnalysis:analysis,scoreSplit:()=>split,esc:String,pct:value=>(value*100).toFixed(2)+'%',optimizationLabel:record=>record.optimization?.kind==='autosaddler'?'AutoSaddler':'Experimenter'});
   vm.runInContext(performanceSource,context);vm.runInContext(graphSource,context);
   const plot=context.overviewGraph(comparison,value=>value*100);
-  assert.equal(plot.series.length,2);
+  assert.equal(plot.series.length,3);
   assert.ok(plot.series.every(series=>series.points.length===1));
-  assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,2);
+  assert.equal((plot.marks.match(/attached-baseline/g)||[]).length,3);
   for(const approach of comparison.approaches){
    const point=plot.series.flatMap(series=>series.points).find(point=>point.id===approach.record.run.id);
    const baseline=analysis.baselineEvidence(approach.record,split).evaluation;
    assert.equal(point.baseline,baseline.attempt_statistics?.mean??baseline.task_repeat_statistics?.mean??baseline.score);
    assert.ok(plot.marks.includes(`href="#run=${approach.record.run.id}"`));
-   assert.match(context.comparisonApproachLabel(comparison,approach),/Rationalizer/);
-   if(split==='test')assert.ok(approach.delta<0);
+   const isAutoSaddler=approach.record.optimization.kind==='autosaddler';
+   assert.match(context.comparisonApproachLabel(comparison,approach),isAutoSaddler?/AutoSaddler/:/Rationalizer/);
+   if(split==='test')assert.ok(isAutoSaddler?approach.delta>0:approach.delta<0);
   }
   const labels=context.compactOverviewLabels(plot);
   assert.match(labels,/Terra Rationalizer · n=1/);
   assert.match(labels,/Astra Rationalizer · n=1/);
+  assert.match(labels,/AutoSaddler.*n=1/);
   if(split==='test'){
    assert.match(labels,/36\.31% → 19\.96%/);
    assert.match(labels,/27\.78% → 24\.25%/);
+   assert.match(labels,/27\.78% → 52\.54%/);
+   assert.match(labels,/\+24\.76 pp/);
   }
   assert.match(plot.note,/not a controlled comparison/);
  }

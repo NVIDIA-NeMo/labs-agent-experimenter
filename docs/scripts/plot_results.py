@@ -25,11 +25,11 @@ def main() -> None:
     plt.rcParams.update({"font.size": 10, "svg.hashsalt": "experimenter-stacked"})
     figure, axes = plt.subplots(1, 3, figsize=(15, 5.5), sharey=True)
     colors = {
-        "Codex": "#3076AD",
+        "Codex Plain": "#3076AD",
         "AutoSaddler": "#9A5B9D",
-        "Experimentalist": "#568C00",
+        "Experimenter": "#568C00",
     }
-    names = {"dabstep": "DABstep", "tau-banking": "Tau Banking", "gaia2": "GAIA2"}
+    names = {"dabstep": "DABStep", "tau-banking": "τ-Banking", "gaia2": "GAIA2"}
     baseline_color = "#DEE3E8"
     for axis, benchmark in zip(axes, data, strict=True):
         for position, result in enumerate(benchmark["series"]):

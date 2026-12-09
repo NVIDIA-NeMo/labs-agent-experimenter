@@ -7,7 +7,7 @@ const analysis = require(path.join(root, 'experiments/dashboard/analysis.js'));
 const results = path.join(root, 'experiments/results');
 const overview = JSON.parse(fs.readFileSync(path.join(results, 'overview.json')));
 const benchmarks = ['dabstep', 'tau-banking', 'gaia2'];
-const methods = {'coding-agent-control': 'Codex', autosaddler: 'AutoSaddler', experimenter: 'Experimentalist'};
+const methods = {'coding-agent-control': 'Codex Plain', autosaddler: 'AutoSaddler', experimenter: 'Experimenter'};
 const records = benchmarks.flatMap(benchmark => fs.readdirSync(path.join(results, benchmark))
   .map(run => JSON.parse(fs.readFileSync(path.join(results, benchmark, run, 'result.json')))));
 const overrides = new Map(overview.comparisons.flatMap(comparison => comparison.runs.map(run =>
