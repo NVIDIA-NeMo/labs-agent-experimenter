@@ -604,3 +604,14 @@ test('official references and benchmark tabs render in the curated benchmark ord
  assert.deepEqual(order(elements['official-frontiers'].innerHTML,'ref'),expected);
  assert.deepEqual(order(elements['benchmark-nav'].innerHTML,'tab'),expected);
 });
+test('benchmark notices and run notes render escaped text and stay empty when absent',()=>{
+ const source=script.slice(script.indexOf('// Curated benchmark notices'),script.indexOf('const overviewRecords='));
+ const overviewConfig={runs:[{id:'a',promoted:false,note:'Earlier <agent>'},{id:'b',promoted:true}],notices:[{benchmark:'digbench',title:'Preliminary',text:'Single runs & six tasks'}]};
+ const esc=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const context=vm.createContext({overviewConfig,esc});
+ vm.runInContext(source,context);
+ assert.equal(context.benchmarkNoticeHtml('digbench'),'<strong>Preliminary</strong><p>Single runs &amp; six tasks</p>');
+ assert.equal(context.benchmarkNoticeHtml('gaia2'),'');
+ assert.equal(context.runNoteHtml('a'),'<div class="run-note">Earlier &lt;agent&gt;</div>');
+ assert.equal(context.runNoteHtml('b'),'');
+});

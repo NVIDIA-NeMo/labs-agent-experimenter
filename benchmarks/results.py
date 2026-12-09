@@ -2090,11 +2090,19 @@ def _overview_config(results_dir: Path, results: list[dict[str, Any]]) -> dict[s
         return {"runs": [], "subbenchmarks": []}
     payload = _read_json(path)
     if not {"runs", "subbenchmarks"}.issubset(payload) or not set(payload).issubset(
-        {"runs", "subbenchmarks", "comparisons", "excluded_splits", "measurement_groups", "publication_normalization"}
+        {
+            "runs",
+            "subbenchmarks",
+            "comparisons",
+            "excluded_splits",
+            "measurement_groups",
+            "notices",
+            "publication_normalization",
+        }
     ):
         raise ResultError(
             f"{path}: overview config must contain runs, subbenchmarks, and optional comparisons, "
-            "excluded_splits, or measurement_groups"
+            "excluded_splits, measurement_groups, or notices"
         )
     if not isinstance(payload["runs"], list) or not isinstance(payload["subbenchmarks"], list):
         raise ResultError(f"{path}: runs and subbenchmarks must be lists")
@@ -2110,8 +2118,10 @@ def _overview_config(results_dir: Path, results: list[dict[str, Any]]) -> dict[s
     }
     seen_runs: set[str] = set()
     for entry in payload["runs"]:
-        if not isinstance(entry, dict) or set(entry) != {"id", "promoted"}:
-            raise ResultError(f"{path}: each run must contain only id and promoted")
+        if not isinstance(entry, dict) or not {"id", "promoted"} <= set(entry) <= {"id", "promoted", "note"}:
+            raise ResultError(f"{path}: each run must contain only id, promoted, and an optional note")
+        if "note" in entry and (not isinstance(entry["note"], str) or not entry["note"].strip()):
+            raise ResultError(f"{path}: run notes must be non-empty strings")
         run_id = entry["id"]
         if not isinstance(run_id, str) or not run_id or not isinstance(entry["promoted"], bool):
             raise ResultError(f"{path}: run IDs must be non-empty strings and promoted must be boolean")
@@ -2159,6 +2169,21 @@ def _overview_config(results_dir: Path, results: list[dict[str, Any]]) -> dict[s
         if identity in seen_excluded_splits:
             raise ResultError(f"{path}: duplicate excluded split {benchmark}/{split}")
         seen_excluded_splits.add(identity)
+
+    notices = payload.get("notices", [])
+    if not isinstance(notices, list):
+        raise ResultError(f"{path}: notices must be a list")
+    seen_notices: set[str] = set()
+    for entry in notices:
+        if not isinstance(entry, dict) or set(entry) != {"benchmark", "title", "text"}:
+            raise ResultError(f"{path}: each notice must contain only benchmark, title, and text")
+        if any(not isinstance(entry[key], str) or not entry[key].strip() for key in ("benchmark", "title", "text")):
+            raise ResultError(f"{path}: notice benchmark, title, and text must be non-empty strings")
+        if entry["benchmark"] not in known_benchmarks:
+            raise ResultError(f"{path}: notice for unknown benchmark {entry['benchmark']}")
+        if entry["benchmark"] in seen_notices:
+            raise ResultError(f"{path}: duplicate notice for {entry['benchmark']}")
+        seen_notices.add(entry["benchmark"])
 
     promoted_runs = {entry["id"] for entry in payload["runs"] if entry["promoted"]}
     seen_comparisons: set[str] = set()
