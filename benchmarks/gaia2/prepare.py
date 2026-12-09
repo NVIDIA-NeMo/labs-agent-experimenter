@@ -254,7 +254,24 @@ def adapt_harbor_file(relative: str, content: str) -> str:
         if needle not in content:
             raise PreparationError("Harbor sidecar Dockerfile has no expected snapshot_download call")
         content = content.replace(needle, f'{needle}    revision="{FILESYSTEM_REVISION}",\n', 1)
+        sidecar_copy = "COPY are_mcp_server.py ."
+        if sidecar_copy not in content:
+            raise PreparationError("Harbor sidecar Dockerfile has no expected server COPY")
+        content = content.replace(sidecar_copy, "COPY are_mcp_server.py gaia2_runtime.py ./", 1)
     elif relative == "environment/are-sidecar/are_mcp_server.py":
+        environment_import = "from are.simulation.environment import Environment, EnvironmentConfig, EnvironmentType"
+        if environment_import not in content:
+            raise PreparationError("Harbor sidecar server has no expected environment import")
+        content = content.replace(
+            environment_import,
+            "from are.simulation.environment import EnvironmentConfig, EnvironmentType\n"
+            "from gaia2_runtime import ManualClockEnvironment as Environment, initialize_scenario",
+            1,
+        )
+        initialization = "scenario.initialize()"
+        if initialization not in content:
+            raise PreparationError("Harbor sidecar server has no expected scenario initialization")
+        content = content.replace(initialization, "initialize_scenario(scenario)", 1)
         content = content.replace(
             "from dataclasses import asdict, is_dataclass\n",
             "from dataclasses import asdict, is_dataclass\nimport gzip\n",
@@ -280,6 +297,9 @@ def write_task(destination: Path, item: Mapping[str, Any], templates: Mapping[st
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(adapt_harbor_file(relative, render(template, item)), encoding="utf-8")
         environment = staged / "environment"
+        shutil.copyfile(
+            Path(__file__).with_name("sidecar_runtime.py"), environment / "are-sidecar" / "gaia2_runtime.py"
+        )
         (environment / "Dockerfile").write_text(MAIN_DOCKERFILE, encoding="utf-8")
         (environment / "scenario.json.gz").write_bytes(deterministic_gzip(str(item["scenario_json"]).encode("utf-8")))
         answer, task, actions = oracle_artifacts(str(item["scenario_json"]))
@@ -334,6 +354,14 @@ def prepare(output_dir: Path, cache_dir: Path, selected: set[str] | None, resume
                 continue
             destination = output_dir / identifier
             if destination.exists() and resume:
+                runtime = destination / "environment/are-sidecar/gaia2_runtime.py"
+                if (
+                    not runtime.is_file()
+                    or runtime.read_bytes() != Path(__file__).with_name("sidecar_runtime.py").read_bytes()
+                ):
+                    raise PreparationError(
+                        f"Task {identifier} has an outdated GAIA2 sidecar; prepare into a new output directory"
+                    )
                 reused += 1
                 continue
             write_task(destination, item, templates)
