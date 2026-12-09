@@ -27,6 +27,11 @@ const family=record=>record.run.benchmark.split('@')[0];
 const promotedRuns=new Set((overviewConfig.runs||[]).filter(entry=>entry.promoted).map(entry=>entry.id));
 const promotedSubbenchmarks=new Set((overviewConfig.subbenchmarks||[]).filter(entry=>entry.promoted).map(entry=>entry.benchmark+'/'+entry.id));
 const comparisonOverrides=new Map((overviewConfig.comparisons||[]).flatMap(comparison=>comparison.runs.map(run=>[run,{id:comparison.id,baseline:comparison.baseline,baselineMode:comparison.baseline_mode}])));
+// Curated benchmark notices and run notes, e.g. preliminary or high-variance results.
+const benchmarkNotices=new Map((overviewConfig.notices||[]).map(notice=>[notice.benchmark,notice]));
+const runNotes=new Map((overviewConfig.runs||[]).filter(entry=>entry.note).map(entry=>[entry.id,entry.note]));
+function benchmarkNoticeHtml(benchmark){const notice=benchmarkNotices.get(benchmark);return notice?`<strong>${esc(notice.title)}</strong><p>${esc(notice.text)}</p>`:'';}
+function runNoteHtml(id){const note=runNotes.get(id);return note?`<div class="run-note">${esc(note)}</div>`:'';}
 const overviewRecords=records.filter(record=>promotedRuns.has(record.run.id)&&promotedSubbenchmarks.has(family(record)+'/'+record.subbenchmark.id));
 const benchmarkNames={'gaia2':'GAIA2','digbench':'DiG-bench','tau2-bench':'Tau-bench','tau-banking':'Tau Banking','dabstep':'DABStep','dataspace':'Dataspace','terminal-bench-ii':'Terminal Bench II','cve-analysis':'CVE Analysis'};
 const name=id=>benchmarkNames[id]||id;
@@ -217,7 +222,7 @@ function newestSubmissionFirst(a,b){
 }
 function comparisonRecord(comparison){return [...comparison.members].sort(newestSubmissionFirst)[0]||comparison.representative;}
 // Benchmark order for tabs, optimization comparisons and SOTA references; others follow alphabetically.
-const overviewFamilyOrder=['dabstep','tau-banking','gaia2','digbench','cve-analysis'];
+const overviewFamilyOrder=['dabstep','tau-banking','gaia2','cve-analysis','digbench'];
 function overviewFamilySort(ids){return [...ids].sort((a,b)=>overviewFamilyRank(a)-overviewFamilyRank(b)||a.localeCompare(b));}
 function overviewFamilyRank(name){const index=overviewFamilyOrder.indexOf(name);return index<0?overviewFamilyOrder.length:index;}
 function overviewComparisonOrder(a,b){
@@ -396,6 +401,7 @@ function renderBenchmark(){
  if(!subs.length)return;
  if(!subs.some(r=>r.subbenchmark.id===activeSub))activeSub=subs.find(r=>r.optimization)?.subbenchmark.id||subs[0].subbenchmark.id;
  $('benchmark-name').textContent=name(activeBenchmark);
+ const notice=benchmarkNoticeHtml(activeBenchmark);$('benchmark-notice').innerHTML=notice;$('benchmark-notice').hidden=!notice;
  $('sub-picker').innerHTML=subs.map(r=>`<button class="subbenchmark-card" data-sub="${r.subbenchmark.id}" aria-pressed="${r.subbenchmark.id===activeSub}"><strong>${esc(subName(r))}</strong><div class="sub-card-meta">${esc(subLabel(r))} · ${r.subbenchmark.id.slice(0,8)}</div></button>`).join('');
  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{location.hash=encodeURIComponent(activeBenchmark)+'/'+b.dataset.sub;});
  const runs=currentRuns();$('sub-title').textContent=subName(runs[0]);$('split-counts').textContent=subLabel(runs[0])+' · '+activeSub.slice(0,8);
@@ -438,7 +444,7 @@ async function showRun(id,view){
 function renderRuns(preferredId=activeRecord?.run.id){
  cancelRun();
  const runs=currentRuns().filter(r=>!$('model-filter').value||model(r)===$('model-filter').value).sort((a,b)=>(b.run.recorded_at||'').localeCompare(a.run.recorded_at||''));
- $('run-rows').innerHTML=runs.map(r=>{const p=performance(r);return `<tr data-run="${r.run.id}"><td><button class="run-select" title="${esc(r.optimization?.name||r.optimization?.run_id||r.run.id)}" aria-expanded="false" aria-controls="run-details">${esc(runLabel(r))}</button><div class="run-date">Recorded ${esc(r.run.recorded_at||'date unavailable')} · ${esc(r.run.status)}</div></td><td>${modelCell(model(r))}</td><td class="mono">${commitLink(r,'baseline_commit',true)}</td><td>${evaluationCell(p.before)}${r.optimization?'':reliabilityCell(r)}</td><td>${resultCell(p)}</td><td>${changeCell(p)}</td><td>${r.optimization?r.optimization.max_round+' / '+r.optimization.candidate_count:'Baseline only'}</td><td class="mono">${commitLink(r,'experimenter_commit',true)}</td></tr>`;}).join('');
+ $('run-rows').innerHTML=runs.map(r=>{const p=performance(r);return `<tr data-run="${r.run.id}"><td><button class="run-select" title="${esc(r.optimization?.name||r.optimization?.run_id||r.run.id)}" aria-expanded="false" aria-controls="run-details">${esc(runLabel(r))}</button><div class="run-date">Recorded ${esc(r.run.recorded_at||'date unavailable')} · ${esc(r.run.status)}</div>${runNoteHtml(r.run.id)}</td><td>${modelCell(model(r))}</td><td class="mono">${commitLink(r,'baseline_commit',true)}</td><td>${evaluationCell(p.before)}${r.optimization?'':reliabilityCell(r)}</td><td>${resultCell(p)}</td><td>${changeCell(p)}</td><td>${r.optimization?r.optimization.max_round+' / '+r.optimization.candidate_count:'Baseline only'}</td><td class="mono">${commitLink(r,'experimenter_commit',true)}</td></tr>`;}).join('');
  document.querySelectorAll('[data-run]').forEach(row=>row.onclick=event=>{if(!event.target.closest('a'))selectRun(row);});
  const selected=runs.find(r=>r.run.id===preferredId);
  if(selected)showRun(selected.run.id);else activeRecord=null;

@@ -111,3 +111,4 @@ pre.source-path{white-space:pre-wrap;word-break:break-word;max-height:360px;over
 
 .graph-node.has-errors{border-color:#c62828;background:#fff1f1}.graph-node.has-errors[aria-pressed=true]{border:2px solid #c62828}.graph-node.has-errors .graph-node-title small{color:#b71c1c;font-weight:600}
 .experimenter-codex-marker{background:#2a8f84;box-shadow:0 0 0 1px #2a8f84}.experimenter-codex-marker.observed-marker{border-color:#2a8f84}.progress-connector.experimenter-codex-marker-connector{background:#2a8f84}
+.benchmark-notice{max-width:900px}.run-note{margin-top:5px;font-size:10px;color:#7a5a24;white-space:normal;max-width:340px}

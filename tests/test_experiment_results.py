@@ -1361,6 +1361,61 @@ def test_dashboard_embeds_explicit_overview_promotions(tmp_path: Path, monkeypat
     assert "promotedRuns.has(record.run.id)&&promotedSubbenchmarks.has" in html
 
 
+def test_dashboard_embeds_benchmark_notices_and_run_notes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    results_dir = tmp_path / "results"
+    results_dir.mkdir()
+    results = [{"run": {"id": "run-1", "benchmark": "digbench@1.0"}, "subbenchmark": {"id": "split-1"}}]
+    monkeypatch.setattr(experiment_results, "load_results", lambda _: results)
+    config = {
+        "runs": [{"id": "run-1", "promoted": False, "note": "Earlier baseline agent."}],
+        "subbenchmarks": [{"benchmark": "digbench", "id": "split-1", "promoted": False}],
+        "notices": [{"benchmark": "digbench", "title": "Preliminary results", "text": "Single runs."}],
+    }
+    (results_dir / "overview.json").write_text(json.dumps(config), encoding="utf-8")
+
+    output = experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
+    html = output.read_text(encoding="utf-8")
+    assert _dashboard_payload(output)["overview"] == config
+    assert 'id="benchmark-notice"' in html
+    assert "benchmarkNoticeHtml(activeBenchmark)" in html
+    assert "runNoteHtml(r.run.id)" in html
+
+
+@pytest.mark.parametrize(
+    ("override", "error"),
+    [
+        ({"notices": {}}, "notices must be a list"),
+        ({"notices": [{"benchmark": "digbench", "title": "Preliminary"}]}, "each notice"),
+        ({"notices": [{"benchmark": "digbench", "title": " ", "text": "Single runs."}]}, "non-empty"),
+        ({"notices": [{"benchmark": "unknown", "title": "Preliminary", "text": "Single runs."}]}, "unknown benchmark"),
+        (
+            {"notices": [{"benchmark": "digbench", "title": "A", "text": "B"}] * 2},
+            "duplicate notice",
+        ),
+        ({"runs": [{"id": "run-1", "promoted": False, "note": ""}]}, "run notes"),
+        ({"runs": [{"id": "run-1", "promoted": False, "label": "x"}]}, "optional note"),
+    ],
+)
+def test_dashboard_rejects_invalid_notices_and_run_notes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, override: dict[str, object], error: str
+) -> None:
+    results_dir = tmp_path / "results"
+    results_dir.mkdir()
+    config: dict[str, object] = {
+        "runs": [{"id": "run-1", "promoted": False}],
+        "subbenchmarks": [{"benchmark": "digbench", "id": "split-1", "promoted": False}],
+    } | override
+    (results_dir / "overview.json").write_text(json.dumps(config), encoding="utf-8")
+    monkeypatch.setattr(
+        experiment_results,
+        "load_results",
+        lambda _: [{"run": {"id": "run-1", "benchmark": "digbench@1.0"}, "subbenchmark": {"id": "split-1"}}],
+    )
+
+    with pytest.raises(experiment_results.ResultError, match=error):
+        experiment_results.build_dashboard(results_dir, tmp_path / "dashboard")
+
+
 def test_dashboard_excludes_curated_split_results(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     results_dir = tmp_path / "results"
     results_dir.mkdir()

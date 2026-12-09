@@ -107,6 +107,16 @@
     {
       "id": "20261201T075132Z-1d95a055",
       "promoted": true
+    },
+    {
+      "id": "20260919T001308Z-c954fe99",
+      "promoted": false,
+      "note": "Preliminary. Earlier NOOA baseline agent (revision a2d72089), one attempt per test task. Compare only with the AutoSaddler run on the same baseline revision."
+    },
+    {
+      "id": "20261001T003332Z-6a8fe38b",
+      "promoted": false,
+      "note": "Preliminary. Earlier NOOA baseline agent (revision a2d72089), one attempt per test task. Compare only with the Experimenter run on the same baseline revision."
     }
   ],
   "subbenchmarks": [
@@ -123,7 +133,7 @@
     {
       "benchmark": "digbench",
       "id": "fbc4133f5fad7d960a3179da18ed7afe9a838c2251d35b4d41ef4fbcdaaa9f23",
-      "promoted": true
+      "promoted": false
     },
     {
       "benchmark": "gaia2",
@@ -233,6 +243,13 @@
         "20261201T075132Z-1d95a055"
       ],
       "note": "Three separate studies: Experimenter with Terra Rationalizer, Experimenter with Astra Rationalizer (50 solve iterations), and AutoSaddler with Terra; one run each. DeepSeek V4 Flash is the evaluated agent throughout. AutoSaddler and the Astra study reuse the same saved baseline; the Terra study has its own baseline. Different baseline sources, revisions and recovery conditions mean this is not a controlled comparison of optimizer or Rationalizer models. Each result is paired with its own baseline. Scores show held-out mean per-game progress; the standalone baseline chart uses weighted levels solved."
+    }
+  ],
+  "notices": [
+    {
+      "benchmark": "digbench",
+      "title": "Preliminary results",
+      "text": "DiG-bench is not included in the overview. Each method has a single optimization run, and the test split has six tasks, so differences between methods are not conclusive. The Experimenter and AutoSaddler runs with baseline revision a2d72089 used an earlier NOOA baseline agent with one attempt per test task; compare them only with each other. Repeated runs against a shared baseline are needed before drawing conclusions."
     }
   ],
   "publication_normalization": {
