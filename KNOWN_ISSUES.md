@@ -8,25 +8,22 @@ and run records before relying on them. This page describes current
 limitations and practical ways to work with them; it is not an exhaustive bug
 tracker.
 
-## Reported results have not been revalidated
+## Comparisons use historical source revisions
 
-The results in the README predate the standalone refactor and have not yet been
-revalidated on the current implementation. Most methods have a single
-optimization run per benchmark; only DABstep has three runs per method, and Tau
-Banking three AutoSaddler runs. Methods are not matched for elapsed time or token
-usage. Some runs have documented evaluation differences, such as Tau Banking
-baselines measured under different conditions.
+The README comparisons use the source revisions recorded in each result, rather
+than the current standalone implementation. The GAIA2 results use the corrected
+multi-turn benchmark harness; pre-fix GAIA2 records remain available separately
+and are excluded from the current comparison.
 
-The run records reflect the environment they were produced in, including its
-models, endpoints, and source revisions. The GAIA2 runs predate a fix for
-multi-turn scenarios, which affects 92 of the 300 test tasks, so the current
-GAIA2 recipe does not reproduce their conditions. DiG-bench results are
-preliminary.
+Most methods have one optimization run per benchmark. DABstep has three per
+method, and Tau Banking has three AutoSaddler runs. Three held-out evaluations
+of one GAIA2 agent do not measure variation across independent optimization runs.
+Methods are not matched for elapsed time or token usage. Tau Banking also has
+documented baseline differences. DiG-bench results remain preliminary.
 
-**What to do:** Treat the recorded scores as reference points, not
-reproducible guarantees. To reproduce a run, use its recorded revisions and
-configuration with equivalent model access. See
-[Experimental setup](docs/experimental-setup.md#run-records-and-reproduction).
+**What to do:** Reproducing a run requires access to its recorded source revision
+and equivalent model access. Treat scores as observations under those conditions,
+rather than guarantees for the current implementation.
 
 ## Results vary between runs
 

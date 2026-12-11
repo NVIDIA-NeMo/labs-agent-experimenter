@@ -29,20 +29,26 @@ See [known issues](KNOWN_ISSUES.md) for current limitations and practical guidan
 
 ## 📊 Results
 
-We report Experimenter results on DABstep, Tau Banking, and GAIA2, alongside
-available Codex coding-agent and AutoSaddler results. The Codex control iteratively edits the
-baseline agent using training-task evidence and validation feedback.
+We compare Experimenter with a Codex coding-agent control and AutoSaddler on DABstep,
+Tau Banking, and GAIA2, using the same candidate budget per benchmark. Experimenter
+improves the held-out score on all three and ranks first on each. The Codex control
+iteratively edits the baseline agent using training-task evidence and validation feedback.
 
-These runs predate the standalone refactor and have not yet been revalidated on
-the refactored implementation. Each result links to its committed run record in
+> [!NOTE]
+> The DABstep optimization runs started November 6–18, 2026, and the Tau Banking
+> runs started October 30–November 18, 2026. GAIA2 was rerun December 5–10, 2026,
+> after fixing a benchmark bug that prevented follow-up user messages from reaching
+> the agent.
+
+Run records, source revisions, and evaluation settings are listed in
 [Experimental setup](docs/experimental-setup.md#run-records-and-reproduction).
 
 ![Held-out test scores on DABStep, τ-Banking, and GAIA2, with measured baselines in light gray and improvements in color.](docs/assets/optimization-results.svg)
 
 **Figure 1.** *Held-out test scores. Light gray shows the mean paired baseline;
 color shows the mean change in percentage points (pp). Runs have equal weight,
-and error bars show ±1 sample standard deviation across runs when available.
-Baselines are measured separately or reused where documented.*
+and error bars show ±1 sample standard deviation across optimization runs
+when available. Baselines are measured separately or reused where documented.*
 
 See [Experimental setup](docs/experimental-setup.md) for benchmark configurations,
 evaluation methodology, and reproduction instructions.

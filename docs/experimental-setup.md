@@ -4,8 +4,8 @@
 # Experimental setup
 
 This page describes the comparisons in the [README results](../README.md#results).
-These runs predate the standalone refactor and have not yet been revalidated on
-the refactored implementation. The committed records below identify their sources.
+The committed run records below identify the source revisions, configurations,
+and evaluation results used in the figure.
 For preparation and commands, follow [Run a benchmark](run-a-benchmark.md).
 
 ## Benchmarks and task splits
@@ -32,7 +32,8 @@ DiG-bench tab of the [results dashboard](results-and-dashboards.md).
 
 **Codex control.** A coding agent inspects source and training-task evidence,
 implements changes, and requests validation evaluations. Validation task contents
-remain private. It retains its best verified implementation for test evaluation.
+remain private. It selects a tried implementation using recorded validation feedback, then
+verifies the returned source before test evaluation.
 
 **Experimenter.** Sub-agents diagnose training failures, propose changes, and
 build candidates. Validation guides the evolutionary search and final selection,
@@ -90,7 +91,8 @@ does not count as a completed candidate-budget run. `runtime_metadata.candidates
 records the completed run's count. This setting applies to the Codex control;
 other improvers retain their existing budget settings.
 
-Experimenter and AutoSaddler use these search limits in the recorded runs:
+Experimenter and AutoSaddler use these search limits and held-out evaluation
+settings:
 
 | Setting | DABstep | Tau Banking | GAIA2 |
 | --- | ---: | ---: | ---: |
@@ -103,15 +105,16 @@ Experimenter and AutoSaddler use these search limits in the recorded runs:
 There is no limit on rounds. These are limits, not counts of completed rounds or
 successful builds. Experimenter uses GPT-5.6 Terra as its default optimizer model and
 GPT-5.6 Luna for trajectory scoring and convergence checks. The methods are not
-matched for elapsed time or token usage. Exact model, component, and stopping
-settings are stored in the linked run records.
+matched for elapsed time, optimizer compute, or inference token usage. Exact
+model, component, and stopping settings are stored in the linked run records.
 
 ## Evaluation
 
 Scores are mean held-out test reward over three attempts per task, displayed as
-percentages; errored trials count as zero. GAIA2 includes partial credit. Figure 1
-shows, for each method, the mean paired baseline and the mean change across that
-method's optimization runs, with equal weight per run.
+percentages. GAIA2 includes partial credit; measured rewards are retained even
+when execution times out. Missing rewards contribute zero. Figure 1 shows the
+mean paired baseline and mean change across optimization runs, with equal
+weight per run.
 
 The following details matter when interpreting the recorded scores:
 
@@ -124,16 +127,40 @@ The following details matter when interpreting the recorded scores:
   runs 2 and 3 reuse the same 17/84 evaluation. Task IDs and model settings match,
   but dataset digests and endpoint-handling code differ, so these baseline
   differences cannot be attributed to variance alone.
-- **GAIA2:** one run per method, paired with one shared baseline. These runs predate
-  a harness fix for multi-turn scenarios: follow-up user messages were never
-  delivered, so the agent could not progress past the first user turn. This affects
-  92 of the 300 test tasks (all 61 adaptability tasks, 30 time tasks and 1 ambiguity
-  task). Results measured with the corrected harness are not comparable with these.
-  The baseline has the most errored test trials: 143 of 900.
-- **Experimenter Skill:** the dashboard also shows an Experimenter Skill run on
-  GAIA2. It is not part of Figure 1.
+- **GAIA2:** one optimization run per method with a 45-candidate budget. All
+  methods share the initial agent, task splits, task and judge model settings,
+  external task limits, validation baseline, and three-attempt held-out baseline.
+  The reruns use the corrected multi-turn benchmark harness; pre-fix results are
+  excluded. The methods ran on small-fix revisions, listed below.
+
+AutoSaddler used its full 45-candidate budget. Of the 45 built candidates, 24
+passed its training acceptance gate and received full validation; the other 21
+were rejected before full validation. Its exported history contains those 24
+candidates and the baseline, so the shorter history does not indicate early
+termination.
+
+The Codex control returned one agent. It scored 42.94% on validation, below the
+45.49% baseline, and 44.84% on the held-out test set, against 45.20% for the
+baseline.
 
 Missing method/benchmark combinations have no bar.
+
+## Source revisions and configurations
+
+The methods ran on small-fix revisions of Experimenter (resuming, baseline reuse,
+builder repair attempts). They are pushed for reproducibility and linked below with
+each method's blog configuration. The records retain the resolved settings actually
+used for each run.
+
+| Method | Launch commit | Blog configuration |
+| --- | --- | --- |
+| Experimenter | [`2c833f1`](https://github.com/NVIDIA-NeMo/labs-agent-experimenter/commit/2c833f110ab192df30523dc2236c0b5254db9ac2) | [Experimenter v2](../experiments/blog/gaia2-langchain-experimenter-v2.yaml) |
+| AutoSaddler | [`0244e56`](https://github.com/NVIDIA-NeMo/labs-agent-experimenter/commit/0244e568e1b18a392225ed544aa2a5b4e15618c8) | [AutoSaddler](../experiments/blog/gaia2-langchain-autosaddler.yaml) |
+| Codex | [`306a404`](https://github.com/NVIDIA-NeMo/labs-agent-experimenter/commit/306a404fe1926ee698020047e9206085aacb7759) | [Codex](../experiments/blog/gaia2-langchain-codex.yaml) |
+
+AutoSaddler's final continuation used concurrency 65. The original launches
+specified one held-out attempt; two additional evaluations per method used the
+frozen final agents.
 
 ## Run records and reproduction
 
@@ -157,13 +184,19 @@ source revisions, task IDs, and candidate evaluations.
 | Tau Banking | [AutoSaddler, run 1](../experiments/results/tau-banking/20261103T105217Z-tau-banking-blog-tau-banking-nooa-autosaddler-5a092706/result.json) | 30.95% | 20.24% |
 | Tau Banking | [AutoSaddler, run 2](../experiments/results/tau-banking/20261110T184413Z-tau-banking-blog-tau-banking-nooa-autosaddler-359bb860/result.json) | 20.24% | 29.76% |
 | Tau Banking | [AutoSaddler, run 3](../experiments/results/tau-banking/20261118T130341Z-tau-banking-blog-tau-banking-nooa-autosaddler-509ccf0a/result.json) | 20.24% | 36.90% |
-| GAIA2 | [Baseline (shared)](../experiments/results/gaia2/20261106T165300Z-gaia2-blog-gaia2-langchain-baseline-8cf415aa/result.json) | 33.69% | — |
-| GAIA2 | [Experimenter](../experiments/results/gaia2/20261123T160145Z-gaia2-blog-gaia2-langchain-experimenter-v2-d874783b/result.json) | 33.69% | 42.78% |
-| GAIA2 | [AutoSaddler](../experiments/results/gaia2/20261106T173356Z-gaia2-blog-gaia2-langchain-autosaddler-e7efa852/result.json) | 33.69% | 48.15% |
-| GAIA2 | [Codex control](../experiments/results/gaia2/20261115T230158Z-gaia2-blog-gaia2-langchain-codex-c1b28c8d/result.json) | 33.69% | 35.80% |
+| GAIA2 | [Experimenter](../experiments/results/gaia2/20261205T175747Z-gaia2-blog-gaia2-langchain-experimenter-v2-turn-fix-1eb59024/result.json) | 45.20% | 64.60% |
+| GAIA2 | [AutoSaddler](../experiments/results/gaia2/20261209T084517Z-gaia2-blog-gaia2-langchain-autosaddler-shared-validation-f1c0da76/result.json) | 45.20% | 52.28% |
+| GAIA2 | [Codex control](../experiments/results/gaia2/20261208T165431Z-gaia2-blog-gaia2-langchain-codex-turn-fix-55a10d18/result.json) | 45.20% | 44.84% |
 
 Baselines are test scores of the unchanged agent paired with each run; a dash marks
 a baseline-only record.
+
+`finished_at` records the final included held-out evaluation's completion.
+`benchmark_exit_code` refers to the original benchmark launcher: 0 for
+Experimenter and Codex, and `null` for AutoSaddler because its detached launcher
+did not capture a numeric exit code. AutoSaddler's original launch failed during
+provider cleanup; its frozen winner was evaluated afterward without restarting
+the optimization.
 
 To reproduce a reported run, use its recorded source revisions and resolved
 configuration, including the models, task lists, and budgets. Follow preparation
@@ -172,6 +205,4 @@ Matching baseline-agent names do not guarantee identical source revisions.
 
 For new runs, use [Run a benchmark](run-a-benchmark.md) and the current experiment
 YAML files. Those files are starting points for new experiments, rather than exact
-reproductions of every historical result. The current GAIA2 recipe includes the
-multi-turn fix described above, so it does not reproduce the recorded GAIA2
-conditions.
+reproductions of every historical result.
