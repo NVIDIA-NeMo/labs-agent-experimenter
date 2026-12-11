@@ -292,7 +292,7 @@ source directory and writes `audit.json`.
 
 ## 🔗 Related work
 
-Experimenter brings together several directions in agent optimization:
+Experimenter is related to several lines of work on agent optimization:
 
 - **Prompts and context:** [GEPA](https://arxiv.org/abs/2507.19457) evolves prompts
   through reflection, and [ACE](https://arxiv.org/abs/2510.04618) evolves context playbooks.
