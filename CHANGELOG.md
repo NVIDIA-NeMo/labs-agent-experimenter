@@ -36,7 +36,8 @@ follow the [installation steps](README.md#install).
   dashboard, and analyze saved traces. See
   [Results and dashboards](docs/results-and-dashboards.md).
 - **Recorded results** for five benchmarks, with run records under
-  `experiments/results/`. See [Experimental setup](docs/experimental-setup.md).
+  `experiments/results/`. See the
+  [Experimental setup at v0.1.0](https://github.com/NVIDIA-NeMo/labs-agent-experimenter/blob/v0.1.0/docs/experimental-setup.md).
 
 ### Configuration
 
