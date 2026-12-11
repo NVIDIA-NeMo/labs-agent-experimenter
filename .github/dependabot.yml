@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+version: 2
+updates:
+  # Experimenter's own dependencies: security updates only (enabled in the
+  # repository settings); no routine version-update pull requests.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  # Benchmark agents, baselines, task environments and test fixtures pin the
+  # exact environments behind published results. Their lockfiles are part of
+  # each run's source digest, and some are hash-pinned by contract tests.
+  # Refresh them deliberately, together with a new baseline run, never
+  # through individual Dependabot pull requests.
+  #
+  # Security-update jobs honour only an ignore rule's explicit `versions`;
+  # a rule naming only the dependency (or `update-types`) is skipped there.
+  # `>= 0` therefore covers both version and security updates.
+  - package-ecosystem: uv
+    directories:
+      - /benchmarks/**
+      - /tests/**
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        versions: [">= 0"]
