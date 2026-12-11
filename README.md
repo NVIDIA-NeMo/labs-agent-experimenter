@@ -1,6 +1,8 @@
 <!-- SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
+<div align="center">
+
 # NeMo Agent Experimenter
 
 **Automatically improve agents through evolutionary code search and controlled experiments.**
@@ -9,7 +11,9 @@
 [![License: Apache 2.0](docs/assets/license-badge.svg)](LICENSE)
 [![Research software](docs/assets/research-badge.svg)](#quick-start)
 
-**[Quick start](#quick-start)** · **[Results dashboard](https://nvidia-nemo.github.io/labs-agent-experimenter/)** · **[How it works](docs/how-it-works.md)** · **[Run a benchmark](docs/run-a-benchmark.md)** · **[Bring your own agent and benchmark](docs/bring-your-own-agent-and-benchmark.md)** · **[Contributing](CONTRIBUTING.md)**
+**🚀&nbsp;[Quick start](#quick-start)** &nbsp;&nbsp;|&nbsp;&nbsp; **📖&nbsp;[How it works](docs/how-it-works.md)** &nbsp;&nbsp;|&nbsp;&nbsp; **📊&nbsp;[Results dashboard](https://nvidia-nemo.github.io/labs-agent-experimenter/)** &nbsp;&nbsp;|&nbsp;&nbsp; **📝&nbsp;[Blog post](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/)**
+
+</div>
 
 NeMo Agent Experimenter automatically improves a Python agent given a dataset of
 tasks through measured code changes. It uses sub-agents in an evolutionary
@@ -21,27 +25,37 @@ review generated code and evaluation results before relying on them.
 
 See [known issues](KNOWN_ISSUES.md) for current limitations and practical guidance.
 
-## Results
+<a id="results"></a>
 
-We report Experimenter results on DABstep, Tau Banking, and GAIA2, alongside
-available Codex coding-agent and AutoSaddler results. The Codex control iteratively edits the
-baseline agent using training-task evidence and validation feedback.
+## 📊 Results
 
-These runs predate the standalone refactor and have not yet been revalidated on
-the refactored implementation. Each result links to its committed run record in
+We compare Experimenter with a Codex coding-agent control and AutoSaddler on DABstep,
+Tau Banking, and GAIA2, using the same candidate budget per benchmark. Experimenter
+improves the held-out score on all three and ranks first on each. The Codex control
+iteratively edits the baseline agent using training-task evidence and validation feedback.
+
+> [!NOTE]
+> The DABstep optimization runs started November 6–18, 2026, and the Tau Banking
+> runs started October 30–November 18, 2026. GAIA2 was rerun December 5–10, 2026,
+> after fixing a benchmark bug that prevented follow-up user messages from reaching
+> the agent.
+
+Run records, source revisions, and evaluation settings are listed in
 [Experimental setup](docs/experimental-setup.md#run-records-and-reproduction).
 
 ![Held-out test scores on DABStep, τ-Banking, and GAIA2, with measured baselines in light gray and improvements in color.](docs/assets/optimization-results.svg)
 
 **Figure 1.** *Held-out test scores. Light gray shows the mean paired baseline;
 color shows the mean change in percentage points (pp). Runs have equal weight,
-and error bars show ±1 sample standard deviation across runs when available.
-Baselines are measured separately or reused where documented.*
+and error bars show ±1 sample standard deviation across optimization runs
+when available. Baselines are measured separately or reused where documented.*
 
 See [Experimental setup](docs/experimental-setup.md) for benchmark configurations,
 evaluation methodology, and reproduction instructions.
 
-## How Experimenter works
+<a id="how-experimenter-works"></a>
+
+## ⚙️ How Experimenter works
 
 An **agent** combines a language model with a **harness**: the code that manages
 prompts, tools, control flow, and context. Experimenter improves agents by modifying
@@ -105,7 +119,9 @@ results.
 [How it works](docs/how-it-works.md) explains the components, selection
 criteria, and stopping rules in detail.
 
-## Quick start
+<a id="quick-start"></a>
+
+## 🚀 Quick start
 
 ### Prerequisites
 
@@ -278,15 +294,55 @@ experimenter codex finalize --run-dir "$RUN_DIR"
 `status` lists each candidate's validation score; `finalize` prints the winner's
 source directory and writes `audit.json`.
 
-## Related work
+<a id="related-work"></a>
 
-Experimenter belongs to a growing family of systems that use agents to improve
-agent harnesses, including [AutoSaddler](https://github.com/microsoft/AutoSaddler),
-[DarwinX](https://github.com/SalesforceAIResearch/Beagle), and
+## 🔗 Related work
+
+Experimenter is related to several lines of work on agent optimization:
+
+- **Prompts and context:** [GEPA](https://arxiv.org/abs/2507.19457) evolves prompts
+  through reflection, and [ACE](https://arxiv.org/abs/2510.04618) evolves context playbooks.
+- **Agent code:** in [ADAS](https://arxiv.org/abs/2408.08435), a meta-agent programs new
+  agents in code, and the [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)
+  evolves agents that modify their own code.
+- **Harnesses improved from traces:** [Meta-Harness](https://arxiv.org/abs/2603.28052),
+  [AutoSaddler](https://arxiv.org/abs/2608.23041) ([code](https://github.com/microsoft/AutoSaddler)),
+  [HarnessFix](https://arxiv.org/abs/2606.06324), and
+  [Agentic Harness Engineering](https://arxiv.org/abs/2604.25850).
+
+Other systems that use agents to improve agent harnesses include
+[DarwinX](https://github.com/SalesforceAIResearch/Beagle) and
 [Harness²](https://github.com/google-research/harness2).
 
-## Learn more
+Experimenter applies changes to an existing codebase, separates reference
+generation from diagnosis, and links each experiment to its evidence. In line with
+[research on overfitting in harness evolution](https://arxiv.org/abs/2607.12227v4),
+separate evaluation splits test whether changes generalize, and results are reported
+on a test set the search never sees. Multiple search branches preserve alternative
+approaches. Edit constraints such as [RRSI](https://arxiv.org/abs/2609.24972v3) would
+complement Experimenter's rule that each round's proposals include a minimal fix for
+the highest-priority diagnosed failure; a broader change is allowed only as an
+additional, bounded alternative.
 
+Guidance from [OpenAI](https://openai.com/index/harness-engineering/),
+[Anthropic](https://www.anthropic.com/research/writing-tools-for-agents), and
+[LangChain](https://www.langchain.com/blog/better-harness-a-recipe-for-harness-hill-climbing-with-evals)
+emphasizes better tools, feedback loops, and rigorous evaluation for reliable agents.
+The same applies to the agent doing the optimizing; the
+[blog post](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/)
+describes ten lessons from building Experimenter's own harness.
+
+Experimenter optimizes toward the metric it is given. To find failure patterns in
+agent traces and build evaluations that target them, see
+[NeMo Compass](https://github.com/NVIDIA-NeMo/nemo-compass) and
+[NeMo Eval Author](https://github.com/NVIDIA-NeMo/eval-author), combined in the
+[NemoClaw for Agent Optimization blueprint](https://build.nvidia.com/nvidia/nemoclaw-for-agent-optimization/nemoclawcard).
+
+<a id="learn-more"></a>
+
+## 📚 Learn more
+
+- [Ten lessons from building NeMo Agent Experimenter](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/): dev-notes blog post.
 - [Run a benchmark](docs/run-a-benchmark.md): prepare tasks and submit an experiment.
 - [How it works](docs/how-it-works.md): motivation, search loop, and components.
 - [Bring your own agent and benchmark](docs/bring-your-own-agent-and-benchmark.md).
@@ -295,7 +351,9 @@ agent harnesses, including [AutoSaddler](https://github.com/microsoft/AutoSaddle
 - [Run the loop in your own Codex session](docs/experimenter-codex.md): without OpenShell or optimizer endpoints.
 - [Contributing](CONTRIBUTING.md).
 
-## License
+<a id="license"></a>
+
+## 📄 License
 
 The NVIDIA-authored software in this repository is licensed under
 [Apache 2.0](LICENSE).
