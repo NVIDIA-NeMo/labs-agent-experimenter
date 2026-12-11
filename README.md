@@ -33,9 +33,8 @@ We report Experimenter results on DABstep, Tau Banking, and GAIA2, alongside
 available Codex coding-agent and AutoSaddler results. The Codex control iteratively edits the
 baseline agent using training-task evidence and validation feedback.
 
-These runs started between October 29 and November 23, 2026, on earlier revisions
-of Experimenter, and have not been repeated on the current revision. Each result links to its
-committed run record in
+These runs predate the standalone refactor and have not yet been revalidated on
+the refactored implementation. Each result links to its committed run record in
 [Experimental setup](docs/experimental-setup.md#run-records-and-reproduction).
 
 ![Held-out test scores on DABStep, τ-Banking, and GAIA2, with measured baselines in light gray and improvements in color.](docs/assets/optimization-results.svg)

@@ -8,11 +8,10 @@ and run records before relying on them. This page describes current
 limitations and practical ways to work with them; it is not an exhaustive bug
 tracker.
 
-## Reported results come from earlier revisions
+## Reported results have not been revalidated
 
-The runs behind the README results started between October 29 and November 23,
-2026, on earlier revisions of Experimenter, and have not been repeated on the
-current revision. Most methods have a single
+The results in the README predate the standalone refactor and have not yet been
+revalidated on the current implementation. Most methods have a single
 optimization run per benchmark; only DABstep has three runs per method, and Tau
 Banking three AutoSaddler runs. Methods are not matched for elapsed time or token
 usage. Some runs have documented evaluation differences, such as Tau Banking
