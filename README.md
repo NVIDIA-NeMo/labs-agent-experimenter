@@ -314,8 +314,9 @@ generation from diagnosis, and links each experiment to its evidence. In line wi
 separate evaluation splits test whether changes generalize, and results are reported
 on a test set the search never sees. Multiple search branches preserve alternative
 approaches. Edit constraints such as [RRSI](https://arxiv.org/abs/2609.24972v3) would
-complement Experimenter's rule that proposals start from a minimal fix for a
-diagnosed failure.
+complement Experimenter's rule that each round's proposals include a minimal fix for
+the highest-priority diagnosed failure; a broader change is allowed only as an
+additional, bounded alternative.
 
 Guidance from [OpenAI](https://openai.com/index/harness-engineering/),
 [Anthropic](https://www.anthropic.com/research/writing-tools-for-agents), and
