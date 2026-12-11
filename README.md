@@ -11,7 +11,7 @@
 [![License: Apache 2.0](docs/assets/license-badge.svg)](LICENSE)
 [![Research software](docs/assets/research-badge.svg)](#quick-start)
 
-**🚀 [Quick start](#quick-start)** &nbsp;&nbsp;|&nbsp;&nbsp; **📖 [How it works](docs/how-it-works.md)** &nbsp;&nbsp;|&nbsp;&nbsp; **📊 [Results dashboard](https://nvidia-nemo.github.io/labs-agent-experimenter/)** &nbsp;&nbsp;|&nbsp;&nbsp; **📝 [Blog post](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/)**
+**🚀&nbsp;[Quick start](#quick-start)** &nbsp;&nbsp;|&nbsp;&nbsp; **📖&nbsp;[How it works](docs/how-it-works.md)** &nbsp;&nbsp;|&nbsp;&nbsp; **📊&nbsp;[Results dashboard](https://nvidia-nemo.github.io/labs-agent-experimenter/)** &nbsp;&nbsp;|&nbsp;&nbsp; **📝&nbsp;[Blog post](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/)**
 
 </div>
 
@@ -296,15 +296,17 @@ Experimenter brings together several directions in agent optimization:
 
 - **Prompts and context:** [GEPA](https://arxiv.org/abs/2507.19457) evolves prompts
   through reflection, and [ACE](https://arxiv.org/abs/2510.04618) evolves context playbooks.
-- **Agent code:** [ADAS](https://arxiv.org/abs/2408.08435) and the
-  [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) search over agent designs
-  expressed as code.
+- **Agent code:** in [ADAS](https://arxiv.org/abs/2408.08435), a meta-agent programs new
+  agents in code, and the [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)
+  evolves agents that modify their own code.
 - **Harnesses improved from traces:** [Meta-Harness](https://arxiv.org/abs/2603.28052),
   [AutoSaddler](https://arxiv.org/abs/2608.23041) ([code](https://github.com/microsoft/AutoSaddler)),
   [HarnessFix](https://arxiv.org/abs/2606.06324), and
-  [Agentic Harness Engineering](https://arxiv.org/abs/2604.25850). Related systems include
-  [DarwinX](https://github.com/SalesforceAIResearch/Beagle) and
-  [Harness²](https://github.com/google-research/harness2).
+  [Agentic Harness Engineering](https://arxiv.org/abs/2604.25850).
+
+Other systems that use agents to improve agent harnesses include
+[DarwinX](https://github.com/SalesforceAIResearch/Beagle) and
+[Harness²](https://github.com/google-research/harness2).
 
 Experimenter applies changes to an existing codebase, separates reference
 generation from diagnosis, and links each experiment to its evidence. In line with
