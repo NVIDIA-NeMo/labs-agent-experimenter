@@ -292,10 +292,42 @@ source directory and writes `audit.json`.
 
 ## 🔗 Related work
 
-Experimenter belongs to a growing family of systems that use agents to improve
-agent harnesses, including [AutoSaddler](https://github.com/microsoft/AutoSaddler),
-[DarwinX](https://github.com/SalesforceAIResearch/Beagle), and
-[Harness²](https://github.com/google-research/harness2).
+Experimenter brings together several directions in agent optimization:
+
+- **Prompts and context:** [GEPA](https://arxiv.org/abs/2507.19457) evolves prompts
+  through reflection, and [ACE](https://arxiv.org/abs/2510.04618) evolves context playbooks.
+- **Agent code:** [ADAS](https://arxiv.org/abs/2408.08435) and the
+  [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) search over agent designs
+  expressed as code.
+- **Harnesses improved from traces:** [Meta-Harness](https://arxiv.org/abs/2603.28052),
+  [AutoSaddler](https://arxiv.org/abs/2608.23041) ([code](https://github.com/microsoft/AutoSaddler)),
+  [HarnessFix](https://arxiv.org/abs/2606.06324), and
+  [Agentic Harness Engineering](https://arxiv.org/abs/2604.25850). Related systems include
+  [DarwinX](https://github.com/SalesforceAIResearch/Beagle) and
+  [Harness²](https://github.com/google-research/harness2).
+
+Experimenter applies changes to an existing codebase, separates reference
+generation from diagnosis, and links each experiment to its evidence. In line with
+[research on overfitting in harness evolution](https://arxiv.org/abs/2607.12227v4),
+separate evaluation splits test whether changes generalize, and results are reported
+on a test set the search never sees. Multiple search branches preserve alternative
+approaches. Edit constraints such as [RRSI](https://arxiv.org/abs/2609.24972v3) would
+complement Experimenter's rule that proposals start from a minimal fix for a
+diagnosed failure.
+
+Guidance from [OpenAI](https://openai.com/index/harness-engineering/),
+[Anthropic](https://www.anthropic.com/research/writing-tools-for-agents), and
+[LangChain](https://www.langchain.com/blog/better-harness-a-recipe-for-harness-hill-climbing-with-evals)
+emphasizes better tools, feedback loops, and rigorous evaluation for reliable agents.
+The same applies to the agent doing the optimizing; the
+[blog post](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/)
+describes ten lessons from building Experimenter's own harness.
+
+Experimenter optimizes toward the metric it is given. To find failure patterns in
+agent traces and build evaluations that target them, see
+[NeMo Compass](https://github.com/NVIDIA-NeMo/nemo-compass) and
+[NeMo Eval Author](https://github.com/NVIDIA-NeMo/eval-author), combined in the
+[NemoClaw for Agent Optimization blueprint](https://build.nvidia.com/nvidia/nemoclaw-for-agent-optimization/nemoclawcard).
 
 <a id="learn-more"></a>
 
