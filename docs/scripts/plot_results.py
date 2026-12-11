@@ -70,7 +70,7 @@ def main() -> None:
     figure.text(
         0.5,
         0.01,
-        "Equal weight per run; bars show ±1 sample SD across runs when available. pp = percentage points.",
+        "Equal weight per optimization run; bars show ±1 sample SD across optimization runs when available. pp = percentage points.",
         ha="center",
         fontsize=9,
         color="#46515B",

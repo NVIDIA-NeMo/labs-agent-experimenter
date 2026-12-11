@@ -14,7 +14,9 @@ const overrides = new Map(overview.comparisons.flatMap(comparison => comparison.
   [run, {id: comparison.id, baseline: comparison.baseline, baselineMode: comparison.baseline_mode}])));
 const comparisons = analysis.sharedOptimizationComparisons(records, 'test', overrides);
 const output = benchmarks.map(benchmark => {
-  const comparison = comparisons.find(item => item.representative.run.benchmark.split('@')[0] === benchmark);
+  const promoted = new Set(overview.runs.filter(run => run.promoted).map(run => run.id));
+  const comparison = comparisons.find(item => item.representative.run.benchmark.split('@')[0] === benchmark
+    && item.members.some(record => promoted.has(record.run.id)));
   const group = overview.measurement_groups.find(item => item.anchor === comparison.representative.run.id);
   const selection = group || {baseline: [], optimization: comparison.members.map(record => record.run.id)};
   const optimization = [...new Set([...selection.optimization, ...comparison.approaches.map(item => item.record.run.id)])];

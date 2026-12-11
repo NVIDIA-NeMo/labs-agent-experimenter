@@ -2,23 +2,23 @@
   "runs": [
     {
       "id": "20261106T165300Z-8cf415aa",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261106T173356Z-e7efa852",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261106T173403Z-0b1d2b19",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261115T230158Z-c1b28c8d",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261123T160145Z-d874783b",
-      "promoted": true
+      "promoted": false
     },
     {
       "id": "20261103T105217Z-5a092706",
@@ -117,6 +117,18 @@
       "id": "20261001T003332Z-6a8fe38b",
       "promoted": false,
       "note": "Preliminary. Earlier NOOA baseline agent (revision a2d72089), one attempt per test task. Compare only with the Experimenter run on the same baseline revision."
+    },
+    {
+      "id": "20261205T175747Z-1eb59024",
+      "promoted": true
+    },
+    {
+      "id": "20261208T165431Z-55a10d18",
+      "promoted": true
+    },
+    {
+      "id": "20261209T084517Z-f1c0da76",
+      "promoted": true
     }
   ],
   "subbenchmarks": [
@@ -153,15 +165,14 @@
   ],
   "comparisons": [
     {
-      "id": "gaia2-langchain-blog-methods",
+      "id": "gaia2-fixed-harness-full45",
       "runs": [
-        "20261106T165300Z-8cf415aa",
-        "20261106T173356Z-e7efa852",
-        "20261106T173403Z-0b1d2b19",
-        "20261115T230158Z-c1b28c8d",
-        "20261123T160145Z-d874783b"
+        "20261205T175747Z-1eb59024",
+        "20261208T165431Z-55a10d18",
+        "20261209T084517Z-f1c0da76"
       ],
-      "baseline": "20261106T165300Z-8cf415aa"
+      "baseline": "20261205T175747Z-1eb59024",
+      "baseline_mode": "per-run"
     },
     {
       "id": "tau-banking-blog-methods",
