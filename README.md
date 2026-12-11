@@ -1,6 +1,8 @@
 <!-- SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
+<div align="center">
+
 # NeMo Agent Experimenter
 
 **Automatically improve agents through evolutionary code search and controlled experiments.**
@@ -9,7 +11,9 @@
 [![License: Apache 2.0](docs/assets/license-badge.svg)](LICENSE)
 [![Research software](docs/assets/research-badge.svg)](#quick-start)
 
-**[Quick start](#quick-start)** · **[Results dashboard](https://nvidia-nemo.github.io/labs-agent-experimenter/)** · **[How it works](docs/how-it-works.md)** · **[Run a benchmark](docs/run-a-benchmark.md)** · **[Bring your own agent and benchmark](docs/bring-your-own-agent-and-benchmark.md)** · **[Contributing](CONTRIBUTING.md)**
+**🚀 [Quick start](#quick-start)** &nbsp;&nbsp;|&nbsp;&nbsp; **📖 [How it works](docs/how-it-works.md)** &nbsp;&nbsp;|&nbsp;&nbsp; **📊 [Results dashboard](https://nvidia-nemo.github.io/labs-agent-experimenter/)** &nbsp;&nbsp;|&nbsp;&nbsp; **📝 [Blog post](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/)**
+
+</div>
 
 NeMo Agent Experimenter automatically improves a Python agent given a dataset of
 tasks through measured code changes. It uses sub-agents in an evolutionary
@@ -21,7 +25,9 @@ review generated code and evaluation results before relying on them.
 
 See [known issues](KNOWN_ISSUES.md) for current limitations and practical guidance.
 
-## Results
+<a id="results"></a>
+
+## 📊 Results
 
 We report Experimenter results on DABstep, Tau Banking, and GAIA2, alongside
 available Codex coding-agent and AutoSaddler results. The Codex control iteratively edits the
@@ -41,7 +47,9 @@ Baselines are measured separately or reused where documented.*
 See [Experimental setup](docs/experimental-setup.md) for benchmark configurations,
 evaluation methodology, and reproduction instructions.
 
-## How Experimenter works
+<a id="how-experimenter-works"></a>
+
+## ⚙️ How Experimenter works
 
 An **agent** combines a language model with a **harness**: the code that manages
 prompts, tools, control flow, and context. Experimenter improves agents by modifying
@@ -105,7 +113,9 @@ results.
 [How it works](docs/how-it-works.md) explains the components, selection
 criteria, and stopping rules in detail.
 
-## Quick start
+<a id="quick-start"></a>
+
+## 🚀 Quick start
 
 ### Prerequisites
 
@@ -278,15 +288,20 @@ experimenter codex finalize --run-dir "$RUN_DIR"
 `status` lists each candidate's validation score; `finalize` prints the winner's
 source directory and writes `audit.json`.
 
-## Related work
+<a id="related-work"></a>
+
+## 🔗 Related work
 
 Experimenter belongs to a growing family of systems that use agents to improve
 agent harnesses, including [AutoSaddler](https://github.com/microsoft/AutoSaddler),
 [DarwinX](https://github.com/SalesforceAIResearch/Beagle), and
 [Harness²](https://github.com/google-research/harness2).
 
-## Learn more
+<a id="learn-more"></a>
 
+## 📚 Learn more
+
+- [Ten lessons from building NeMo Agent Experimenter](https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/): dev-notes blog post.
 - [Run a benchmark](docs/run-a-benchmark.md): prepare tasks and submit an experiment.
 - [How it works](docs/how-it-works.md): motivation, search loop, and components.
 - [Bring your own agent and benchmark](docs/bring-your-own-agent-and-benchmark.md).
@@ -295,7 +310,9 @@ agent harnesses, including [AutoSaddler](https://github.com/microsoft/AutoSaddle
 - [Run the loop in your own Codex session](docs/experimenter-codex.md): without OpenShell or optimizer endpoints.
 - [Contributing](CONTRIBUTING.md).
 
-## License
+<a id="license"></a>
+
+## 📄 License
 
 The NVIDIA-authored software in this repository is licensed under
 [Apache 2.0](LICENSE).
