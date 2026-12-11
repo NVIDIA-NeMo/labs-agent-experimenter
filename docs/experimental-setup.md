@@ -4,8 +4,9 @@
 # Experimental setup
 
 This page describes the comparisons in the [README results](../README.md#results).
-These runs predate the standalone refactor and have not yet been revalidated on
-the refactored implementation. The committed records below identify their sources.
+These runs started between October 29 and November 23, 2026, on earlier revisions
+of Experimenter, and have not been repeated on the current revision. The committed records
+below identify their sources.
 For preparation and commands, follow [Run a benchmark](run-a-benchmark.md).
 
 ## Benchmarks and task splits
