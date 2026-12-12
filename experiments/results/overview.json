@@ -129,6 +129,11 @@
     {
       "id": "20261209T084517Z-f1c0da76",
       "promoted": true
+    },
+    {
+      "id": "20261204T161753Z-aae5e8aa",
+      "promoted": false,
+      "note": "Preliminary. Astra Rationalizer (300 solve iterations); recovered Terra baseline reused. 30 retained candidates; history also preserves the baseline and 3 native-discarded candidates (13\u201315). All 18 final test trials completed normally; six native retries, one original failure trace unavailable. Auxiliary feedback had context-limit failures; outcome scores unchanged."
     }
   ],
   "subbenchmarks": [
