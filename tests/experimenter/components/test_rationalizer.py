@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import AsyncMock
 
 import pytest
+from nooa.errors import GenerationError
 from nooa.unifiedllm import FakeLLMClient, LLMResponse, ToolCall
 
 from experimenter.entities import Task
@@ -13,6 +14,7 @@ from experimenter.experimenter.components.rationalizer import (
     Rationale,
     RationaleStep,
     Rationalizer,
+    RationalizerConfig,
     TaskShellTools,
     _rationale_cache_key,
 )
@@ -125,3 +127,33 @@ async def test_agentic_method_can_report_no_solution(tmp_path: Path, stage: str)
 
     assert result is None
     assert model.call_count == 1
+
+
+@pytest.mark.parametrize("max_iterations", [50, 300], ids=["historical-default", "larger-budget"])
+async def test_solve_uses_instance_budget_beyond_historical_limit(tmp_path: Path, max_iterations: int) -> None:
+    responses = [
+        LLMResponse(
+            raw_response=None,
+            parts=(ToolCall(id=f"step-{index}", name="execute_python", arguments='{"code": "print(1)"}'),),
+            finish_reason="tool_calls",
+        )
+        for index in range(51)
+    ]
+    responses.append(
+        LLMResponse(
+            raw_response=None,
+            parts=(ToolCall(id="finish", name="execute_python", arguments='{"code": "return_result(result=None)"}'),),
+            finish_reason="tool_calls",
+        )
+    )
+    model = FakeLLMClient(scripted_responses=responses)
+    config = None if max_iterations == 50 else RationalizerConfig(max_solve_iterations=max_iterations)
+    agent = Rationalizer(workspace=tmp_path, config=config, llm=model)
+
+    if max_iterations == 50:
+        with pytest.raises(GenerationError, match="Generation failed after 50 iterations"):
+            await agent.solve(Task(id="task-1"))
+        assert model.call_count == 50
+    else:
+        assert await agent.solve(Task(id="task-1")) is None
+        assert model.call_count == 52

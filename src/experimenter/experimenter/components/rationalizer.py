@@ -52,6 +52,12 @@ with hidden:
 class RationalizerConfig(BaseModel):
     """Configuration for Rationalizer tuning parameters."""
 
+    max_solve_iterations: int = Field(
+        default=50,
+        ge=1,
+        description="Maximum CodeAct iterations for solving a task before reconstructing its rationale.",
+    )
+
     max_summary_tokens: int = Field(
         default=80_000,
         description="Max tokens the token-budget summarizer may use.",
@@ -276,8 +282,19 @@ class Rationalizer(Agent):
         ...
 
     @hidden
-    @strategy(CodeActStrategy(config=CodeActConfig(max_iterations=50, cell_timeout=3600.0)))
     async def solve(self, task: Task, ethos: Path | None = None) -> Rationale | None:
+        """Solve the task with this Rationalizer's configured iteration budget."""
+        return await self._solve(
+            task,
+            ethos=ethos,
+            _strategy=CodeActStrategy(
+                config=CodeActConfig(max_iterations=self._config.max_solve_iterations, cell_timeout=3600.0)
+            ),
+        )
+
+    @hidden
+    @strategy(CodeActStrategy(config=CodeActConfig(max_iterations=50, cell_timeout=3600.0)))
+    async def _solve(self, task: Task, ethos: Path | None = None) -> Rationale | None:
         """Reverse-engineer the correct solution, then reconstruct its public proof.
 
         Args:
@@ -547,3 +564,6 @@ class Rationalizer(Agent):
 
         """
         ...
+
+    # Public prompt inspection must see the same instructions as the generated solver.
+    solve.__doc__ = _solve.__doc__
